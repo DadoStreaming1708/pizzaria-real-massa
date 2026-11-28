@@ -1751,6 +1751,173 @@ if(btnPainelAntigo) btnPainelAntigo.addEventListener("click", function() {
         setTimeout(injetarSeletorMotoboyNosPedidos, 1400);
       }
     });
+    // =========================================================================
+    // MÓDULO 9: ÁREA DE MARKETING (PROMOÇÃO RELÂMPAGO NO APP + MENSAGENS WHATSAPP)
+    // =========================================================================
+    const tabsBarMkt = document.getElementById("rmTabs");
+    const refSecMkt = document.getElementById("tab-motoboys") || document.getElementById("tab-entregas") || document.getElementById("tab-financeiro") || document.getElementById("tab-senha");
+
+    if (tabsBarMkt && refSecMkt) {
+      const mktBtn = document.createElement("button");
+      mktBtn.type = "button";
+      mktBtn.className = "rm-tab";
+      mktBtn.dataset.t = "marketing";
+      mktBtn.textContent = "9. Marketing";
+      tabsBarMkt.appendChild(mktBtn);
+
+      const mktSec = document.createElement("div");
+      mktSec.id = "tab-marketing";
+      mktSec.className = "rm-sec hidden";
+      mktSec.innerHTML = `
+        <div class="rm-card" style="margin-bottom:10px">
+          <h4 style="margin:0 0 8px;color:#d4af37">📢 Promoção Relâmpago / Aviso no App</h4>
+          <p style="font-size:11px;color:#aaa;margin:0 0 8px">Aparece em destaque no topo do site e notifica os clientes assim que abrem o cardápio.</p>
+          <input type="text" id="rmMktTitulo" placeholder="Título (ex: 🔥 COMBO RELÂMPAGO HOJE!)" style="width:100%;background:#111;color:#fff;border:1px solid #333;border-radius:8px;padding:8px;margin-bottom:6px;font-size:12px">
+          <textarea id="rmMktTexto" rows="2" placeholder="Descrição (ex: Pizza Grande + Refri 1,5L por R$ 59,90 até às 22h!)" style="width:100%;background:#111;color:#fff;border:1px solid #333;border-radius:8px;padding:8px;margin-bottom:8px;font-size:12px"></textarea>
+          <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:6px">
+            <button type="button" id="rmPublicarPromoBtn" class="btn btn-gold" style="padding:9px;font-weight:900;font-size:12px">🚀 Publicar no App</button>
+            <button type="button" id="rmRemoverPromoBtn" style="background:#5c1d1d;color:#fff;border:none;border-radius:8px;padding:9px;font-weight:800;font-size:12px">🗑️ Encerrar</button>
+          </div>
+        </div>
+
+        <div class="rm-card">
+          <h4 style="margin:0 0 8px;color:#d4af37">💬 Mensagens Prontas & Clientes do Site</h4>
+          <select id="rmMktModelo" style="width:100%;background:#111;color:#d4af37;border:1px solid #d4af37;border-radius:8px;padding:8px;margin-bottom:8px;font-size:12px;font-weight:700">
+            <option value="combo">🔥 Modelo: Promoção Combo Relâmpago</option>
+            <option value="novidade">🍕 Modelo: Novidade no Cardápio</option>
+            <option value="frete">🛵 Modelo: Taxa Grátis Hoje no Condomínio</option>
+            <option value="sexta">🎉 Modelo: Sextou / Fim de Semana Real Massa</option>
+          </select>
+          <textarea id="rmMktMsgWhatsapp" rows="4" style="width:100%;background:#111;color:#fff;border:1px solid #333;border-radius:8px;padding:8px;margin-bottom:8px;font-size:12px"></textarea>
+          <button type="button" id="rmCopiarMktBtn" class="btn btn-gold" style="width:100%;padding:9px;font-weight:800;font-size:12px;margin-bottom:10px">📋 Copiar Mensagem para Lista de Transmissão</button>
+          <div id="rmMktClientesLista" style="max-height:180px;overflow-y:auto"></div>
+        </div>
+      `;
+      refSecMkt.parentElement.appendChild(mktSec);
+
+      const modelosMkt = {
+        combo: "🍕🔥 *COMBO RELÂMPAGO - PIZZARIA REAL MASSA!* 🔥🍕\n\nSó hoje! Peça agora pelo nosso cardápio digital e aproveite nossas ofertas especiais antes que acabe!\n\n👉 Peça aqui sem fila: " + window.location.origin + window.location.pathname,
+        novidade: "✨🍕 *NOVIDADE NA PIZZARIA REAL MASSA!* 🍕✨\n\nAcabamos de liberar novos sabores e funções no nosso app de pedidos! Faça seu pedido em segundos pelo celular:\n\n👉 " + window.location.origin + window.location.pathname,
+        frete: "🛵💨 *ENTREGA RÁPIDA NA SUA PORTA!* 💨🛵\n\nHoje a Pizzaria Real Massa está com condições especiais para o seu condomínio! Escolha sua pizza meio a meio agora:\n\n👉 " + window.location.origin + window.location.pathname,
+        sexta: "🎉🍕 *HOJE É DIA DE PIZZA REAL MASSA!* 🍕🎉\n\nBateu aquela fome? Massa artesanal fresquinha e recheio caprichado saindo do forno agora!\n\n👉 Faça seu pedido: " + window.location.origin + window.location.pathname
+      };
+
+      const selModelo = document.getElementById("rmMktModelo");
+      const txtWa = document.getElementById("rmMktMsgWhatsapp");
+      txtWa.value = modelosMkt.combo;
+
+      selModelo.addEventListener("change", () => {
+        txtWa.value = modelosMkt[selModelo.value] || "";
+      });
+
+      document.getElementById("rmCopiarMktBtn").addEventListener("click", () => {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(txtWa.value);
+          alert("Mensagem copiada! Agora é só colar nos grupos ou na Lista de Transmissão do WhatsApp.");
+        }
+      });
+
+      document.getElementById("rmPublicarPromoBtn").addEventListener("click", async () => {
+        const titulo = document.getElementById("rmMktTitulo").value.trim();
+        const texto = document.getElementById("rmMktTexto").value.trim();
+        if (!titulo || !texto || !window._rmSb) {
+          alert("Preencha o Título e a Descrição da promoção!");
+          return;
+        }
+        const promoObj = { id: Date.now(), titulo, texto, ativa: true };
+        const { data } = await window._rmSb.from("realmassa_config").select("cfg").eq("id", 1).maybeSingle();
+        const cfgAtual = (data && data.cfg) ? data.cfg : {};
+        cfgAtual.promoMarketing = promoObj;
+        await window._rmSb.from("realmassa_config").upsert({ id: 1, cfg: cfgAtual });
+        exibirBannerPromoCliente(promoObj, true);
+        alert("🚀 Promoção publicada! Todos os clientes que abrirem o app já vão receber o aviso!");
+      });
+
+      document.getElementById("rmRemoverPromoBtn").addEventListener("click", async () => {
+        if (!window._rmSb) return;
+        const { data } = await window._rmSb.from("realmassa_config").select("cfg").eq("id", 1).maybeSingle();
+        const cfgAtual = (data && data.cfg) ? data.cfg : {};
+        delete cfgAtual.promoMarketing;
+        await window._rmSb.from("realmassa_config").upsert({ id: 1, cfg: cfgAtual });
+        const b = document.getElementById("rmBannerPromoTopo");
+        if (b) b.remove();
+        alert("Promoção encerrada e removida do app!");
+      });
+
+      async function carregarClientesMarketing() {
+        const box = document.getElementById("rmMktClientesLista");
+        if (!box || !window._rmSb) return;
+        const { data } = await window._rmSb.from("realmassa_pedidos").select("cliente, telefone, bairro").order("id", { ascending: false }).limit(100);
+        const unicos = [];
+        const vistos = new Set();
+        (data || []).forEach(p => {
+          const tel = String(p.telefone || "").replace(/\D/g, "");
+          if (tel.length >= 8 && !vistos.has(tel)) {
+            vistos.add(tel);
+            unicos.push({ nome: p.cliente || "Cliente", tel, bairro: p.bairro || "" });
+          }
+        });
+        if (!unicos.length) {
+          box.innerHTML = '<small style="color:#888">Os clientes que fizerem pedido aparecerão aqui para disparo rápido no WhatsApp.</small>';
+          return;
+        }
+        box.innerHTML = `<div style="font-size:11px;color:#aaa;margin-bottom:6px">Clientes cadastrados (${unicos.length}) — toque para enviar a promoção:</div>` +
+          unicos.map(c => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.07)">
+              <div>
+                <b style="font-size:12px;color:#fff">${c.nome}</b>
+                <small style="display:block;font-size:10px;color:#aaa">${c.bairro}</small>
+              </div>
+              <a href="https://wa.me{c.tel}?text=${encodeURIComponent(txtWa.value)}" target="_blank" style="background:#16a34a;color:#fff;font-size:11px;font-weight:800;padding:5px 9px;border-radius:6px;text-decoration:none">Enviar 📲</a>
+            </div>
+          `).join("");
+      }
+
+      mktBtn.addEventListener("click", carregarClientesMarketing);
+    }
+
+    // Banner + Notificação no App para os Clientes quando há Promoção Ativa
+    function exibirBannerPromoCliente(promo, forcarNotificacao) {
+      if (!promo || !promo.ativa) return;
+      let banner = document.getElementById("rmBannerPromoTopo");
+      if (!banner) {
+        banner = document.createElement("div");
+        banner.id = "rmBannerPromoTopo";
+        banner.style.cssText = "background:linear-gradient(90deg,#b45309,#d4af37,#b45309);color:#111;padding:10px 14px;text-align:center;font-size:12px;font-weight:800;box-shadow:0 4px 15px rgba(212,175,55,.4);position:relative;z-index:50";
+        const mainEl = document.querySelector("main") || document.body;
+        mainEl.insertBefore(banner, mainEl.firstChild);
+      }
+      banner.innerHTML = `
+        <div style="font-size:13px;font-weight:900;text-transform:uppercase">${promo.titulo}</div>
+        <div style="font-size:12px;font-weight:600;margin-top:2px">${promo.texto}</div>
+      `;
+
+      const jaViuId = localStorage.getItem("rm_promo_vista_id");
+      if (forcarNotificacao || String(jaViuId) !== String(promo.id)) {
+        localStorage.setItem("rm_promo_vista_id", String(promo.id));
+        if ("Notification" in window) {
+          if (Notification.permission === "granted") {
+            new Notification(promo.titulo, { body: promo.texto, icon: "logo.png" });
+          } else if (Notification.permission !== "denied") {
+            Notification.requestPermission().then(perm => {
+              if (perm === "granted") new Notification(promo.titulo, { body: promo.texto, icon: "logo.png" });
+            });
+          }
+        }
+      }
+    }
+
+    async function checarPromoMarketingNuvem() {
+      if (!window._rmSb) return;
+      const { data } = await window._rmSb.from("realmassa_config").select("cfg").eq("id", 1).maybeSingle();
+      if (data && data.cfg && data.cfg.promoMarketing && data.cfg.promoMarketing.ativa) {
+        if (document.getElementById("rmMktTitulo")) document.getElementById("rmMktTitulo").value = data.cfg.promoMarketing.titulo || "";
+        if (document.getElementById("rmMktTexto")) document.getElementById("rmMktTexto").value = data.cfg.promoMarketing.texto || "";
+        exibirBannerPromoCliente(data.cfg.promoMarketing, false);
+      }
+    }
+
+    setTimeout(checarPromoMarketingNuvem, 1200);
 
 
   })();
