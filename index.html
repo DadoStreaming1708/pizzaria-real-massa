@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f0d0c">
+  <meta name="description" content="Pizzaria Real Massa — sabor que reina, momentos que ficam. Peça sua pizza artesanal pelo WhatsApp.">
+  <title>Pizzaria Real Massa | Sabor que reina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0f0d0c;--panel:#191411;--panel2:#261811;--gold:#D4AF37;--red:#c92a2a;--green:#25D366;--text:#f7f1e8;--muted:#b8aaa0;--line:rgba(212,175,55,.2);--shadow:0 18px 55px rgba(0,0,0,.38)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}body.lock{overflow:hidden}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.container{width:min(1160px,calc(100% - 40px));margin:auto}
+    .topbar{height:78px;position:fixed;inset:0 0 auto;z-index:50;background:rgba(15,13,12,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:11px;min-width:max-content}.crown{width:43px;height:43px;border:1px solid var(--gold);border-radius:13px;display:grid;place-items:center;color:var(--gold);font-size:24px;background:linear-gradient(145deg,#302116,#120f0d)}.brand strong{display:block;font-family:'Playfair Display',serif;font-size:19px;letter-spacing:.3px}.brand small{display:block;color:var(--gold);font-size:9px;letter-spacing:2.3px;text-transform:uppercase;margin-top:2px}.navlinks{display:flex;align-items:center;gap:25px;color:#e1d7cc;font-size:13px}.navlinks a:hover{color:var(--gold)}.navright{display:flex;align-items:center;gap:13px}.status{font-size:11px;font-weight:700;display:flex;align-items:center;gap:7px;white-space:nowrap}.dot{width:8px;height:8px;border-radius:50%;background:#777;box-shadow:0 0 10px currentColor}.status.open{color:#68d391}.status.open .dot{background:#39c878}.status.closed{color:#ff7777}.status.closed .dot{background:#e34b4b}.cart-btn{border:1px solid var(--gold);background:var(--gold);color:#1a1208;padding:11px 15px;border-radius:9px;font-weight:800;font-size:12px;display:flex;align-items:center;gap:8px}.cart-count{background:#21170d;color:var(--gold);border-radius:50%;min-width:20px;height:20px;display:grid;place-items:center;font-size:10px}.menu-toggle{display:none;background:none;border:1px solid var(--line);color:white;border-radius:8px;padding:9px}
+    .hero{min-height:700px;padding:150px 0 85px;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(15,13,12,.97) 0%,rgba(15,13,12,.83) 42%,rgba(15,13,12,.25) 100%),linear-gradient(0deg,#0f0d0c 0%,transparent 28%),url('https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=2000&q=85') center/cover}.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 76% 45%,transparent 0 22%,rgba(15,13,12,.18) 55%,rgba(15,13,12,.55));pointer-events:none}.hero-content{position:relative;z-index:1;max-width:650px}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;display:flex;align-items:center;gap:12px}.eyebrow:before{content:"";width:34px;height:1px;background:var(--gold)}h1,h2,h3,p{margin-top:0}h1{font:700 clamp(48px,7vw,82px)/1.03 'Playfair Display',serif;margin:23px 0 15px;letter-spacing:-2px}h1 span{color:var(--gold);display:block;font:400 clamp(32px,5vw,54px)/1.25 'Pacifico',cursive;letter-spacing:0;margin-top:12px}.hero p{max-width:470px;color:#d0c3b8;font-size:16px;line-height:1.8;margin:22px 0 30px}.actions{display:flex;gap:13px;flex-wrap:wrap}.btn{border:0;border-radius:8px;padding:14px 20px;font-weight:800;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn-red{background:var(--red);color:white;box-shadow:0 8px 25px #c92a2a35}.btn-outline{border:1px solid var(--gold);color:var(--gold);background:#120f0dc9}.btn-green{background:var(--green);color:#082414}.hero-note{display:flex;align-items:center;gap:20px;margin-top:42px;color:#c4b5a8;font-size:11px}.hero-note span{display:flex;align-items:center;gap:7px}.hero-note b{color:var(--gold);font-size:15px}
+    section{padding:88px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 38px}.kicker{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase}.section-head h2{font:700 clamp(32px,4vw,46px)/1.15 'Playfair Display',serif;margin:12px 0}.section-head p{color:var(--muted);font-size:14px;line-height:1.7}.menu-section{background:linear-gradient(180deg,#0f0d0c,#17110d 55%,#0f0d0c)}.tabs{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:0 0 30px}.tab{padding:10px 16px;border:1px solid #4b3826;background:transparent;color:#d4c5b8;border-radius:30px;font-size:12px;font-weight:700}.tab.active,.tab:hover{background:var(--gold);border-color:var(--gold);color:#1a1208}.products{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.product{background:linear-gradient(145deg,#211811,#17120f);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);transition:.25s}.product:hover{transform:translateY(-5px);border-color:#b18e2c}.product-img{height:190px;position:relative;background:#332016;overflow:hidden}.product-img img{width:100%;height:100%;object-fit:cover;transition:.4s}.product:hover .product-img img{transform:scale(1.05)}.tag{position:absolute;top:13px;left:13px;background:var(--gold);color:#21170b;padding:6px 9px;border-radius:4px;font-size:9px;font-weight:900;letter-spacing:1px;text-transform:uppercase}.product-body{padding:18px}.product-body h3{font:700 20px 'Playfair Display',serif;margin:0 0 7px}.product-body p{font-size:12px;color:var(--muted);line-height:1.6;min-height:39px;margin-bottom:14px}.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}.from{color:var(--gold);font-weight:800;font-size:17px}.from small{display:block;color:#98877a;font-size:9px;font-weight:500}.add-btn{background:var(--red);border:0;color:#fff;border-radius:7px;padding:10px 13px;font-size:11px;font-weight:800}.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:35px}
+    .combos{background:linear-gradient(120deg,#261811,#120e0c)}.combo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.combo{border:1px solid var(--line);background:#140f0d;border-radius:13px;padding:24px;position:relative;overflow:hidden}.combo:after{content:"♛";position:absolute;right:14px;top:6px;font-size:70px;color:#d4af3712}.combo .combo-label{color:var(--gold);font-size:10px;letter-spacing:2px;font-weight:800}.combo h3{font:700 22px 'Playfair Display',serif;margin:12px 0}.combo p{font-size:12px;color:var(--muted);line-height:1.7;min-height:42px}.combo strong{font-size:23px;color:var(--gold)}.combo button{display:block;margin-top:17px;width:100%;padding:11px;background:transparent;border:1px solid var(--gold);color:var(--gold);border-radius:7px;font-weight:800;font-size:11px}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.about-photo{height:430px;border-radius:15px;overflow:hidden;position:relative;border:1px solid var(--line)}.about-photo img{width:100%;height:100%;object-fit:cover}.about-photo:after{content:"";position:absolute;inset:0;border:12px solid #d4af370c}.about-copy h2{font:700 42px/1.15 'Playfair Display',serif;margin:15px 0}.about-copy p{color:var(--muted);font-size:14px;line-height:1.9}.features{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}.feature{display:flex;gap:11px;align-items:center;color:#e9dfd5;font-size:12px}.feature i{font-style:normal;color:var(--gold);font-size:20px}.reviews{background:#17110e}.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.review{background:#211811;border:1px solid var(--line);padding:24px;border-radius:12px}.stars{color:var(--gold);letter-spacing:3px;font-size:14px}.review p{color:#d1c3b8;font-size:13px;line-height:1.8;margin:15px 0}.review strong{font-size:12px}.review small{display:block;color:#9e8d7f;font-size:10px;margin-top:4px}
+    .info-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;background:#120f0d}.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.info{display:flex;align-items:center;justify-content:center;gap:12px;color:#c9b9ab;font-size:12px}.info b{display:block;color:var(--gold);font-size:12px;margin-bottom:4px}.info-icon{font-size:22px}
+    footer{padding:36px 0;background:#090807;color:#93877d;font-size:11px}.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}.footer-brand{color:var(--text);font:700 18px 'Playfair Display',serif}.footer-brand span{color:var(--gold)}.social{display:flex;gap:18px;color:var(--gold)}
+    .overlay{position:fixed;inset:0;background:#000a;z-index:80;opacity:0;visibility:hidden;transition:.25s}.overlay.show{opacity:1;visibility:visible}.drawer{position:fixed;z-index:90;right:0;top:0;height:100dvh;width:min(470px,100%);background:#17110e;border-left:1px solid var(--line);transform:translateX(105%);transition:.3s;display:flex;flex-direction:column}.drawer.show{transform:translateX(0)}.drawer-head{padding:21px 23px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.drawer-head h3{font:700 22px 'Playfair Display',serif;margin:0}.close{background:transparent;color:#fff;border:1px solid #59432c;border-radius:7px;width:34px;height:34px;font-size:19px}.cart-items{padding:16px 22px;overflow:auto;flex:1}.cart-empty{text-align:center;padding:45px 10px;color:var(--muted);font-size:13px}.cart-line{display:grid;grid-template-columns:1fr auto;gap:10px;padding:14px 0;border-bottom:1px solid #ffffff12}.cart-line strong{font-size:13px}.cart-line small{display:block;color:#a9998c;font-size:10px;margin-top:5px;line-height:1.5}.line-price{color:var(--gold);font-weight:800;font-size:13px;text-align:right}.qty{display:flex;align-items:center;gap:9px;margin-top:9px}.qty button{width:24px;height:24px;border:1px solid #6b512d;color:var(--gold);background:transparent;border-radius:5px}.qty span{font-size:11px}.drawer-foot{padding:18px 22px;border-top:1px solid var(--line);max-height:58%;overflow:auto}.total-row{display:flex;justify-content:space-between;font-weight:800;margin-bottom:15px}.total-row strong{color:var(--gold);font-size:19px}.checkout-form{display:grid;gap:10px}.field label{display:block;color:#c7b7a9;font-size:10px;font-weight:700;margin:0 0 5px}.field input,.field select,.field textarea,.builder select{width:100%;background:#0f0c0a;border:1px solid #4b3829;border-radius:7px;padding:11px;color:#fff;outline:none;font-size:12px}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}.field textarea{resize:vertical;min-height:58px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.hidden{display:none!important}.checkout-btn{width:100%;border:0;background:var(--green);color:#082414;padding:14px;border-radius:8px;font-weight:900;margin-top:5px}.checkout-hint{font-size:9px;color:#9d8d80;text-align:center;margin:8px 0 0;line-height:1.5}
+    .modal-wrap{position:fixed;inset:0;z-index:100;background:#000b;display:none;place-items:center;padding:18px}.modal-wrap.show{display:grid}.modal{width:min(510px,100%);background:#1b130f;border:1px solid var(--gold);border-radius:15px;padding:25px;box-shadow:var(--shadow);max-height:90dvh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal-head h3{font:700 23px 'Playfair Display',serif;margin:0}.builder{display:grid;gap:13px}.builder label{display:block;color:#c9b9ab;font-size:11px;margin-bottom:6px}.builder select,.builder textarea{font-size:13px}.builder textarea{width:100%;min-height:58px;background:#0f0c0a;border:1px solid #4b3829;border-radius:7px;padding:11px;color:#fff}.builder-price{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:15px;color:var(--muted);font-size:12px}.builder-price strong{color:var(--gold);font-size:21px}.modal-actions{display:flex;gap:10px;margin-top:18px}.modal-actions button{flex:1}
+    .toast{position:fixed;z-index:120;bottom:22px;left:50%;transform:translate(-50%,20px);background:#f5e8c6;color:#21170b;padding:12px 18px;border-radius:8px;font-size:12px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;box-shadow:var(--shadow)}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:900px){.navlinks{gap:13px}.status{display:none}.products,.combo-grid{grid-template-columns:repeat(2,1fr)}.about-grid{gap:30px}.hero{min-height:650px;background-position:60% center}}
+    @media(max-width:650px){.container{width:min(100% - 30px,520px)}.topbar{height:68px}.brand strong{font-size:16px}.brand small{font-size:8px}.crown{width:38px;height:38px}.menu-toggle{display:block}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;background:#120e0c;border-bottom:1px solid var(--line);padding:18px 22px;flex-direction:column;align-items:flex-start}.navlinks.show{display:flex}.cart-btn{padding:9px 10px}.cart-btn .cart-word{display:none}.hero{min-height:650px;padding:125px 0 70px;background-position:58% center}.hero:after{background:linear-gradient(90deg,#0f0d0cdd,#0f0d0c55)}h1{font-size:52px}.hero p{font-size:14px}.hero-note{gap:12px;flex-wrap:wrap}.products,.combo-grid,.review-grid{grid-template-columns:1fr}.product-img{height:210px}.about-grid{grid-template-columns:1fr}.about-photo{height:280px;order:2}.about-copy h2{font-size:34px}.features{gap:12px}.info-grid{grid-template-columns:1fr;gap:20px}.info{justify-content:flex-start}.footer-inner{flex-direction:column;text-align:center}.form-row{grid-template-columns:1fr}.drawer-foot{max-height:62%}section{padding:68px 0}}
+    .hero h1, .hero h1 span { font-family: 'Arial Black', 'Segoe UI', Roboto, sans-serif !important; font-weight: 900 !important; letter-spacing: 1px !important; line-height: 1.15 !important; }
+
+  </style>
+
+<style id="realMassaAppSkin">
+:root{--bg:#0d0d0d;--panel:#18181b;--panel2:#202024;--gold:#D4AF37;--text:#fff;--muted:#b8b8bd;--line:rgba(212,175,55,.22)}
+body{background:#0d0d0d;color:#f7f7f7;padding-bottom:82px}
+.topbar{height:64px;background:rgba(13,13,13,.92);border-bottom:1px solid rgba(212,175,55,.2)}
+.topbar .container{max-width:1180px}.brand .crown{background:#18181b;border-radius:50%;width:38px;height:38px}.brand strong{font-size:17px}
+.navlinks{display:none!important}.navright{margin-left:auto}.topbar .cart-btn{display:none}
+.adm-top{top:12px!important;right:14px!important;z-index:1001!important}
+.hero{min-height:290px;padding:88px 0 24px;background-image:linear-gradient(90deg,rgba(13,13,13,.95),rgba(13,13,13,.68)),linear-gradient(0deg,#0d0d0d 0%,transparent 65%),url('https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=1800&q=85');background-position:center;background-size:cover}
+.hero:after{background:linear-gradient(90deg,rgba(0,0,0,.25),rgba(0,0,0,.1));}
+.shop-hero{position:relative;z-index:2}.shop-hero-top{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.shop-identity{max-width:650px}.shop-kicker{font-size:9px;font-weight:800;letter-spacing:2.6px;color:var(--gold)}
+.shop-identity h1{font:800 clamp(32px,5vw,48px)/1.1 'DM Sans',sans-serif;letter-spacing:-1px;margin:7px 0 5px;color:#fff}
+.shop-rating{font-size:13px;color:#f4d66d;font-weight:800}.shop-rating span{color:#aaa;margin:0 5px}
+.shop-meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:9px;font-size:11px;color:#e1e1e1}
+.shop-meta .status{display:flex!important;font-size:11px}.shop-actions{margin-top:12px}
+.info-button{border:1px solid #ffffff40;border-radius:20px;background:#1119;color:#eee;padding:7px 13px;font-size:11px}
+.shop-logo{width:116px;height:116px;flex:none;border:1px solid var(--gold);border-radius:22px;background:linear-gradient(145deg,#242424,#090909);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 30px #0008;color:var(--gold)}
+.shop-logo span{font-size:33px;line-height:1}.shop-logo strong{text-align:center;font:800 16px/1.02 'Playfair Display',serif;letter-spacing:2px;margin-top:4px}.shop-logo small{font-size:6px;letter-spacing:1.5px;margin-top:7px}
+.hero-content{margin-top:22px;max-width:550px}.hero-content .eyebrow{font-size:9px;letter-spacing:2px}.hero-content p{font-size:12px;line-height:1.5;color:#ddd;margin:10px 0 0}
+.menu-section{background:#0d0d0d;padding:25px 0 35px}.menu-section .container{width:min(920px,calc(100% - 28px))}
+.menu-app-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 15px}.menu-app-head h2{font:800 25px 'DM Sans',sans-serif;margin:5px 0 0}.minimum-order{font-size:10px;color:#c9c9c9;white-space:nowrap}
+.category-shortcuts{display:flex;gap:17px;overflow-x:auto;padding:5px 2px 15px;scrollbar-width:none}.category-shortcuts::-webkit-scrollbar{display:none}
+.category-shortcut{border:0;background:transparent;color:#ddd;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:76px;padding:0;font-size:10px;font-weight:700}
+.shortcut-photo{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--gold);background:#171717;overflow:hidden;box-shadow:0 0 0 3px #d4af371c}.shortcut-photo img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.category-shortcut.active .shortcut-photo{border-color:#f3d46c;box-shadow:0 0 0 3px #d4af3740,0 0 18px #d4af3740}.category-shortcut.active{color:var(--gold)}
+.search-bar{height:46px;border:1px solid #38383d;border-radius:12px;background:#18181b;display:flex;align-items:center;gap:10px;padding:0 13px;margin:4px 0 13px}
+.search-bar>span{font-size:27px;color:var(--gold);line-height:1}.search-bar input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font-size:13px}.search-bar input::placeholder{color:#85858b}.search-bar button{border:0;background:transparent;color:#aaa;font-size:22px}
+.app-tabs{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;margin:0 0 14px;scrollbar-width:none}.app-tabs .tab{white-space:nowrap;border-color:#36363b;background:#18181b;color:#c9c9ce;padding:8px 13px}.app-tabs .tab.active{background:var(--gold);border-color:var(--gold);color:#111}
+.app-products{display:block}.product-group{margin:14px 0 22px}.group-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;padding:10px 2px;border:0;border-bottom:1px solid #39332a;background:transparent;color:#fff;text-align:left;font-weight:800;font-size:15px}.group-toggle span:first-child:before{content:"";display:inline-block;width:3px;height:17px;background:var(--gold);border-radius:3px;margin-right:9px;vertical-align:-3px}.group-arrow{font-size:22px;color:var(--gold);transition:transform .2s}.product-group.collapsed .group-arrow{transform:rotate(-90deg)}.product-group.collapsed .group-products{display:none}
+.group-products{display:grid;gap:9px;padding-top:10px}.product{background:#18181b;border:1px solid rgba(212,175,55,.17);border-radius:13px;box-shadow:none;overflow:hidden}.product:hover{transform:none;border-color:#806a2c}
+.product-body{padding:11px;display:flex;align-items:center;justify-content:space-between;gap:12px}.product-copy{min-width:0;flex:1}.product-body h3{font:700 15px 'DM Sans',sans-serif;margin:0 0 5px;color:#fff}.product-body p{font-size:11px;line-height:1.45;color:#b7b7bd;min-height:0;margin:6px 0 8px}
+.cashback{display:inline-block;color:#8bd59b;background:#12301d;border:1px solid #285b37;border-radius:5px;padding:3px 6px;font-size:8px;font-weight:700}
+.product-bottom{justify-content:flex-start}.from{font-size:16px;color:var(--gold)}.from small{font-size:9px;color:#8e8e95}
+.product-img{width:104px;height:104px;flex:none;border-radius:10px;overflow:hidden;position:relative;background:#242424}.product-img img{width:100%;height:100%;object-fit:cover}
+.product-img .add-btn{position:absolute;right:6px;bottom:6px;width:31px;height:31px;padding:0;border-radius:8px;background:var(--gold);color:#111;font-size:23px;line-height:1;font-weight:700;box-shadow:0 3px 10px #0008}
+.empty{padding:30px 10px}
+.combos,.reviews,#sobre,.info-strip,footer,#acompanhar{background:#111!important}
+.app-bottom-nav{position:fixed;z-index:900;left:0;right:0;bottom:0;height:66px;background:var(--gold);display:grid;grid-template-columns:repeat(4,1fr);box-shadow:0 -5px 22px #0008;padding-bottom:env(safe-area-inset-bottom)}
+.app-bottom-nav button{border:0;background:transparent;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:800}
+.app-bottom-nav button>span{font-size:21px;line-height:1.1;position:relative}.app-bottom-nav small{font-size:9px;font-weight:800}
+.app-bottom-nav i{position:absolute;top:-7px;right:-13px;min-width:17px;height:17px;padding:0 4px;border-radius:20px;background:#d71920;color:#fff;font-size:9px;font-style:normal;display:grid;place-items:center}
+.profile-intro{font-size:12px;color:#c5c5c5;line-height:1.6}.discount-highlight{border:1px solid var(--gold);border-radius:10px;padding:14px;color:var(--gold);font-weight:800;font-size:12px;background:#d4af3710}
+.wa-float{bottom:76px!important}
+body.lock .app-bottom-nav{display:none}
+@media(min-width:800px){.hero{min-height:340px}.shop-hero{max-width:960px}.product-group .group-products{grid-template-columns:repeat(2,minmax(0,1fr))}.product-body{min-height:128px}.product-img{width:100px;height:100px}}
+@media(max-width:650px){.topbar{height:56px}.brand{gap:8px}.brand strong{font-size:15px}.brand small{font-size:7px}.hero{padding:73px 0 20px;min-height:270px}.shop-logo{width:88px;height:88px;border-radius:17px}.shop-logo span{font-size:25px}.shop-logo strong{font-size:13px}.shop-logo small{font-size:5px}.shop-identity h1{font-size:32px}.shop-meta{gap:8px;font-size:10px}.hero-content{margin-top:17px}.menu-section .container{width:calc(100% - 24px)}.menu-app-head h2{font-size:22px}.category-shortcuts{gap:12px}.category-shortcut{min-width:69px;font-size:9px}.shortcut-photo{width:57px;height:57px}.product-body{padding:9px;gap:8px}.product-img{width:91px;height:91px}.product-body h3{font-size:13px}.product-body p{font-size:10px}.cashback{font-size:7px}.from{font-size:15px}.adm-top{top:9px!important;right:9px!important;padding:6px 8px!important;font-size:10px!important}.navright{display:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="container nav">
+    <a class="brand" href="#inicio" aria-label="Pizzaria Real Massa - início"><span class="crown" style="padding:0;overflow:hidden"><img src="logo.png" alt="Logo Real Massa" style="width:100%;height:100%;object-fit:cover;display:block"></span><span><strong>Real Massa</strong><small>Pizzaria artesanal</small></span></a>
+
+
+
+    <nav class="navlinks" id="navLinks"><a href="#inicio">Início</a><a href="#cardapio">Cardápio</a><a href="#combos">Combos</a><a href="#sobre">Nossa história</a><a href="#avaliacoes">Avaliações</a></nav>
+    <div class="navright" style="position:relative;z-index:999999">
+  <button class="cart-btn" id="openCart" aria-label="Abrir carrinho">🛒 <span class="cart-word">Carrinho</span><span class="cart-count" id="cartCount">0</span></button>
+  <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+</div>
+
+
+
+
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="container shop-hero">
+      <div class="shop-hero-top">
+        <div class="shop-identity">
+          <span class="shop-kicker">PIZZARIA ARTESANAL</span>
+          <h1>Real Massa</h1>
+          <div class="shop-rating">★ 4.9 <span>·</span> 96 avaliações</div>
+          <div class="shop-meta"><span>Pedido mínimo: R$ 10,00</span><span class="status" id="openStatus"><i class="dot"></i><span>Verificando...</span></span></div>
+          <div class="shop-actions"><button class="info-button" id="infoButton" type="button">ⓘ Informações</button></div>
+        </div>
+        <div class="shop-logo" aria-label="Logo Real Massa" style="padding:0;overflow:hidden"><img src="logo.png" alt="Logo Real Massa" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+
+      </div>
+      <div class="hero-content"><div class="eyebrow">TRADIÇÃO DIRETO DO FORNO A LENHA</div><p>Massa artesanal, ingredientes selecionados e aquele sabor irresistível feito para compartilhar.</p></div>
+    </div>
+  </section>
+
+  <section class="menu-section" id="cardapio">
+    <div class="container">
+      <div class="menu-app-head"><div><div class="kicker">CARDÁPIO REAL MASSA</div><h2>Peça suas favoritas</h2></div><span class="minimum-order">Mínimo R$ 10,00</span></div>
+      <div class="category-shortcuts" id="categoryShortcuts">
+        <button class="category-shortcut active" data-category="Todas"><span class="shortcut-photo"><img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=180&q=80" alt=""></span><span>Destaque</span></button>
+        <button class="category-shortcut" data-category="Pizzas Meio a Meio"><span class="shortcut-photo"><img src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=180&q=80" alt=""></span><span>Meio a Meio</span></button>
+        <button class="category-shortcut" data-category="Tradicionais"><span class="shortcut-photo"><img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=180&q=80" alt=""></span><span>Tradicionais</span></button>
+        <button class="category-shortcut" data-category="Especiais"><span class="shortcut-photo"><img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=180&q=80" alt=""></span><span>Especiais</span></button>
+        <button class="category-shortcut" data-category="Doces"><span class="shortcut-photo"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=180&q=80" alt=""></span><span>Pizzas Doces</span></button>
+        <button class="category-shortcut" data-category="Bordas Recheadas"><span class="shortcut-photo"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=180&q=80" alt=""></span><span>Bordas</span></button>
+        <button class="category-shortcut" data-category="Bebidas"><span class="shortcut-photo"><img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=180&q=80" alt=""></span><span>Bebidas</span></button>
+      </div>
+      <div class="search-bar"><span>⌕</span><input id="productSearch" type="search" placeholder="Busque por um produto" autocomplete="off"><button id="clearSearch" type="button" aria-label="Limpar busca">×</button></div>
+      <div class="tabs app-tabs" id="categoryTabs">
+        <button class="tab active" data-category="Todas">Todos</button><button class="tab" data-category="Pizzas Meio a Meio">Meio a Meio</button><button class="tab" data-category="Tradicionais">Tradicionais</button><button class="tab" data-category="Especiais">Especiais</button><button class="tab" data-category="Doces">Doces</button><button class="tab" data-category="Bebidas">Bebidas</button>
+      </div>
+      <div class="products app-products" id="productGrid"></div>
+    </div>
+  </section>
+
+  <section class="combos" id="combos">
+    <div class="container"><div class="section-head"><div class="kicker">Ofertas especiais</div><h2>Combos dignos da realeza</h2><p>Mais sabor para compartilhar. Aproveite nossas sugestões e monte seu momento perfeito.</p></div>
+      <div class="combo-grid">
+        <article class="combo"><span class="combo-label">PARA COMEÇAR BEM</span><h3>Combo Dupla Real</h3><p>1 pizza grande tradicional + 1 refrigerante 1L para dividir bons momentos.</p><strong>R$ 69,90</strong><button data-combo="dupla">Adicionar combo</button></article>
+        <article class="combo"><span class="combo-label">O MAIS PEDIDO</span><h3>Banquete da Coroa</h3><p>1 pizza grande especial + 1 pizza doce pequena + refrigerante 2L.</p><strong>R$ 99,90</strong><button data-combo="banquete">Adicionar combo</button></article>
+        <article class="combo"><span class="combo-label">NOITE EM FAMÍLIA</span><h3>Reino Completo</h3><p>2 pizzas grandes tradicionais + refrigerante 2L. Perfeito para reunir todo mundo.</p><strong>R$ 119,90</strong><button data-combo="familia">Adicionar combo</button></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre"><div class="container about-grid">
+    <div class="about-photo"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1000&q=85" alt="Pizza artesanal saindo do forno"></div>
+    <div class="about-copy"><div class="kicker">Nossa essência</div><h2>Feita com paixão.<br>Servida com excelência.</h2><p>A Real Massa nasceu para celebrar o prazer de compartilhar uma boa pizza. Cada detalhe importa: da massa preparada com cuidado ao equilíbrio dos ingredientes, tudo é pensado para entregar uma experiência especial em cada fatia.</p><p>Acenda a sua noite com o sabor de uma pizza feita para reunir pessoas e criar boas lembranças.</p><div class="features"><div class="feature"><i>♨</i><span>Inspiração no forno à lenha</span></div><div class="feature"><i>✧</i><span>Ingredientes selecionados</span></div><div class="feature"><i>♡</i><span>Preparo com carinho</span></div><div class="feature"><i>♛</i><span>Sabor digno da realeza</span></div></div></div>
+  </div></section>
+
+  <section class="reviews" id="avaliacoes"><div class="container"><div class="section-head"><div class="kicker">Quem prova, recomenda</div><h2>Palavras que aquecem</h2><p>O melhor reconhecimento é fazer parte dos momentos especiais de quem escolhe a Real Massa.</p></div>
+    <div class="review-grid"><article class="review"><div class="stars">★★★★★</div><p>“Massa deliciosa, recheio caprichado e chegou quentinha. Já virou a nossa escolha para a noite de pizza!”</p><strong>Mariana S.</strong><small>Cliente da casa</small></article><article class="review"><div class="stars">★★★★★</div><p>“A combinação dos sabores é incrível. Dá para perceber o cuidado em cada detalhe. Recomendo demais!”</p><strong>Rafael M.</strong><small>Cliente da casa</small></article><article class="review"><div class="stars">★★★★★</div><p>“Pedimos para a família toda e foi sucesso. Atendimento atencioso e pizza maravilhosa.”</p><strong>Camila R.</strong><small>Cliente da casa</small></article></div>
+  </div></section>
+
+  <div class="info-strip"><div class="container info-grid"><div class="info"><span class="info-icon">◷</span><div><b>Funcionamento</b>Todos os dias · 18:30 às 00:00</div></div><div class="info"><span class="info-icon">▣</span><div><b>Pagamento</b>Pix · Cartões · Dinheiro</div></div><div class="info"><span class="info-icon">✆</span><div><b>Peça pelo WhatsApp</b>(82) 99649-6603</div></div></div></div>
+</main>
+<section id="acompanhar" style="padding:35px 0;background:#120e0c"><div class="container" style="max-width:600px"><div class="section-head" style="margin-bottom:18px"><div class="kicker">Acompanhe seu pedido</div><h2 style="font-size:28px">Onde está sua pizza?</h2><p>Informe o WhatsApp usado no pedido para consultar o andamento.</p></div><div class="form-row"><input id="trackPhone" placeholder="DDD + número" style="background:#0f0c0a;border:1px solid #4b3829;border-radius:7px;padding:12px;color:#fff"><button class="btn btn-red" id="trackOrderBtn" type="button">Consultar</button></div><div id="trackResult" style="margin-top:14px;color:#d4af37;font-size:13px"></div></div></section>
+<div class="app-bottom-nav" id="appBottomNav">
+  <button type="button" data-bottom="discounts"><span>％</span><small>Descontos</small></button>
+  <button type="button" data-bottom="cart"><span>🛒<i id="bottomCartCount">0</i></span><small>Carrinho</small></button>
+  <button type="button" data-bottom="orders"><span>▤</span><small>Pedidos</small></button>
+  <button type="button" data-bottom="profile"><span>♙</span><small>Perfil</small></button>
+</div>
+<div class="modal-wrap" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+  <div class="modal profile-modal"><div class="modal-head"><h3 id="profileTitle">Seu perfil</h3><button class="close" id="closeProfile" type="button">×</button></div>
+    <p class="profile-intro">Informe seus dados para agilizar seu próximo pedido.</p>
+    <form id="profileForm" class="checkout-form">
+      <div class="field"><label for="profileName">NOME</label><input id="profileName" placeholder="Seu nome"></div>
+      <div class="field"><label for="profilePhone">TELEFONE / WHATSAPP</label><input id="profilePhone" inputmode="tel" placeholder="(82) 99999-9999"></div>
+      <div class="field"><label for="profileBirth">DATA DE NASCIMENTO</label><input id="profileBirth" type="date"></div>
+      <button class="checkout-btn" type="submit">Usar esses dados</button>
+    </form>
+  </div>
+</div>
+<div class="modal-wrap" id="discountModal" role="dialog" aria-modal="true" aria-labelledby="discountTitle">
+  <div class="modal"><div class="modal-head"><h3 id="discountTitle">Descontos e cashback</h3><button class="close" id="closeDiscount" type="button">×</button></div>
+    <p class="profile-intro">A cada pedido, confira as ofertas e benefícios disponíveis da Real Massa. O cashback exibido nos produtos é uma indicação promocional.</p>
+    <div class="discount-highlight">✦ Vantagens especiais para clientes Real Massa</div>
+  </div>
+</div>
+<footer><div class="container footer-inner"><div><div class="footer-brand">♛ Real <span>Massa</span></div><div style="margin-top:7px">Sabor que reina, momentos que ficam.</div></div><div>© <span id="year"></span> Pizzaria Real Massa. Todos os direitos reservados.</div><div class="social"><a href="https://instagram.com/realmassaoficial" target="_blank" rel="noopener">Instagram @realmassaoficial</a><a href="https://wa.me/5582996496603" target="_blank" rel="noopener">WhatsApp</a></div></div></footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Carrinho de compras">
+  <div class="drawer-head"><h3>Seu pedido</h3><button class="close" id="closeCart" aria-label="Fechar carrinho">×</button></div>
+  <div class="cart-items" id="cartItems"><div class="cart-empty">Seu carrinho está esperando por uma delícia 🍕</div></div>
+  <div class="drawer-foot"><div class="total-row"><span>Subtotal</span><strong id="cartSubtotal">R$ 0,00</strong></div>
+    <div class="total-row" id="deliveryFeeRow"><span>Taxa de entrega</span><strong id="deliveryFeeValue">R$ 0,00</strong></div>
+    <div class="total-row"><span>Total do pedido</span><strong id="cartTotal">R$ 0,00</strong></div>
+    <form class="checkout-form" id="checkoutForm">
+      <div class="field"><label for="customerName">SEU NOME *</label><input id="customerName" required placeholder="Como podemos chamar você?"></div>
+      <div class="form-row"><div class="field"><label for="orderType">ENTREGA OU RETIRADA *</label><select id="orderType" required><option value="Entrega">Entrega</option><option value="Retirada no local">Retirada no local</option></select></div><div class="field"><label for="payment">PAGAMENTO *</label><select id="payment" required><option value="Pix">Pix</option><option value="Cartão de crédito">Cartão de crédito</option><option value="Cartão de débito">Cartão de débito</option><option value="Dinheiro">Dinheiro</option></select></div></div>
+      <div class="field" id="addressField"><label for="address">ENDEREÇO DE ENTREGA *</label><input id="address" placeholder="Rua, número e complemento"></div>
+      <div class="field" id="neighborhoodField"><label for="neighborhood">BAIRRO *</label><select id="neighborhood"><option value="">Selecione seu bairro</option></select></div>
+      <div class="field hidden" id="pixInfo"><label>PIX</label><div style="display:flex;gap:8px"><input id="pixKeyDisplay" readonly placeholder="Chave Pix informada pela pizzaria"><button type="button" class="btn btn-outline" id="copyPix" style="padding:8px 12px">Copiar</button></div><small id="pixCopied" style="color:#68d391;display:none">Chave Pix copiada!</small></div>
+      <div class="field hidden" id="changeField"><label for="changeFor">TROCO PARA QUANTO?</label><input id="changeFor" inputmode="decimal" placeholder="Ex.: 100,00"></div>
+      <div class="field"><label for="notes">OBSERVAÇÕES</label><textarea id="notes" placeholder="Ponto de referência, preferência ou observação..."></textarea></div>
+      <button class="checkout-btn" type="submit">Finalizar pedido pelo WhatsApp ↗</button>
+      <p class="checkout-hint">Ao finalizar, seu WhatsApp será aberto com o resumo do pedido para confirmação. O envio não é automático.</p>
+    </form>
+  </div>
+</aside>
+
+<div class="modal-wrap" id="builderModal" role="dialog" aria-modal="true" aria-labelledby="builderTitle">
+  <div class="modal"><div class="modal-head"><h3 id="builderTitle">Personalize sua pizza</h3><button class="close" id="closeBuilder" aria-label="Fechar">×</button></div>
+    <div class="builder">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px">
+  <button type="button" class="btn btn-outline" style="padding:10px;font-size:12px" onclick="window.setHalfMode(false)">1 Sabor (Inteira)</button>
+<button type="button" class="btn btn-red" style="padding:10px;font-size:12px" onclick="window.setHalfMode(true)">2 Sabores (Meio a Meio)</button>
+
+</div>
+
+      <div id="halfFields" class="hidden"><div><label for="flavorA">PRIMEIRO SABOR</label><select id="flavorA"></select></div><div><label for="flavorB">SEGUNDO SABOR</label><select id="flavorB"></select></div></div>
+      <div id="singleFlavorField"><label for="singleFlavor">SABOR</label><select id="singleFlavor"></select></div>
+      <div><label for="sizeSelect">TAMANHO</label><select id="sizeSelect"><option value="P">Pequena (P) · 4 fatias</option><option value="M" selected>Média (M) · 6 fatias</option><option value="G">Grande (G) · 8 fatias</option><option value="GG">Gigante (GG) · 12 fatias</option></select></div>
+      <div><label for="edgeSelect">BORDA RECHEADA</label><select id="edgeSelect"><option value="Tradicional">Tradicional (grátis)</option><option value="Catupiry">Catupiry (+ R$ 8,00)</option><option value="Cheddar">Cheddar (+ R$ 8,00)</option><option value="Chocolate">Chocolate (+ R$ 10,00)</option></select></div>
+      <div><label for="pizzaObservation">OBSERVAÇÕES DA PIZZA</label><textarea id="pizzaObservation" placeholder="Ex.: pouco orégano, sem cebola..."></textarea></div>
+      <div class="builder-price"><span>Valor calculado</span><strong id="builderPrice">R$ 0,00</strong></div>
+    </div>
+    <div class="modal-actions"><button class="btn btn-outline" id="cancelBuilder">Cancelar</button><button class="btn btn-red" id="confirmBuilder">Adicionar ao carrinho</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  "use strict";
+  const WHATSAPP = "5582996496603";
+  const SIZE_MULTIPLIER = {P:.72,M:1,G:1.28,GG:1.55};
+  const SIZE_LABEL = {P:"Pequena (P) · 4 fatias",M:"Média (M) · 6 fatias",G:"Grande (G) · 8 fatias",GG:"Gigante (GG) · 12 fatias"};
+  const EDGE_PRICE = {"Tradicional":0,Catupiry:8,Cheddar:8,Chocolate:10};
+  const products = [
+    {id:"banoffee",name:"Banoffee",category:"Destaque",price:43,desc:"Mussarela, doce de leite, banana, canela e açúcar.",tag:"Destaque",img:"https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=800&q=80"},
+    {id:"romeu",name:"Romeu e Julieta",category:"Destaque",price:40,desc:"Mussarela e goiabada.",tag:"Destaque",img:"https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80"},
+    {id:"meio-medio",name:"Pizza Meio a Meio Média",category:"Pizzas Meio a Meio",price:32,desc:"Escolha dois sabores para combinar em uma pizza média.",tag:"Monte do seu jeito",img:"https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=800&q=80",half:true},
+    {id:"meio-grande",name:"Pizza Meio a Meio Grande",category:"Pizzas Meio a Meio",price:38,desc:"Escolha dois sabores para combinar em uma pizza grande.",tag:"Monte do seu jeito",img:"https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=800&q=80",half:true},
+    {id:"mussarela",name:"Mussarela",category:"Tradicionais",price:32,desc:"Mussarela, molho artesanal e orégano.",tag:"Tradicional",img:"https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=800&q=80"},
+    {id:"marguerita",name:"Marguerita",category:"Tradicionais",price:32,desc:"Mussarela, tomate, manjericão e molho artesanal.",tag:"Tradicional",img:"https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=800&q=80"},
+    {id:"frango-catupiry",name:"Frango com Catupiry",category:"Tradicionais",price:32,desc:"Frango desfiado temperado e Catupiry cremoso.",tag:"Tradicional",img:"https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80"},
+    {id:"frango-sem-catupiry",name:"Frango sem Catupiry",category:"Tradicionais",price:32,desc:"Frango desfiado temperado e mussarela.",tag:"Tradicional",img:"https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80"},
+    {id:"calabresa",name:"Calabresa",category:"Tradicionais",price:32,desc:"Calabresa fatiada, mussarela e molho artesanal.",tag:"Tradicional",img:"https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=800&q=80"},
+    {id:"calabresa-sem-cebola",name:"Calabresa sem cebola",category:"Tradicionais",price:32,desc:"Calabresa fatiada e mussarela, sem cebola.",tag:"Tradicional",img:"https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=800&q=80"},
+    {id:"mista",name:"Mista",category:"Tradicionais",price:32,desc:"Presunto, mussarela, tomate e orégano.",tag:"Tradicional",img:"https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=800&q=80"},
+    {id:"alho-oleo",name:"Alho e Óleo",category:"Tradicionais",price:32,desc:"Alho dourado, azeite, mussarela e orégano.",tag:"Tradicional",img:"https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=800&q=80"},
+    {id:"sertaneja",name:"Sertaneja",category:"Especiais",price:45,desc:"Carne de sol com queijo coalho.",tag:"Especial",img:"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80"},
+    {id:"frango-bacon",name:"Frango com bacon",category:"Especiais",price:43,desc:"Frango temperado, bacon crocante e mussarela.",tag:"Especial",img:"https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80"},
+    {id:"atum",name:"Atum",category:"Especiais",price:38,desc:"Atum selecionado, mussarela e temperos.",tag:"Especial",img:"https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=800&q=80"},
+    {id:"camarao-catupiry",name:"Camarão com Catupiry",category:"Especiais",price:47,desc:"Camarões selecionados e Catupiry cremoso.",tag:"Especial",img:"https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=800&q=80"},
+    {id:"carne-sol-mussarela",name:"Carne de Sol com Mussarela",category:"Especiais",price:35,desc:"Carne de sol desfiada e mussarela.",tag:"Especial",img:"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80"},
+    {id:"chocolate",name:"Chocolate",category:"Doces",price:39.9,desc:"Chocolate cremoso e raspas de chocolate.",tag:"Doce",img:"https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=800&q=80"},
+    {id:"coca",name:"Refrigerante 2L",category:"Bebidas",price:12.9,desc:"Consulte os sabores disponíveis no atendimento.",tag:"2 litros",img:"https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=800&q=80",drink:true},
+    {id:"refri1",name:"Refrigerante 1L",category:"Bebidas",price:8.9,desc:"Uma opção geladinha para acompanhar sua pizza.",tag:"1 litro",img:"https://images.unsplash.com/photo-1581636625402-29b2a704ef13?auto=format&fit=crop&w=800&q=80",drink:true},
+    {id:"suco",name:"Suco de Uva 1L",category:"Bebidas",price:11.9,desc:"Suco de uva integral para completar a experiência.",tag:"1 litro",img:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=800&q=80",drink:true}
+  ];
+  const combos = {
+    dupla:{name:"Combo Dupla Real",price:69.9,detail:"1 pizza grande tradicional + 1 refrigerante 1L"},
+    banquete:{name:"Banquete da Coroa",price:99.9,detail:"1 pizza grande especial + 1 pizza doce pequena + refrigerante 2L"},
+    familia:{name:"Reino Completo",price:119.9,detail:"2 pizzas grandes tradicionais + refrigerante 2L"}
+  };
+  let cart = [];
+  let activeProduct = null;
+  let halfMode = false;
+  const $ = id => document.getElementById(id);
+  const money = value => value.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+  const escapeHtml = value => String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  function showToast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>el.classList.remove("show"),2400);}
+  function isOpenNow(){
+    const now=new Date(), day=now.getDay(), minutes=now.getHours()*60+now.getMinutes();
+    return day>=0 && day<=6 && minutes>=1110 && minutes<1440;
+  }
+  function updateStatus(){const open=isOpenNow(),el=$("openStatus");el.className="status "+(open?"open":"closed");el.innerHTML='<i class="dot"></i><span>'+(open?"Aberto Agora":"Fechado")+'</span>';}
+  function renderProducts(category="Todas"){
+    const categories=["Destaque","Pizzas Meio a Meio","Tradicionais","Especiais","Doces","Bebidas"];
+    const selected=category==="Todas"?categories:[category];
+    $("productGrid").innerHTML=selected.map(cat=>{
+      const list=products.filter(p=>p.category===cat);
+      if(!list.length)return "";
+      return `<section class="product-group" data-group="${cat}"><button class="group-toggle" type="button" aria-expanded="true"><span>${cat}</span><span class="group-arrow">⌄</span></button><div class="group-products">${list.map(p=>`<article class="product" data-product-name="${escapeHtml((p.name+" "+p.desc).toLowerCase())}"><div class="product-body"><div class="product-copy"><h3>${escapeHtml(p.name)}</h3><span class="cashback">● Receba a partir de R$ 0,96 em cashback</span><p>${escapeHtml(p.desc)}</p><div class="product-bottom"><span class="from">${money(p.price)}<small>${p.drink?"preço unitário":"a partir de · tamanho P"}</small></span></div></div><div class="product-img"><img src="${p.img}" alt="${escapeHtml(p.name)}" loading="lazy"><button class="add-btn" type="button" data-add="${p.id}" aria-label="Adicionar ${escapeHtml(p.name)}">＋</button></div></div></article>`).join("")}</div></section>`;
+    }).join("")||'<div class="empty">Nenhum produto encontrado.</div>';
+  }
+  function openBuilder(product,half=false){
+    window.setHalfMode = (isHalf) => openBuilder(activeProduct, isHalf);
+
+    activeProduct=product;halfMode=half;
+    $("builderTitle").textContent=half?"Monte sua pizza meio a meio":"Personalize sua pizza";
+    $("halfFields").classList.toggle("hidden",!half);
+    $("singleFlavorField").classList.toggle("hidden",half);
+    const pizzaProducts=products.filter(p=>!p.drink&&!p.half&&p.category!=="Doces"&&p.category!=="Destaque");
+    const options=pizzaProducts.map(p=>`<option value="${p.id}">${escapeHtml(p.name)}</option>`).join("");
+    $("singleFlavor").innerHTML=products.filter(p=>!p.drink&&!p.half).map(p=>`<option value="${p.id}">${escapeHtml(p.name)}</option>`).join("");
+    $("flavorA").innerHTML=options;$("flavorB").innerHTML=options;
+    if(product && product.half){
+      $("flavorA").value=pizzaProducts[0]?.id||"";
+      $("flavorB").value=pizzaProducts[1]?.id||pizzaProducts[0]?.id||"";
+      $("sizeSelect").value=product.id==="meio-grande"?"G":"M";
+    } else if(product){
+      $("singleFlavor").value=product.id;$("flavorA").value=product.id;$("flavorB").value=pizzaProducts.find(p=>p.id!==product.id)?.id||product.id;
+    }
+    $("sizeSelect").value="M";$("edgeSelect").value="Tradicional";$("pizzaObservation").value="";updateBuilderPrice();
+    $("builderModal").classList.add("show");document.body.classList.add("lock");
+  }
+  function selectedBase(){
+    if(halfMode){const a=products.find(p=>p.id===$("flavorA").value),b=products.find(p=>p.id===$("flavorB").value);return Math.max(a?.price||0,b?.price||0);}
+    return products.find(p=>p.id===$("singleFlavor").value)?.price||0;
+  }
+  function calcBuilder(){const base=selectedBase()*SIZE_MULTIPLIER[$("sizeSelect").value];return base+EDGE_PRICE[$("edgeSelect").value];}
+  function updateBuilderPrice(){$("builderPrice").textContent=money(calcBuilder());}
+  function closeBuilder(){$("builderModal").classList.remove("show");document.body.classList.remove("lock");}
+  function addToCart(item){cart.push({...item,key:Date.now()+Math.random()});renderCart();showToast("Adicionado ao carrinho!");}
+  function addSimpleProduct(product){addToCart({name:product.name,detail:"Unidade",price:product.price,qty:1});}
+  function renderCart(){
+    $("cartCount").textContent=cart.reduce((sum,item)=>sum+item.qty,0);
+    if(!cart.length){$("cartItems").innerHTML='<div class="cart-empty">Seu carrinho está esperando por uma delícia 🍕</div>';}
+    else{$("cartItems").innerHTML=cart.map(item=>`<div class="cart-line"><div><strong>${escapeHtml(item.name)}</strong><small>${escapeHtml(item.detail)}</small><div class="qty"><button data-qty="-1" data-key="${item.key}" aria-label="Diminuir">−</button><span>${item.qty}</span><button data-qty="1" data-key="${item.key}" aria-label="Aumentar">+</button></div></div><div class="line-price">${money(item.price*item.qty)}<br><button data-remove="${item.key}" style="background:none;border:0;color:#bd8279;font-size:10px;margin-top:8px">Remover</button></div></div>`).join("");}
+    const subtotal=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
+    const fee=selectedDeliveryFee();
+    $("cartSubtotal").textContent=money(subtotal);
+    $("deliveryFeeValue").textContent=money(fee);
+    $("deliveryFeeRow").classList.toggle("hidden",$("orderType").value!=="Entrega");
+    $("cartTotal").textContent=money(subtotal+($("orderType").value==="Entrega"?fee:0));
+  }
+  function selectedDeliveryFee(){
+    const n=$("neighborhood")?.value;
+    return (window.rmCfg?.deliveryFees||[]).find(x=>x.name===n)?.fee||0;
+  }
+  function showCart(){$("overlay").classList.add("show");$("drawer").classList.add("show");document.body.classList.add("lock");}
+  function hideCart(){$("overlay").classList.remove("show");$("drawer").classList.remove("show");document.body.classList.remove("lock");}
+  function addCombo(id){const c=combos[id];if(c)addToCart({name:c.name,detail:c.detail,price:c.price,qty:1});}
+  $("categoryTabs").addEventListener("click",e=>{const btn=e.target.closest("[data-category]");if(!btn)return;document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t===btn));renderProducts(btn.dataset.category);});
+  $("productGrid").addEventListener("click",e=>{const btn=e.target.closest("[data-add]");if(!btn)return;const p=products.find(x=>x.id===btn.dataset.add);if(!p)return;if(p.drink)addSimpleProduct(p);else openBuilder(p,!!p.half);});
+  document.querySelector(".combo-grid").addEventListener("click",e=>{const btn=e.target.closest("[data-combo]");if(btn)addCombo(btn.dataset.combo);});
+  $("sizeSelect").addEventListener("change",updateBuilderPrice);$("edgeSelect").addEventListener("change",updateBuilderPrice);$("singleFlavor").addEventListener("change",updateBuilderPrice);$("flavorA").addEventListener("change",updateBuilderPrice);$("flavorB").addEventListener("change",updateBuilderPrice);
+  $("confirmBuilder").addEventListener("click",()=>{
+    const size=$("sizeSelect").value,edge=$("edgeSelect").value,edgeText=edge==="Tradicional"?"Borda tradicional":`Borda ${edge}`,observation=$("pizzaObservation").value.trim();
+    let name,detail;
+    if(halfMode){const a=products.find(p=>p.id===$("flavorA").value),b=products.find(p=>p.id===$("flavorB").value);if(a.id===b.id){showToast("Escolha dois sabores diferentes.");return;}name="Pizza meio a meio";detail=`${a.name} + ${b.name} · ${SIZE_LABEL[size]} · ${edgeText}${observation?" · Obs.: "+observation:""}`;}
+    else{const p=products.find(x=>x.id===$("singleFlavor").value);name=p.name;detail=`${SIZE_LABEL[size]} · ${edgeText}${observation?" · Obs.: "+observation:""}`;}
+    addToCart({name,detail,price:calcBuilder(),qty:1});closeBuilder();
+  });
+  ["closeBuilder","cancelBuilder"].forEach(id=>$(id).addEventListener("click",closeBuilder));
+  $("builderModal").addEventListener("click",e=>{if(e.target===$("builderModal"))closeBuilder();});
+  $("openCart").addEventListener("click",showCart);$("closeCart").addEventListener("click",hideCart);$("overlay").addEventListener("click",hideCart);
+  $("cartItems").addEventListener("click",e=>{
+    const qtyBtn=e.target.closest("[data-qty]"),remove=e.target.closest("[data-remove]");
+    if(qtyBtn){const item=cart.find(x=>String(x.key)===qtyBtn.dataset.key);if(item){item.qty+=Number(qtyBtn.dataset.qty);if(item.qty<=0)cart=cart.filter(x=>x!==item);renderCart();}}
+    if(remove){cart=cart.filter(x=>String(x.key)!==remove.dataset.remove);renderCart();}
+  });
+  $("orderType").addEventListener("change",()=>{$("addressField").classList.toggle("hidden",$("orderType").value!=="Entrega");$("neighborhoodField").classList.toggle("hidden",$("orderType").value!=="Entrega");$("address").required=$("orderType").value==="Entrega";$("neighborhood").required=$("orderType").value==="Entrega";renderCart();});
+  $("payment").addEventListener("change",()=>{$("changeField").classList.toggle("hidden",$("payment").value!=="Dinheiro");$("pixInfo").classList.toggle("hidden",$("payment").value!=="Pix");});
+  $("neighborhood").addEventListener("change",renderCart);
+  $("copyPix").addEventListener("click",async()=>{const v=$("pixKeyDisplay").value;if(!v)return showToast("A pizzaria ainda não cadastrou a chave Pix.");try{await navigator.clipboard.writeText(v);$("pixCopied").style.display="block";showToast("Chave Pix copiada!");}catch(e){$("pixKeyDisplay").select();document.execCommand("copy");showToast("Chave Pix copiada!");}});
+  $("checkoutForm").addEventListener("submit",async e=>{
+    e.preventDefault();if(!cart.length){showToast("Adicione pelo menos um item ao carrinho.");return;}
+    const name=$("customerName").value.trim(),type=$("orderType").value,payment=$("payment").value,address=$("address").value.trim(),neighborhood=$("neighborhood").value,change=$("changeFor").value.trim(),notes=$("notes").value.trim();
+    if(!name){$("customerName").focus();return;}if(type==="Entrega"&&!address){$("address").focus();return;}if(type==="Entrega"&&!neighborhood){$("neighborhood").focus();showToast("Selecione seu bairro.");return;}
+    const subtotal=cart.reduce((sum,item)=>sum+item.price*item.qty,0),fee=type==="Entrega"?selectedDeliveryFee():0,total=subtotal+fee;
+    let message=`🍕 *PEDIDO — PIZZARIA REAL MASSA*\\n`;
+    message+=`━━━━━━━━━━━━━━━━━━\\n*Cliente:* ${name}\\n*Tipo:* ${type}\\n`;
+    if(type==="Entrega")message+=`*Endereço:* ${address}\\n*Bairro:* ${neighborhood}\\n*Taxa de entrega:* ${money(fee)}\\n`;
+    message+=`\\n*ITENS DO PEDIDO*\\n`;
+    cart.forEach((item,i)=>{message+=`\\n${i+1}. ${item.qty}x ${item.name}\\n   ${item.detail}\\n   ${money(item.price*item.qty)}\\n`;});
+    message+=`\\n━━━━━━━━━━━━━━━━━━\\n*Subtotal: ${money(subtotal)}*\\n*TOTAL: ${money(total)}*\\n*Pagamento:* ${payment}\\n`;
+    if(payment==="Dinheiro"&&change)message+=`*Troco para:* R$ ${change}\\n`;
+    if(notes)message+=`*Observações:* ${notes}\\n`;
+    message+=`\\n_Sabor que reina, momentos que ficam._`;
+    if(window.rmSaveOrder){const saved=await window.rmSaveOrder({name,wa:$("customerWa")?.value.replace(/\D/g,"")||"",type,address,neighborhood,payment,change,notes,cart,total,fee});if(!saved){showToast("Não foi possível registrar o pedido. Tente novamente.");return;}}
+    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`,"_blank","noopener");
+  });
+  $("menuToggle").addEventListener("click",()=>$("navLinks").classList.toggle("show"));
+  $("navLinks").addEventListener("click",e=>{if(e.target.closest("a"))$("navLinks").classList.remove("show");});
+  $("year").textContent=new Date().getFullYear();
+  renderProducts();renderCart();updateStatus();setInterval(updateStatus,30000);
+  window._rmProducts = products; window._rmRender = renderProducts;
+
+  // Meio a meio também pode ser iniciado pelo link abaixo do cardápio (atalho acessível).
+  const halfShortcut=document.createElement("button");halfShortcut.className="tab";halfShortcut.textContent="Monte meio a meio";halfShortcut.style.margin="0 auto 28px";halfShortcut.style.display="block";halfShortcut.addEventListener("click",()=>openBuilder(products.find(p=>p.id==="mussarela"),true));$("categoryTabs").after(halfShortcut);
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  .adm-top{position:fixed;top:15px;right:145px;z-index:95;background:#1a1208;color:var(--gold);border:1px solid var(--gold);padding:8px 11px;border-radius:8px;font-weight:800;font-size:11px;display:flex;align-items:center;gap:4px;box-shadow:0 4px 15px #000a}
+  .adm-top:hover{background:var(--gold);color:#1a1208}
+  .rm-box{width:min(860px,100%);max-height:92dvh;display:flex;flex-direction:column;padding:0;overflow:hidden}
+  .rm-head{padding:15px 20px;background:#120e0b;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+  .rm-tabs{display:flex;gap:6px;padding:10px 18px;background:#16110e;border-bottom:1px solid var(--line);overflow-x:auto}
+  .rm-tab{padding:8px 12px;border-radius:7px;border:1px solid #3f2f21;background:transparent;color:#cbbba8;font-size:11px;font-weight:700;white-space:nowrap}
+  .rm-tab.active{background:var(--gold);color:#1a1208;border-color:var(--gold)}
+  .rm-body{padding:16px 20px;overflow-y:auto;flex:1;display:grid;gap:14px}
+  .rm-card{background:#120e0b;border:1px solid var(--line);border-radius:10px;padding:14px}
+  .rm-card h4{margin:0 0 10px;color:var(--gold);font-size:13px}
+  .swatches{display:flex;gap:9px;flex-wrap:wrap;margin-top:6px}
+  .swatch{width:34px;height:34px;border-radius:8px;border:2px solid transparent;cursor:pointer}
+  .swatch.active{border-color:#fff;transform:scale(1.08)}
+  .rm-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;background:#1b1410;border:1px solid #ffffff12;border-radius:8px;margin-bottom:8px;font-size:12px}
+  .btn-xs{padding:6px 10px;border-radius:6px;font-size:11px;font-weight:700;border:0}
+  .ped-card{background:#1b1410;border:1px solid var(--line);border-radius:9px;padding:12px;margin-bottom:10px;font-size:12px}
+  .ped-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff15;padding-bottom:8px;margin-bottom:8px}
+  .ped-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+</style>
+
+<button class="adm-top" id="btnRmAdm">⚙️ ADM</button>
+
+<div class="modal-wrap" id="rmLoginModal">
+  <div class="modal" style="max-width:360px">
+    <div class="modal-head"><h3>Painel ADM</h3><button class="close" id="rmCloseLogin">×</button></div>
+    <form id="rmLoginForm" class="checkout-form">
+      <div class="field"><label>USUÁRIO</label><input id="rmUser" value="admin" required></div>
+      <div class="field"><label>SENHA</label><input id="rmPass" type="password" placeholder="1234" required></div>
+      <button type="submit" class="btn btn-red" style="width:100%;margin-top:6px">Entrar</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal-wrap" id="rmPanelModal">
+  <div class="modal rm-box">
+    <div class="rm-head">
+      <div><h3 style="margin:0;font-size:18px">⚙️ Gerenciamento Real Massa</h3><small style="color:var(--gold)">Conectado ao Supabase</small></div>
+      <button class="close" id="rmClosePanel">×</button>
+    </div>
+    <div class="rm-tabs" id="rmTabs">
+      <button class="rm-tab active" data-t="pedidos">1. Pedidos & Comandas</button>
+      <button class="rm-tab" data-t="clientes">2. Clientes</button>
+      <button class="rm-tab" data-t="site">3. Editar Todo o Site</button>
+      <button class="rm-tab" data-t="cardapio">4. Cardápio</button>
+      <button class="rm-tab" data-t="senha">5. Senha</button>
+    </div>
+    <div class="rm-body">
+      <div id="tab-pedidos" class="rm-sec">
+        <div class="rm-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <h4 style="margin:0">Pedidos Recebidos</h4>
+            <button type="button" class="btn-xs" style="background:var(--gold);color:#1a1208" id="btnRefreshPed">🔄 Atualizar</button>
+          </div>
+          <div id="listaPedidos">Carregando pedidos...</div>
+        </div>
+      </div>
+      <div id="tab-clientes" class="rm-sec hidden">
+        <div class="rm-card"><h4>Clientes Cadastrados (<span id="qtdClientes">0</span>)</h4><div id="listaClientes">Carregando...</div></div>
+      </div>
+      <div id="tab-site" class="rm-sec hidden">
+        <div class="rm-card">
+          <h4>Identidade, Contato e Cores</h4>
+          <div class="checkout-form">
+            <div class="form-row"><div class="field"><label>NOME DA PIZZARIA</label><input id="edName"></div><div class="field"><label>SUBTÍTULO</label><input id="edSub"></div></div>
+            <div class="form-row"><div class="field"><label>WHATSAPP (55+DDD+NÚMERO)</label><input id="edWa"></div><div class="field"><label>TELEFONE NA TELA</label><input id="edPhone"></div></div>
+            <div class="form-row"><div class="field"><label>HORÁRIO</label><input id="edHours"></div><div class="field"><label>STATUS</label><select id="edStatus"><option value="auto">Automático (18:30 às 00:00)</option><option value="open">Forçar ABERTO</option><option value="closed">Forçar FECHADO</option></select></div></div>
+            <div class="field"><label>PALETA DE CORES (6 OPÇÕES)</label><div class="swatches" id="edColors"></div></div>
+          </div>
+        </div>
+        <div class="rm-card">
+          <h4>Entrega e pagamento</h4>
+          <div class="checkout-form">
+            <div class="field"><label>CHAVE PIX</label><input id="edPixKey" placeholder="CPF, CNPJ, e-mail, telefone ou chave aleatória"></div>
+            <div class="field"><label>BAIRROS E TAXAS (um por linha: Bairro|Taxa)</label><textarea id="edDeliveryFees" rows="5" placeholder="Centro|5\nJatiúca|8\nPonta Verde|10"></textarea></div>
+            <button type="button" class="btn btn-green" id="btnSaveDelivery">Salvar entrega e Pix</button>
+          </div>
+        </div>
+        <div class="rm-card">
+          <h4>Textos e Fotos do Site</h4>
+          <div class="checkout-form">
+            <div class="field"><label>TÍTULO DA CAPA</label><input id="edHeroTitle"></div>
+            <div class="field"><label>TEXTO DA CAPA</label><textarea id="edHeroDesc"></textarea></div>
+            <div class="field"><label>URL FOTO CAPA</label><input id="edHeroImg"></div>
+            <div class="field"><label>TEXTO NOSSA HISTÓRIA</label><textarea id="edAboutText"></textarea></div>
+            <div class="field"><label>URL FOTO HISTÓRIA</label><input id="edAboutImg"></div>
+            <button type="button" class="btn btn-green" id="btnSaveAllSite">💾 Salvar Tudo na Nuvem</button>
+          </div>
+        </div>
+      </div>
+      <div id="tab-cardapio" class="rm-sec hidden">
+        <div class="rm-card">
+          <h4>Adicionar Novo Item</h4>
+          <form id="rmAddProdForm" class="checkout-form">
+            <div class="form-row"><div class="field"><label>NOME</label><input id="rmPName" required></div><div class="field"><label>CATEGORIA</label><select id="rmPCat"><option value="Tradicionais">Tradicionais</option><option value="Especiais">Especiais</option><option value="Doces">Doces</option><option value="Bebidas">Bebidas</option></select></div></div>
+            <div class="form-row"><div class="field"><label>PREÇO (R$)</label><input id="rmPPrice" type="number" step="0.01" required></div><div class="field"><label>ETIQUETA</label><input id="rmPTag" placeholder="Ex: Especial"></div></div>
+            <div class="field"><label>LINK DA FOTO (URL)</label><input id="rmPImg" required value="https://unsplash.com"></div>
+            <div class="field"><label>DESCRIÇÃO</label><input id="rmPDesc" required></div>
+            <button type="submit" class="btn btn-green">Adicionar Item</button>
+          </form>
+        </div>
+        <div class="rm-card"><h4>Itens Extras Salvos</h4><div id="rmProdList"></div></div>
+      </div>
+      <div id="tab-senha" class="rm-sec hidden">
+        <div class="rm-card">
+          <h4>Alterar Senha do ADM</h4>
+          <form id="rmPassForm" class="checkout-form"><div class="field"><label>NOVA SENHA</label><input id="rmNewPass" type="password" required></div><button type="submit" class="btn btn-red">Salvar Senha</button></form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  const sb = window.supabase.createClient("https://wbcrhgaikbiaftvtjfqx.supabase.co", "sb_publishable_EJP6GfoVoX7QBMfjsVnGCw_rN4oPstJ");
+  const $ = id => document.getElementById(id);
+  const PRESETS = [{gold:"#D4AF37",red:"#c92a2a"},{gold:"#f59e0b",red:"#dc2626"},{gold:"#22c55e",red:"#b91c1c"},{gold:"#fb7185",red:"#e11d48"},{gold:"#38bdf8",red:"#2563eb"},{gold:"#e07a5f",red:"#9b2226"}];
+  let cfg = { pass:"1234", name:"Real Massa", sub:"Pizzaria artesanal", wa:"5582996496603", phone:"(82) 99649-6603", hours:"Todos os dias · 18:30 às 00:00", status:"auto", gold:"#D4AF37", red:"#c92a2a", heroTitle:"Uma experiência de outro reino.", heroDesc:"Massa artesanal, ingredientes selecionados e aquele sabor irresistível de pizza feita com carinho.", heroImg:"https://unsplash.com", aboutText:"A Real Massa nasceu para celebrar o prazer de compartilhar uma boa pizza. Cada detalhe importa.", aboutImg:"https://unsplash.com", extraProducts:[], pixKey:"", deliveryFees:[] };
+
+  async function initCloud(){
+    const { data } = await sb.from("realmassa_config").select("dados").eq("id","principal").maybeSingle();
+    if(data && data.dados) cfg = { ...cfg, ...data.dados };
+    else await sb.from("realmassa_config").upsert({ id:"principal", dados:cfg });
+    window.rmCfg=cfg;
+    applySite(); enhanceCheckout(); populateNeighborhoods();
+  }
+
+  function applySite(){
+    document.documentElement.style.setProperty("--gold", cfg.gold);
+    document.documentElement.style.setProperty("--red", cfg.red);
+    if(document.querySelector(".brand strong")) document.querySelector(".brand strong").textContent = cfg.name;
+    if(document.querySelector(".brand small")) document.querySelector(".brand small").textContent = cfg.sub;
+    if(document.querySelector(".hero p")) document.querySelector(".hero p").textContent = cfg.heroDesc;
+    if(document.querySelector(".hero")) document.querySelector(".hero").style.backgroundImage = `linear-gradient(90deg,rgba(15,13,12,.97),rgba(15,13,12,.6)),url('${cfg.heroImg}')`;
+    if(document.querySelector(".about-copy p")) document.querySelector(".about-copy p").textContent = cfg.aboutText;
+    if(document.querySelector(".about-photo img")) document.querySelector(".about-photo img").src = cfg.aboutImg;
+    document.querySelectorAll('a[href*="wa.me"]:not(.wa-float)').forEach(a => a.href = `https://wa.me/${cfg.wa}`);
+    const infos = document.querySelectorAll(".info div");
+    if(infos[0]) infos[0].innerHTML = `<b>Funcionamento</b>${cfg.hours}`;
+    if(infos[2]) infos[2].innerHTML = `<b>Peça pelo WhatsApp</b>${cfg.phone}`;
+    if(cfg.status !== "auto"){ const st = $("openStatus"); if(st){ st.className = "status " + cfg.status; st.innerHTML = `<i class="dot"></i><span>${cfg.status==="open"?"Aberto Agora":"Fechado"}</span>`; } }
+    const grid = $("productGrid");
+    if(grid && cfg.extraProducts){
+      document.querySelectorAll(".cloud-prod").forEach(e => e.remove());
+      cfg.extraProducts.forEach(p => {
+        const el = document.createElement("article"); el.className = "product cloud-prod";
+        el.innerHTML = `<div class="product-img"><img src="${p.img}"><span class="tag">${p.tag}</span></div><div class="product-body"><h3>${p.name}</h3><p>${p.desc}</p><div class="product-bottom"><span class="from">R$ ${Number(p.price).toFixed(2).replace('.',',')}<small>${p.category}</small></span><a href="https://wa.me/${cfg.wa}?text=${encodeURIComponent('Olá! Quero pedir: '+p.name)}" target="_blank" class="add-btn">Pedir +</a></div></div>`;
+        grid.prepend(el);
+      });
+    }
+  }
+
+  function populateNeighborhoods(){
+    window.rmCfg=cfg;
+    const sel=$("neighborhood");if(!sel)return;
+    const current=sel.value;
+    sel.innerHTML='<option value="">Selecione seu bairro</option>'+(cfg.deliveryFees||[]).map(x=>`<option value="${escapeHtml(x.name)}">${escapeHtml(x.name)} — ${money(x.fee)}</option>`).join("");
+    if(current)sel.value=current;
+    sel.required=$("orderType").value==="Entrega";
+    $("neighborhoodField").classList.toggle("hidden",$("orderType").value!=="Entrega");
+    $("address").required=$("orderType").value==="Entrega";
+    $("pixKeyDisplay").value=cfg.pixKey||"";
+    $("pixInfo").classList.toggle("hidden",$("payment").value!=="Pix");
+    renderCart();
+  }
+  window.rmPopulateNeighborhoods=populateNeighborhoods;
+
+  function enhanceCheckout(){
+    const form = $("checkoutForm"); if(!form || $("cliWaField")) return;
+    const div = document.createElement("div"); div.className = "field"; div.id = "cliWaField";
+    div.innerHTML = `<label>SEU WHATSAPP (Puxa seu endereço salvo) *</label><input id="customerWa" required placeholder="82999999999">`;
+    form.insertBefore(div, form.children[1]);
+    $("customerWa").addEventListener("blur", async () => {
+      const w = $("customerWa").value.replace(/\D/g,""); if(w.length < 10) return;
+      const { data } = await sb.from("realmassa_clientes").select("*").eq("whatsapp", w).maybeSingle();
+      if(data){ $("customerName").value = data.nome; $("address").value = data.rua || ""; alert("Bem-vindo de volta, " + data.nome + "!"); }
+    });
+    window.rmSaveOrder = async order => {
+      const wa=order.wa||$("customerWa").value.replace(/\D/g,"");
+      const itens=order.cart.map(i=>`${i.qty}x ${i.name} | ${i.detail} | ${money(i.price*i.qty)}`);
+      if(wa && order.name) await sb.from("realmassa_clientes").upsert({nome:order.name,whatsapp:wa,rua:order.address},{onConflict:"whatsapp"});
+      const payload={cliente_nome:order.name,cliente_whatsapp:wa,tipo_entrega:order.type,endereco_completo:order.type==="Entrega"?`${order.address} — ${order.neighborhood}`:"Retirada",itens,total:order.total,pagamento:order.payment,troco:order.change,observacoes:order.notes};
+      const {error}=await sb.from("realmassa_pedidos").insert(payload);
+      if(error){console.error("Falha ao salvar pedido:",error);return false;}
+      return true;
+    };
+  }
+
+  window._imprimirComanda = (ped, via) => {
+    const w = window.open("","_blank","width=380,height=600");
+    const itensHtml = (ped.itens||[]).map(i => {const clean=via==="pizzaiolo"?String(i).replace(/\\s*\\|\\s*R\\$.*$/,""):i;return `<div style="border-bottom:1px dashed #000;padding:6px 0;font-size:14px"><b>${clean}</b></div>`;}).join("");
+    if(via === "pizzaiolo") w.document.write(`<html><body style="font-family:monospace;padding:12px;width:280px"><h2 style="text-align:center;margin:0">*** PIZZAIOLO ***</h2><p style="text-align:center;font-size:16px"><b>PEDIDO #${ped.id}</b></p><hr>${itensHtml}<hr><p style="font-size:15px"><b>OBS:</b> ${ped.observacoes || "Nenhuma"}</p><script>window.print();<\/script>
+
+
+</body></html>`);
+    else w.document.write(`<html><body style="font-family:monospace;padding:14px;width:300px"><h2 style="text-align:center;margin:0">${cfg.name.toUpperCase()}</h2><p style="text-align:center"><b>ENTREGADOR — PEDIDO #${ped.id}</b></p><hr><p><b>CLIENTE:</b> ${ped.cliente_nome}<br><b>TEL:</b> ${ped.cliente_whatsapp}<br><b>TIPO:</b> ${ped.tipo_entrega}<br><b>ENDEREÇO:</b> ${ped.endereco_completo || "Retirada"}</p><p><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ped.endereco_completo||"")}" target="_blank">ABRIR ROTA NO GOOGLE MAPS</a></p><hr>${itensHtml}<hr><p style="font-size:15px"><b>TOTAL: R$ ${Number(ped.total).toFixed(2)}</b><br><b>PAG:</b> ${ped.pagamento}<br>${ped.troco ? "<b>TROCO P/:</b> R$ "+ped.troco : ""}</p><p><b>OBS:</b> ${ped.observacoes || "-"}</p><script>window.print();<\/script>
+
+
+</body></html>`);
+    w.document.close();
+  };
+
+  async function loadPedidos(){
+    $("listaPedidos").innerHTML = "Buscando pedidos...";
+    const { data } = await sb.from("realmassa_pedidos").select("*").order("id", { ascending: false }).limit(25);
+    $("listaPedidos").innerHTML = (data && data.length) ? data.map(p => `<div class="ped-card"><div class="ped-top"><strong>Pedido #${p.id} — ${p.cliente_nome}</strong><span style="color:var(--gold)">R$ ${Number(p.total).toFixed(2)}</span></div><div><b>${p.tipo_entrega}:</b> ${p.endereco_completo || "Balcão"} | <b>Pag:</b> ${p.pagamento}</div><div style="color:#ccc;margin-top:5px">${(p.itens||[]).join("<br>")}</div><div class="ped-btns"><button type="button" class="btn-xs" style="background:#e67700;color:#fff" onclick='window._imprimirComanda(${JSON.stringify(p)},"pizzaiolo")'>🖨️ Comanda Pizzaiolo</button><button type="button" class="btn-xs" style="background:#2b8a3e;color:#fff" onclick='window._imprimirComanda(${JSON.stringify(p)},"entregador")'>🛵 Comanda Entregador</button></div></div>`).join("") : "Nenhum pedido recebido ainda.";
+  }
+
+  window._setPedidoStatus=async(id,status)=>{
+    const {error}=await sb.from("realmassa_pedidos").update({status_pedido:status}).eq("id",id);
+    if(error){alert("Para ativar os status, execute o SQL de atualização do banco que acompanha este arquivo. Detalhe: "+error.message);return;}
+    loadPedidos();
+  };
+  $("trackOrderBtn").onclick=async()=>{
+    const phone=$("trackPhone").value.replace(/\D/g,"");
+    if(phone.length<10){$("trackResult").textContent="Digite o WhatsApp com DDD.";return;}
+    const {data,error}=await sb.from("realmassa_pedidos").select("id,status_pedido,created_at").eq("cliente_whatsapp",phone).order("id",{ascending:false}).limit(1);
+    if(error){$("trackResult").textContent="Não foi possível consultar agora. Verifique a atualização do banco.";return;}
+    if(!data?.length){$("trackResult").textContent="Nenhum pedido encontrado para esse WhatsApp.";return;}
+    $("trackResult").innerHTML=`Pedido #${data[0].id} — <b>${data[0].status_pedido||"Recebido"}</b>`;
+  };
+  try{sb.channel("realmassa-pedidos-status").on("postgres_changes",{event:"*",schema:"public",table:"realmassa_pedidos"},()=>{if($("rmPanelModal").classList.contains("show"))loadPedidos();}).subscribe();}catch(e){console.warn("Realtime indisponível",e);}
+
+  async function loadClientes(){
+    const { data } = await sb.from("realmassa_clientes").select("*").order("criado_em", { ascending: false });
+    $("qtdClientes").textContent = data ? data.length : 0;
+    $("listaClientes").innerHTML = (data||[]).map(c => `<div class="rm-row"><div><b>${c.nome}</b> (${c.whatsapp})<br><small style="color:#aaa">${c.rua||""}</small></div><a href="https://wa.me/${c.whatsapp}" target="_blank" class="btn-xs" style="background:var(--green);color:#000">WhatsApp</a></div>`).join("") || "Nenhum cliente cadastrado.";
+     window._rmSb = sb;
+ window._rmSb = sb;}
+
+    const abrirLoginAdm = () => { const m = $("rmLoginModal"); m.style.zIndex = "9999"; m.style.display = "grid"; m.classList.add("show"); };
+    if($("btnRmAdm")) $("btnRmAdm").onclick = abrirLoginAdm;
+    if($("linkMenuAdm")) $("linkMenuAdm").onclick = e => { e.preventDefault(); abrirLoginAdm(); };
+
+  $("rmCloseLogin").onclick = () => { $("rmLoginModal").style.display = "none"; $("rmLoginModal").classList.remove("show"); };
+  $("rmClosePanel").onclick = () => { $("rmPanelModal").style.display = "none"; $("rmPanelModal").classList.remove("show"); };
+
+  $("btnRefreshPed").onclick = loadPedidos;
+
+  $("rmLoginForm").onsubmit = e => {
+    e.preventDefault();
+    if($("rmUser").value === "admin" && $("rmPass").value === cfg.pass){
+     $("rmLoginModal").style.display = "none"; $("rmPanelModal").style.zIndex = "9999"; $("rmPanelModal").style.display = "grid"; $("rmPanelModal").classList.add("show");
+
+      fillSiteFields(); loadPedidos(); loadClientes();
+    } else alert("Senha incorreta!");
+  };
+
+  $("rmTabs").onclick = e => {
+    const b = e.target.closest(".rm-tab"); if(!b) return;
+    document.querySelectorAll(".rm-tab").forEach(t => t.classList.toggle("active", t === b));
+    document.querySelectorAll(".rm-sec").forEach(s => s.classList.add("hidden"));
+    $("tab-" + b.dataset.t).classList.remove("hidden");
+  };
+
+  function fillSiteFields(){
+    $("edName").value = cfg.name; $("edSub").value = cfg.sub; $("edWa").value = cfg.wa; $("edPhone").value = cfg.phone; $("edHours").value = cfg.hours; $("edStatus").value = cfg.status; $("edHeroTitle").value = cfg.heroTitle; $("edHeroDesc").value = cfg.heroDesc; $("edHeroImg").value = cfg.heroImg; $("edAboutText").value = cfg.aboutText; $("edAboutImg").value = cfg.aboutImg;
+    $("edPixKey").value=cfg.pixKey||"";$("edDeliveryFees").value=(cfg.deliveryFees||[]).map(x=>`${x.name}|${x.fee}`).join("\n");
+    $("edColors").innerHTML = PRESETS.map((c,i) => `<button type="button" class="swatch ${c.gold===cfg.gold?'active':''}" data-i="${i}" style="background:linear-gradient(135deg,${c.gold} 50%,${c.red} 50%)"></button>`).join("");
+    $("rmProdList").innerHTML = (cfg.extraProducts||[]).map(p => `<div class="rm-row"><span><b>${p.name}</b> - R$ ${p.price}</span><button type="button" class="btn-xs" style="background:#5c1d1d;color:#fff" onclick="window._delCloudProd(${p.id})">Excluir</button></div>`).join("");
+  }
+
+  $("edColors").onclick = e => { const s = e.target.closest("[data-i]"); if(!s) return; cfg.gold = PRESETS[s.dataset.i].gold; cfg.red = PRESETS[s.dataset.i].red; fillSiteFields(); applySite(); };
+  $("btnSaveDelivery").onclick = async () => {
+    cfg.pixKey=$("edPixKey").value.trim();
+    cfg.deliveryFees=$("edDeliveryFees").value.split("\n").map(line=>{const [name,fee]=line.split("|");return {name:(name||"").trim(),fee:Math.max(0,Number(String(fee||"").replace(",","."))||0)};}).filter(x=>x.name);
+    const {error}=await sb.from("realmassa_config").upsert({id:"principal",dados:cfg});
+    if(error){alert("Não foi possível salvar: "+error.message);return;}
+    window.rmCfg=cfg;window.rmPopulateNeighborhoods?.();alert("Taxas e chave Pix salvas!");
+  };
+  $("btnSaveAllSite").onclick = async () => { cfg.name = $("edName").value; cfg.sub = $("edSub").value; cfg.wa = $("edWa").value.replace(/\D/g,""); cfg.phone = $("edPhone").value; cfg.hours = $("edHours").value; cfg.status = $("edStatus").value; cfg.heroTitle = $("edHeroTitle").value; cfg.heroDesc = $("edHeroDesc").value; cfg.heroImg = $("edHeroImg").value; cfg.aboutText = $("edAboutText").value; cfg.aboutImg = $("edAboutImg").value; await sb.from("realmassa_config").upsert({ id:"principal", dados:cfg }); applySite(); alert("Salvo no Supabase!"); };
+  $("rmAddProdForm").onsubmit = async e => { e.preventDefault(); cfg.extraProducts = cfg.extraProducts || []; cfg.extraProducts.push({ id:Date.now(), name:$("rmPName").value, category:$("rmPCat").value, price:parseFloat($("rmPPrice").value)||0, tag:$("rmPTag").value||"Destaque", img:$("rmPImg").value, desc:$("rmPDesc").value }); await sb.from("realmassa_config").upsert({ id:"principal", dados:cfg }); $("rmAddProdForm").reset(); fillSiteFields(); applySite(); alert("Item salvo!"); };
+  window._delCloudProd = async id => { cfg.extraProducts = cfg.extraProducts.filter(x => x.id !== id); await sb.from("realmassa_config").upsert({ id:"principal", dados:cfg }); fillSiteFields(); applySite(); };
+  $("rmPassForm").onsubmit = async e => { e.preventDefault(); cfg.pass = $("rmNewPass").value; await sb.from("realmassa_config").upsert({ id:"principal", dados:cfg }); $("rmNewPass").value = ""; alert("Senha atualizada!"); };
+
+  initCloud();
+})();
+</script>
+
+  <script>
+const btnPainelAntigo = document.getElementById("btnAbrirPainelReal");
+if(btnPainelAntigo) btnPainelAntigo.addEventListener("click", function() {
+  var m = document.getElementById("rmLoginModal");
+  if(m) m.style.cssText = "display:grid !important; z-index:999999 !important; position:fixed !important; inset:0 !important; background:rgba(0,0,0,0.88) !important; place-items:center !important;";
+});
+</script>
+
+<style>
+  .wa-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 58px;
+    height: 58px;
+    background-color: #25D366;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    z-index: 999;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+  }
+  .wa-float:hover {
+    transform: scale(1.08);
+  }
+</style>
+
+<a href="https://wa.me/5582996496603?text=Ola!%20Gostaria%20de%20fazer%20um%20pedido." class="wa-float" target="_blank" rel="noopener" aria-label="Pedir no WhatsApp">
+  <svg width="32" height="32" viewBox="0 0 32 32" fill="white">
+    <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.398L3.1 28.9l6.678-1.752a12.74 12.74 0 0 0 6.226 1.612h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2zm0 23.404h-.004a10.61 10.61 0 0 1-5.41-1.482l-.388-.23-3.962 1.04 1.058-3.862-.252-.402a10.588 10.588 0 0 1-1.628-5.668c0-5.862 4.77-10.632 10.636-10.632 2.84 0 5.51 1.106 7.518 3.116a10.564 10.564 0 0 1 3.112 7.52c0 5.864-4.772 10.632-10.63 10.632zm5.832-7.964c-.32-.16-1.892-.934-2.186-1.04-.292-.106-.506-.16-.718.16-.214.32-.826 1.04-1.012 1.254-.186.214-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.894-1.778-2.214-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.56.16-.186.214-.32.32-.532.106-.214.054-.4-.026-.56-.08-.16-.718-1.732-.984-2.372-.26-.622-.524-.538-.718-.548l-.612-.01c-.214 0-.56.08-.852.4-.292.32-1.118 1.092-1.118 2.664 0 1.572 1.144 3.09 1.304 3.304.16.214 2.252 3.438 5.456 4.822.762.328 1.356.524 1.82.672.766.244 1.462.21 2.012.128.614-.092 1.892-.774 2.158-1.52.266-.746.266-1.386.186-1.52-.08-.132-.292-.212-.612-.372z"/>
+  </svg>
+</a>
+
+  <style>
+  /* Corrige o corte das abas e do botão salvar no celular */
+  #rmTabs {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    padding-bottom: 10px !important;
+    overflow: visible !important;
+  }
+  #rmTabs .rm-tab {
+    font-size: 11px !important;
+    padding: 7px 10px !important;
+    white-space: nowrap !important;
+  }
+  #rmPanelModal .modal, #rmPanelModal .rm-box, .rm-panel, .rm-body {
+    max-height: 82vh !important;
+    padding-bottom: 32px !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+</style>
+
+<script>
+  window.addEventListener("load", () => {
+    const prodListEl = document.getElementById("rmProdList");
+    const formEl = document.getElementById("rmAddProdForm");
+    if (!prodListEl || !formEl) return;
+
+    const cardTitle = prodListEl.parentElement.querySelector("h4");
+    if (cardTitle) cardTitle.textContent = "Cardápio Completo (Editar ou Excluir)";
+
+    let editingId = null;
+
+    function renderAllAdmProducts() {
+      const list = window._rmProducts || [];
+      prodListEl.innerHTML = list.map((p, idx) => `
+        <div class="rm-row" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08)">
+          <div style="flex:1;min-width:0">
+            <b style="display:block;font-size:13px">${p.name}</b>
+            <small style="color:#d4af37">${p.category} · R$ ${Number(p.price).toFixed(2).replace('.', ',')}</small>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button type="button" class="btn-xs" style="background:#d4af37;color:#111;font-weight:700;padding:6px 10px;border-radius:6px" onclick="window._editAnyProd(${idx})">Editar</button>
+            <button type="button" class="btn-xs" style="background:#5c1d1d;color:#fff;padding:6px 10px;border-radius:6px" onclick="window._delAnyProd(${idx})">Excluir</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window._editAnyProd = (idx) => {
+      const p = (window._rmProducts || [])[idx];
+      if (!p) return;
+      document.getElementById("rmPName").value = p.name || "";
+      document.getElementById("rmPCat").value = p.category || "Tradicionais";
+      document.getElementById("rmPPrice").value = p.price || "";
+      document.getElementById("rmPTag").value = p.tag || "";
+      document.getElementById("rmPImg").value = p.img || "";
+      document.getElementById("rmPDesc").value = p.desc || "";
+      editingId = p.id;
+      const btn = formEl.querySelector("button[type='submit']");
+      if (btn) btn.textContent = "Salvar Alterações";
+      formEl.scrollIntoView({ behavior: "smooth" });
+    };
+
+    window._delAnyProd = (idx) => {
+      const p = (window._rmProducts || [])[idx];
+      if (!p || !confirm(`Deseja realmente excluir "${p.name}"?`)) return;
+      window._rmProducts.splice(idx, 1);
+      if (window._rmRender) window._rmRender();
+      renderAllAdmProducts();
+    };
+
+    formEl.addEventListener("submit", (e) => {
+      if (editingId !== null) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        const p = (window._rmProducts || []).find(item => item.id === editingId);
+        if (p) {
+          p.name = document.getElementById("rmPName").value.trim();
+          p.category = document.getElementById("rmPCat").value;
+          p.price = parseFloat(document.getElementById("rmPPrice").value) || p.price;
+          p.tag = document.getElementById("rmPTag").value.trim();
+          p.img = document.getElementById("rmPImg").value.trim();
+          p.desc = document.getElementById("rmPDesc").value.trim();
+        }
+        editingId = null;
+        formEl.reset();
+        const btn = formEl.querySelector("button[type='submit']");
+        if (btn) btn.textContent = "Adicionar Item";
+        if (window._rmRender) window._rmRender();
+        renderAllAdmProducts();
+        alert("Item atualizado no cardápio!");
+      } else {
+        setTimeout(renderAllAdmProducts, 400);
+      }
+    }, true);
+
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("[data-t='cardapio']") || e.target.closest("#btnRmAdm")) {
+        setTimeout(renderAllAdmProducts, 100);
+      }
+    });
+
+    setTimeout(renderAllAdmProducts, 500);
+        const imgInput = document.getElementById("rmPImg");
+    if (imgInput) {
+      const fileBox = document.createElement("div");
+      fileBox.style.marginTop = "8px";
+      fileBox.innerHTML = `
+        <label style="display:inline-block;background:#d4af37;color:#111;font-weight:800;font-size:12px;padding:8px 12px;border-radius:8px;cursor:pointer">
+          📷 Escolher Foto da Galeria
+          <input type="file" id="rmPFile" accept="image/*" style="display:none">
+        </label>
+        <span id="rmPFileStatus" style="font-size:11px;color:#aaa;margin-left:8px"></span>
+      `;
+      imgInput.parentElement.appendChild(fileBox);
+
+      document.getElementById("rmPFile").addEventListener("change", (ev) => {
+        const file = ev.target.files.item(0);
+        if (!file) return;
+        const statusEl = document.getElementById("rmPFileStatus");
+        statusEl.textContent = "Otimizando foto...";
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const maxW = 600;
+            const scale = Math.min(1, maxW / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            imgInput.value = canvas.toDataURL("image/jpeg", 0.78);
+            statusEl.textContent = "Foto carregada!";
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+  });
+</script>
+
+
+
+
+
+<script id="realMassaAppInteractions">
+(() => {
+  const $ = id => document.getElementById(id);
+  const categoryButtons = [...document.querySelectorAll("#categoryShortcuts [data-category]")];
+  const tabButtons = [...document.querySelectorAll("#categoryTabs [data-category]")];
+  function chooseCategory(category, source) {
+    const tab = tabButtons.find(b => b.dataset.category === category) || tabButtons[0];
+    tab?.click();
+    categoryButtons.forEach(b => b.classList.toggle("active", b.dataset.category === category));
+    if(source) source.scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"});
+  }
+  $("categoryShortcuts")?.addEventListener("click", e => {
+    const b=e.target.closest("[data-category]"); if(!b)return;
+    chooseCategory(b.dataset.category,b);
+  });
+  $("categoryTabs")?.addEventListener("click", e => {
+    const b=e.target.closest("[data-category]"); if(!b)return;
+    categoryButtons.forEach(x=>x.classList.toggle("active",x.dataset.category===b.dataset.category));
+  });
+  $("productGrid")?.addEventListener("click", e => {
+    const toggle=e.target.closest(".group-toggle"); if(!toggle)return;
+    const group=toggle.closest(".product-group");group.classList.toggle("collapsed");
+    toggle.setAttribute("aria-expanded",String(!group.classList.contains("collapsed")));
+  });
+  const search=$("productSearch");
+  function filterProducts(){
+    const q=(search?.value||"").trim().toLocaleLowerCase("pt-BR");
+    let visible=0;
+    document.querySelectorAll("#productGrid .product").forEach(card=>{
+      const show=!q||card.dataset.productName.includes(q);
+      card.style.display=show?"":"none";if(show)visible++;
+    });
+    document.querySelectorAll("#productGrid .product-group").forEach(group=>{
+      const has=[...group.querySelectorAll(".product")].some(card=>card.style.display!=="none");
+      group.style.display=has?"":"none";
+      if(q&&has){group.classList.remove("collapsed");group.querySelector(".group-toggle")?.setAttribute("aria-expanded","true");}
+    });
+    let empty=$("searchEmpty");
+    if(!visible&&q){
+      if(!empty){empty=document.createElement("div");empty.id="searchEmpty";empty.className="empty";$("productGrid").appendChild(empty);}
+      empty.textContent="Nenhum produto encontrado para essa busca.";
+    } else empty?.remove();
+  }
+  search?.addEventListener("input",filterProducts);
+  $("clearSearch")?.addEventListener("click",()=>{search.value="";filterProducts();search.focus();});
+  $("productGrid")?.addEventListener("click",e=>{if(e.target.closest("[data-add]"))setTimeout(()=>{const c=$("cartCount");$("bottomCartCount").textContent=c?.textContent||"0";},0);});
+  const countObserver=new MutationObserver(()=>{const c=$("cartCount");if($("bottomCartCount"))$("bottomCartCount").textContent=c?.textContent||"0";});
+  if($("cartCount"))countObserver.observe($("cartCount"),{childList:true,characterData:true,subtree:true});
+  $("appBottomNav")?.addEventListener("click",e=>{
+    const b=e.target.closest("[data-bottom]");if(!b)return;
+    const action=b.dataset.bottom;
+    if(action==="cart")$("openCart")?.click();
+    if(action==="orders")$("acompanhar")?.scrollIntoView({behavior:"smooth"});
+    if(action==="profile"){$("profileModal").classList.add("show");document.body.classList.add("lock");}
+    if(action==="discounts"){$("discountModal").classList.add("show");document.body.classList.add("lock");}
+  });
+  $("infoButton")?.addEventListener("click",()=>$("sobre")?.scrollIntoView({behavior:"smooth"}));
+  function closeModal(id){$(id)?.classList.remove("show");document.body.classList.remove("lock");}
+  $("closeProfile")?.addEventListener("click",()=>closeModal("profileModal"));
+  $("closeDiscount")?.addEventListener("click",()=>closeModal("discountModal"));
+  ["profileModal","discountModal"].forEach(id=>$(id)?.addEventListener("click",e=>{if(e.target.id===id)closeModal(id);}));
+  $("profileForm")?.addEventListener("submit",e=>{
+    e.preventDefault();
+    $("customerName").value=$("profileName").value.trim();
+    const wa=$("customerWa");if(wa)wa.value=$("profilePhone").value.replace(/\D/g,"");
+    closeModal("profileModal");$("openCart")?.click();
+    setTimeout(()=>{if(!$("customerWa")?.value)$("customerWa")?.focus();else $("address")?.focus();},180);
+  });
+  const originalRender=window._rmRender;
+  // Keep the existing catalog render and synchronize the bottom cart badge after initial paint.
+  setTimeout(()=>{const c=$("cartCount");if($("bottomCartCount"))$("bottomCartCount").textContent=c?.textContent||"0";},500);
+})();
+</script>
+  <script>
+  window.addEventListener("load", () => {
+    const imgs = document.querySelectorAll('img[src="logo.png"]');
+    if (!imgs.length) return;
+    const bar = document.createElement("div");
+    bar.id = "pickLogoBar";
+    bar.style.cssText = "position:fixed;top:56px;left:50%;transform:translateX(-50%);z-index:99999;background:#d4af37;color:#111;padding:8px 14px;border-radius:10px;font-weight:800;font-size:12px;box-shadow:0 4px 12px rgba(0,0,0,.6);cursor:pointer";
+    bar.innerHTML = '📷 Toque aqui para aplicar a Logo <input type="file" accept="image/*" style="display:none">';
+    document.body.appendChild(bar);
+
+    bar.onclick = () => bar.querySelector("input").click();
+    bar.querySelector("input").onchange = (e) => {
+      const f = e.target.files.item(0);
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = (ev) => {
+        const im = new Image();
+        im.onload = () => {
+          const c = document.createElement("canvas");
+          const s = Math.min(1, 320 / im.width);
+          c.width = im.width * s; c.height = im.height * s;
+          c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+          const data = c.toDataURL("image/jpeg", 0.85);
+          localStorage.setItem("rm_custom_logo", data);
+          imgs.forEach(el => el.src = data);
+          bar.remove();
+        };
+        im.src = ev.target.result;
+      };
+      r.readAsDataURL(f);
+    };
+
+    const saved = localStorage.getItem("rm_custom_logo");
+    if (saved) { imgs.forEach(el => el.src = saved); bar.remove(); }
+  });
+</script>
+<script>
+  window.addEventListener("load", () => {
+    const imgBase = localStorage.getItem("rm_custom_logo") || "logo.png";
+
+    const cardapioReal = [
+      { id: "101", name: "Banoffee", category: "Doces", price: 43.00, tag: "Destaque", img: imgBase, desc: "Mussarela, doce de leite, banana, canela e açúcar." },
+      { id: "102", name: "Romeu e Julieta", category: "Doces", price: 40.00, tag: "Destaque", img: imgBase, desc: "Mussarela e goiabada." },
+      { id: "103", name: "Cartola", category: "Doces", price: 40.00, tag: "Doce", img: imgBase, desc: "Mussarela, banana com canela e açúcar." },
+      { id: "104", name: "Banana Com Nutella", category: "Doces", price: 44.00, tag: "Doce", img: imgBase, desc: "Mussarela, banana e Nutella." },
+      { id: "105", name: "Nutella Com Mussarela", category: "Doces", price: 43.00, tag: "Doce", img: imgBase, desc: "Nutella e mussarela." },
+      { id: "106", name: "Nutella", category: "Doces", price: 42.00, tag: "Doce", img: imgBase, desc: "Creme de leite, Nutella e granulado opcional." },
+
+      { id: "meio-media", name: "Pizza Meio a Meio Média", category: "Meio a Meio", half: true, price: 32.00, tag: "2 Sabores", img: imgBase, desc: "Escolha 2 sabores deliciosos no tamanho Médio (6 fatias)." },
+      { id: "meio-grande", name: "Pizza Meio a Meio Grande", category: "Meio a Meio", half: true, price: 38.00, tag: "2 Sabores", img: imgBase, desc: "Escolha 2 sabores deliciosos no tamanho Grande (8 fatias)." },
+
+      { id: "mussarela", name: "Mussarela", category: "Tradicionais", price: 32.00, tag: "Tradicional", img: imgBase, desc: "Molho de tomate, mussarela e orégano." },
+      { id: "202", name: "Marguerita", category: "Tradicionais", price: 32.00, tag: "Tradicional", img: imgBase, desc: "Molho de tomate, mussarela, tomates frescos, manjericão e orégano." },
+      { id: "203", name: "Frango Com Catupiry", category: "Tradicionais", price: 32.00, tag: "Mais pedida", img: imgBase, desc: "Molho de tomate, mussarela, frango, catupiry e orégano." },
+      { id: "204", name: "Frango sem Catupiry", category: "Tradicionais", price: 32.00, tag: "Tradicional", img: imgBase, desc: "Molho de tomate, mussarela, frango e orégano." },
+      { id: "205", name: "Calabresa", category: "Tradicionais", price: 32.00, tag: "Tradicional", img: imgBase, desc: "Molho de tomate, calabresa, mussarela e orégano." },
+      { id: "206", name: "Calabresa sem cebola", category: "Tradicionais", price: 32.00, tag: "Tradicional", img: imgBase, desc: "Molho de tomate, calabresa, mussarela e orégano." },
+      { id: "207", name: "Mista", category: "Tradicionais", price: 32.00, tag: "Tradicional", img: imgBase, desc: "Molho de tomate, mussarela, presunto e orégano." },
+      { id: "208", name: "Alho E Óleo", category: "Tradicionais", price: 32.00, tag: "Tradicional", img: imgBase, desc: "Molho de tomate, mussarela, alho frito e orégano." },
+
+      { id: "301", name: "Sertaneja - Carne de Sol com Queijo Coalho", category: "Especiais", price: 45.00, tag: "Especial", img: imgBase, desc: "Molho de tomate, mussarela, carne de sol desfiada, queijo coalho e orégano." },
+      { id: "302", name: "Frango com Bacon", category: "Especiais", price: 43.00, tag: "Especial", img: imgBase, desc: "Molho de tomate, mussarela, frango desfiado, bacon e orégano." },
+      { id: "303", name: "Atum", category: "Especiais", price: 38.00, tag: "Especial", img: imgBase, desc: "Molho de tomate, mussarela, atum, cebola e orégano." },
+      { id: "304", name: "Camarão com Catupiry", category: "Especiais", price: 47.00, tag: "Premium", img: imgBase, desc: "Molho de tomate, mussarela, camarão, catupiry e orégano." },
+      { id: "305", name: "Camarão com Mussarela", category: "Especiais", price: 47.00, tag: "Premium", img: imgBase, desc: "Molho de tomate, mussarela, camarão e orégano." },
+      { id: "306", name: "Carne de Sol com Mussarela", category: "Especiais", price: 35.00, tag: "Especial", img: imgBase, desc: "Molho de tomate, mussarela, carne de sol e orégano." },
+      { id: "307", name: "Carne de Sol com Catupiry", category: "Especiais", price: 35.00, tag: "Especial", img: imgBase, desc: "Molho de tomate, mussarela, carne de sol desfiada, catupiry e orégano." },
+      { id: "308", name: "Catupirela", category: "Especiais", price: 36.00, tag: "Especial", img: imgBase, desc: "Molho de tomate, mussarela, calabresa, catupiry e orégano." },
+      { id: "309", name: "Frango com Cheddar", category: "Especiais", price: 36.00, tag: "Especial", img: imgBase, desc: "Molho de tomate, mussarela, frango, cheddar, milho e orégano." },
+      { id: "310", name: "Lombo com Catupiry", category: "Especiais", price: 36.00, tag: "Especial", img: imgBase, desc: "Molho de tomate, mussarela, lombo, catupiry e orégano." },
+      { id: "311", name: "Lombo com Cebola", category: "Especiais", price: 36.00, tag: "Especial", img: imgBase, desc: "Molho de tomate, mussarela, lombo, cebola e orégano." },
+      { id: "312", name: "Lombo com Mussarela", category: "Especiais", price: 36.00, tag: "Especial", img: imgBase, desc: "Molho de tomate, mussarela, lombo e orégano." },
+      { id: "313", name: "Milho Verde", category: "Especiais", price: 33.00, tag: "Especial", img: imgBase, desc: "Molho de tomate, mussarela, milho e orégano." },
+      { id: "314", name: "Portuguesa", category: "Especiais", price: 36.00, tag: "Especial", img: imgBase, desc: "Molho de tomate, mussarela, presunto, ovos, ervilha, cebola e orégano." },
+      { id: "315", name: "4 Queijos", category: "Especiais", price: 36.00, tag: "Especial", img: imgBase, desc: "Molho de tomate, mussarela, parmesão, catupiry, gorgonzola e orégano." },
+      { id: "316", name: "À Moda da Casa", category: "Especiais", price: 38.00, tag: "Especial", img: imgBase, desc: "Molho de tomate, mussarela, carne moída, bacon, tomate, cebola, pimentão e orégano." },
+      { id: "317", name: "Bacon", category: "Especiais", price: 41.00, tag: "Especial", img: imgBase, desc: "Molho de tomate, mussarela, bacon crocante e orégano." },
+      { id: "318", name: "Calabresa com Cheddar", category: "Especiais", price: 37.00, tag: "Especial", img: imgBase, desc: "Molho de tomate, mussarela, calabresa, cheddar e orégano." },
+
+      { id: "401", name: "Guaraná Antarctica 1L", category: "Bebidas", drink: true, price: 8.00, tag: "Gelada", img: imgBase, desc: "Refrigerante Guaraná Antarctica garrafa 1 litro." },
+      { id: "402", name: "Coca-Cola 1,5L", category: "Bebidas", drink: true, price: 12.00, tag: "Gelada", img: imgBase, desc: "Refrigerante Coca-Cola garrafa 1,5 litro." }
+    ];
+
+    if (window._rmProducts) {
+      window._rmProducts.length = 0;
+      cardapioReal.forEach(item => window._rmProducts.push(item));
+      if (window._rmRender) window._rmRender();
+    }
+
+    // Permite tocar em qualquer parte do card da pizza (não só no botão +)
+    const grid = document.getElementById("productGrid");
+    if (grid) {
+      grid.addEventListener("click", (e) => {
+        if (e.target.closest("[data-add]")) return;
+        const card = e.target.closest("article");
+        const btn = card ? card.querySelector("[data-add]") : null;
+        if (btn) btn.click();
+      });
+    }
+  });
+</script>
+      <script>
+  (() => {
+    const tabsBar = document.getElementById("rmTabs");
+    const refSec = document.getElementById("tab-senha") || document.querySelector(".rm-sec");
+    if (!tabsBar || !refSec) return;
+
+
+    const finBtn = document.createElement("button");
+    finBtn.type = "button";
+    finBtn.className = "rm-tab";
+    finBtn.dataset.t = "financeiro";
+    finBtn.textContent = "6. Financeiro";
+    tabsBar.appendChild(finBtn);
+
+    const finSec = document.createElement("div");
+    finSec.id = "tab-financeiro";
+    finSec.className = "rm-sec hidden";
+    finSec.innerHTML = `
+      <div class="rm-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap">
+          <h4 style="margin:0;color:#d4af37">Controle Financeiro</h4>
+          <select id="finFiltro" style="background:#111;color:#fff;border:1px solid #d4af37;border-radius:8px;padding:6px 10px;font-size:12px">
+            <option value="hoje">Hoje</option>
+            <option value="7dias">Últimos 7 dias</option>
+            <option value="mes" selected>Este Mês</option>
+            <option value="tudo">Todo o Período</option>
+          </select>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+          <div style="background:#111;border:1px solid rgba(212,175,55,.3);border-radius:10px;padding:10px">
+            <small style="color:#aaa;display:block">Faturamento Total</small>
+            <strong id="finTotal" style="font-size:18px;color:#22c55e">R$ 0,00</strong>
+          </div>
+          <div style="background:#111;border:1px solid rgba(212,175,55,.3);border-radius:10px;padding:10px">
+            <small style="color:#aaa;display:block">Pedidos / Ticket Médio</small>
+            <strong id="finTicket" style="font-size:15px;color:#d4af37">0 · R$ 0,00</strong>
+          </div>
+        </div>
+
+        <div style="background:#111;border-radius:10px;padding:10px;margin-bottom:12px;font-size:13px">
+          <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #222">
+            <span>💠 Pix:</span><strong id="finPix" style="color:#fff">R$ 0,00</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #222">
+            <span>💳 Cartão (Crédito/Débito):</span><strong id="finCartao" style="color:#fff">R$ 0,00</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #222">
+            <span>💵 Dinheiro:</span><strong id="finDinheiro" style="color:#fff">R$ 0,00</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:5px 0">
+            <span>🛵 Entregas Realizadas:</span><strong id="finEntregas" style="color:#d4af37">0</strong>
+          </div>
+        </div>
+
+        <button type="button" id="finCopiarBtn" class="btn btn-gold" style="width:100%;padding:10px;font-weight:800">
+          📋 Copiar Resumo do Caixa para WhatsApp
+        </button>
+      </div>
+    `;
+    refSec.parentElement.appendChild(finSec);
+
+    async function atualizarFinanceiro() {
+      const filtro = document.getElementById("finFiltro").value;
+      const { data } = await window._rmSb.from("realmassa_pedidos").select("*").order("id", { ascending: false }).limit(500);
+      const lista = data || [];
+      const agora = new Date();
+
+      const filtrados = lista.filter(p => {
+        if (filtro === "tudo" || !p.created_at) return true;
+        const dt = new Date(p.created_at);
+        if (filtro === "hoje") return dt.toDateString() === agora.toDateString();
+        if (filtro === "7dias") return (agora - dt) <= 7 * 86400000;
+        if (filtro === "mes") return dt.getMonth() === agora.getMonth() && dt.getFullYear() === agora.getFullYear();
+        return true;
+      });
+
+      let total = 0, pix = 0, cartao = 0, dinheiro = 0, entregas = 0;
+      filtrados.forEach(p => {
+        const val = Number(p.total) || 0;
+        const pag = String(p.pagamento || "").toLowerCase();
+        total += val;
+        if (pag.includes("pix")) pix += val;
+        else if (pag.includes("dinheiro")) dinheiro += val;
+        else cartao += val;
+        if (String(p.tipo_entrega || "").toLowerCase().includes("entrega")) entregas++;
+      });
+
+      const fmt = v => "R$ " + v.toFixed(2).replace(".", ",");
+      const ticket = filtrados.length ? total / filtrados.length : 0;
+
+      document.getElementById("finTotal").textContent = fmt(total);
+      document.getElementById("finTicket").textContent = `${filtrados.length} ped. · ${fmt(ticket)}`;
+      document.getElementById("finPix").textContent = fmt(pix);
+      document.getElementById("finCartao").textContent = fmt(cartao);
+      document.getElementById("finDinheiro").textContent = fmt(dinheiro);
+      document.getElementById("finEntregas").textContent = entregas;
+
+      window._resumoCaixaTexto = `*FECHAMENTO DE CAIXA - REAL MASSA*\nPeríodo: ${document.getElementById("finFiltro").selectedOptions.item(0).text}\nTotal Faturado: *${fmt(total)}*\nPedidos: ${filtrados.length} (Ticket médio: ${fmt(ticket)})\n- Pix: ${fmt(pix)}\n- Cartão: ${fmt(cartao)}\n- Dinheiro: ${fmt(dinheiro)}\n- Entregas: ${entregas}`;
+    }
+
+    finBtn.addEventListener("click", atualizarFinanceiro);
+    document.getElementById("finFiltro").addEventListener("change", atualizarFinanceiro);
+    document.getElementById("finCopiarBtn").addEventListener("click", () => {
+      if (navigator.clipboard && window._resumoCaixaTexto) {
+        navigator.clipboard.writeText(window._resumoCaixaTexto);
+        alert("Resumo do caixa copiado! Agora é só colar no WhatsApp.");
+      }
+    });
+        function tocarCampainha() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        new Array(880, 1175).forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.3, ctx.currentTime + i * 0.18);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.18 + 0.5);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.18);
+          osc.stop(ctx.currentTime + i * 0.18 + 0.5);
+        });
+      } catch (e) {}
+    }
+
+    if (window._rmSb) {
+      window._rmSb
+        .channel("novos-pedidos-alerta")
+        .on("postgres_changes", { event: "INSERT", schema: "public", table: "realmassa_pedidos" }, (payload) => {
+          tocarCampainha();
+          const btnAtualizar = document.querySelector("#tab-pedidos button");
+          if (btnAtualizar) btnAtualizar.click();
+          alert("🔔 NOVO PEDIDO CHEGOU! Pedido #" + (payload.new.id || ""));
+        })
+        .subscribe();
+    }
+    if (tabsBar) {
+      const lojaBox = document.createElement("div");
+      lojaBox.style.cssText = "background:#111;border:1px solid rgba(212,175,55,.4);border-radius:10px;padding:10px 12px;margin-bottom:10px";
+      lojaBox.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+          <span style="font-size:12px;font-weight:700;color:#fff">Status da Pizzaria:</span>
+          <select id="rmLojaModo" style="background:#1c1c1e;color:#d4af37;border:1px solid #d4af37;border-radius:8px;padding:6px 8px;font-size:12px;font-weight:800">
+            <option value="auto">🕒 Automático (Pelo Horário)</option>
+            <option value="aberto">🟢 Aberto Agora (Forçar)</option>
+            <option value="fechado">🔴 Fechado Agora (Forçar)</option>
+          </select>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:6px;align-items:end">
+          <div>
+            <small style="color:#aaa;font-size:10px;display:block">Abre às:</small>
+            <input type="time" id="rmHoraAbre" style="width:100%;background:#1c1c1e;color:#fff;border:1px solid #333;border-radius:6px;padding:5px;font-size:12px">
+          </div>
+          <div>
+            <small style="color:#aaa;font-size:10px;display:block">Fecha às:</small>
+            <input type="time" id="rmHoraFecha" style="width:100%;background:#1c1c1e;color:#fff;border:1px solid #333;border-radius:6px;padding:5px;font-size:12px">
+          </div>
+          <div>
+            <small style="color:#aaa;font-size:10px;display:block">Dia de Folga:</small>
+            <select id="rmDiaFolga" style="width:100%;background:#1c1c1e;color:#fff;border:1px solid #333;border-radius:6px;padding:6px 4px;font-size:11px">
+              <option value="-1">Nenhum (Todos os dias)</option>
+              <option value="0">Domingo</option>
+              <option value="1">Segunda-feira</option>
+              <option value="2">Terça-feira</option>
+              <option value="3">Quarta-feira</option>
+              <option value="4">Quinta-feira</option>
+              <option value="5">Sexta-feira</option>
+              <option value="6">Sábado</option>
+            </select>
+          </div>
+        </div>
+      `;
+      tabsBar.parentElement.insertBefore(lojaBox, tabsBar);
+
+      const sel = document.getElementById("rmLojaModo");
+      const inAbre = document.getElementById("rmHoraAbre");
+      const inFecha = document.getElementById("rmHoraFecha");
+      const selFolga = document.getElementById("rmDiaFolga");
+
+      sel.value = localStorage.getItem("rm_loja_modo") || "auto";
+      inAbre.value = localStorage.getItem("rm_hora_abre") || "18:30";
+      inFecha.value = localStorage.getItem("rm_hora_fecha") || "23:30";
+      selFolga.value = localStorage.getItem("rm_dia_folga") ?? "3";
+
+      window._rmLojaAberta = true;
+
+      function paraMinutos(hhmm) {
+        const partes = String(hhmm || "18:30").split(":");
+        return (Number(partes.at(0)) || 0) * 60 + (Number(partes.at(1)) || 0);
+      }
+
+      function aplicarStatusLoja() {
+        const modo = localStorage.getItem("rm_loja_modo") || "auto";
+        const abreStr = localStorage.getItem("rm_hora_abre") || "18:30";
+        const fechaStr = localStorage.getItem("rm_hora_fecha") || "23:30";
+        const el = document.getElementById("openStatus");
+        let aberto = true;
+
+        if (modo === "aberto") aberto = true;
+        else if (modo === "fechado") aberto = false;
+        else {
+          const now = new Date();
+          const day = now.getDay();
+          const mins = now.getHours() * 60 + now.getMinutes();
+          const folga = Number(localStorage.getItem("rm_dia_folga") ?? 3);
+          const minAbre = paraMinutos(abreStr);
+          const minFecha = paraMinutos(fechaStr);
+          const dentroHora = minFecha >= minAbre ? (mins >= minAbre && mins < minFecha) : (mins >= minAbre || mins < minFecha);
+          aberto = (day !== folga) && dentroHora;
+        }
+
+        window._rmLojaAberta = aberto;
+        if (el) {
+          el.className = "status " + (aberto ? "open" : "closed");
+          el.innerHTML = '<i class="dot"></i><span>' + (aberto ? "Aberto Agora" : "Fechado · Abre às " + abreStr) + '</span>';
+        }
+      }
+
+      // Bloqueia o envio do pedido se a loja estiver fechada
+      document.addEventListener("click", (e) => {
+        if (window._rmLojaAberta) return;
+        const btnEnviar = e.target.closest("#sendOrderBtn, #checkoutForm button[type='submit'], .btn-checkout");
+        if (btnEnviar) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          const abreStr = localStorage.getItem("rm_hora_abre") || "18:30";
+          alert("🔴 A Pizzaria Real Massa está fechada no momento!\n\nNosso horário de atendimento começa às " + abreStr + ". Volte mais tarde para fazer seu pedido!");
+        }
+      }, true);
+
+      function salvarHorario() {
+        localStorage.setItem("rm_loja_modo", sel.value);
+        localStorage.setItem("rm_hora_abre", inAbre.value);
+        localStorage.setItem("rm_hora_fecha", inFecha.value);
+        localStorage.setItem("rm_dia_folga", selFolga.value);
+        aplicarStatusLoja();
+      }
+
+      sel.addEventListener("change", salvarHorario);
+      inAbre.addEventListener("change", salvarHorario);
+      inFecha.addEventListener("change", salvarHorario);
+      selFolga.addEventListener("change", salvarHorario);
+
+      setInterval(aplicarStatusLoja, 2000);
+      setTimeout(aplicarStatusLoja, 300);
+    }
+    // Personaliza a tela de Login do ADM com Logo, Nome Real Massa e Olho na Senha
+    const loginModal = document.getElementById("rmLoginModal");
+    if (loginModal) {
+      const box = loginModal.querySelector(".modal") || loginModal.firstElementChild;
+      const passInput = loginModal.querySelector('input[type="password"]');
+
+      // 1. Adiciona a Logomarca e o cabeçalho Real Massa no topo do login
+      if (box && !document.getElementById("rmLoginBrand")) {
+        const logoSrc = localStorage.getItem("rm_custom_logo") || "logo.png";
+        const brandHeader = document.createElement("div");
+        brandHeader.id = "rmLoginBrand";
+        brandHeader.style.cssText = "text-align:center;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid rgba(212,175,55,.25)";
+        brandHeader.innerHTML = `
+          <img src="${logoSrc}" alt="Real Massa" style="width:68px;height:68px;border-radius:16px;object-fit:cover;border:2px solid #d4af37;box-shadow:0 4px 14px rgba(212,175,55,.3);margin:0 auto 8px;display:block">
+          <div style="font-size:17px;font-weight:900;color:#d4af37;letter-spacing:.5px">PIZZARIA REAL MASSA</div>
+          <div style="font-size:11px;color:#aaa">Acesso Restrito · Painel Administrativo</div>
+        `;
+        box.insertBefore(brandHeader, box.firstChild);
+      }
+
+      // 2. Adiciona o botão de Olho (👁️) dentro do campo de senha
+      if (passInput && !document.getElementById("rmTogglePassEye")) {
+        const wrap = document.createElement("div");
+        wrap.style.cssText = "position:relative;display:flex;align-items:center;width:100%";
+        passInput.parentNode.insertBefore(wrap, passInput);
+        wrap.appendChild(passInput);
+        passInput.style.paddingRight = "42px";
+
+        const eyeBtn = document.createElement("button");
+        eyeBtn.type = "button";
+        eyeBtn.id = "rmTogglePassEye";
+        eyeBtn.setAttribute("aria-label", "Mostrar ou ocultar senha");
+        eyeBtn.style.cssText = "position:absolute;right:10px;background:none;border:none;color:#d4af37;font-size:17px;cursor:pointer;padding:4px;line-height:1";
+        eyeBtn.textContent = "👁️";
+
+        eyeBtn.addEventListener("click", () => {
+          const oculto = passInput.type === "password";
+          passInput.type = oculto ? "text" : "password";
+          eyeBtn.textContent = oculto ? "🙈" : "👁️";
+        });
+
+        wrap.appendChild(eyeBtn);
+      }
+    }
+    // Aumenta a Logo do topo esquerdo, o nome Real Massa e deixa o botão de acesso mais bonito
+    const crownBox = document.querySelector(".brand .crown");
+    if (crownBox) {
+      crownBox.style.width = "48px";
+      crownBox.style.height = "48px";
+      crownBox.style.borderRadius = "14px";
+    }
+    const brandTitle = document.querySelector(".brand strong");
+    if (brandTitle) brandTitle.style.fontSize = "19px";
+
+    const admBtn = document.getElementById("btnRmAdm");
+    if (admBtn) {
+      admBtn.innerHTML = "👑 Gestão";
+      admBtn.style.padding = "9px 14px";
+      admBtn.style.fontSize = "13px";
+      admBtn.style.fontWeight = "800";
+      admBtn.style.borderRadius = "10px";
+      admBtn.style.letterSpacing = "0.3px";
+    }
+    // Atualiza o seletor de Bairros apenas para a área de entrega da Cidade Universitária e Complexo Grand Jardim
+    const bairroSelect = document.getElementById("neighborhood") || document.querySelector("select[id*='bairro' i], select[name*='bairro' i]");
+    if (bairroSelect) {
+      const locaisEntrega = [
+        { nome: "Conj. Lucila Toledo", taxa: 4.00 },
+        { nome: "Av. Gama Lins / Cidade Universitária", taxa: 5.00 },
+        { nome: "Conj. Denisson Menezes", taxa: 5.00 },
+        { nome: "Village Campestre I e II", taxa: 5.00 },
+        { nome: "Jardim Royal", taxa: 5.00 },
+        { nome: "Condomínio Jardim Tropical", taxa: 5.00 },
+        { nome: "Grand Jardim dos Lírios", taxa: 5.00 },
+        { nome: "Grand Jardim das Amendoeiras", taxa: 5.00 },
+        { nome: "Grand Jardim Orquídeas", taxa: 5.00 },
+        { nome: "Grand Jardim das Amarílis", taxa: 5.00 },
+        { nome: "Grand Jardim dos Pinheiros", taxa: 5.00 },
+        { nome: "Grand Jardim dos Eucaliptos", taxa: 5.00 },
+        { nome: "Grand Jardim dos Girassóis", taxa: 5.00 },
+        { nome: "Grand Jardim das Palmeiras", taxa: 5.00 },
+        { nome: "Grand Jardim das Violetas", taxa: 5.00 },
+        { nome: "Grand Jardim dos Hibiscus", taxa: 5.00 },
+        { nome: "Grand Jardim dos Antúrios", taxa: 5.00 },
+        { nome: "Grand Jardim dos Ipês", taxa: 5.00 },
+        { nome: "Grand Jardim das Dracenas", taxa: 5.00 },
+        { nome: "Grand Jardim das Hortências", taxa: 5.00 },
+        { nome: "Grand Jardim das Cerejeiras", taxa: 5.00 },
+        { nome: "Grand Jardim das Jacarandás", taxa: 5.00 },
+        { nome: "Grand Jardim Castanheiras", taxa: 5.00 },
+        { nome: "Grand Pátio Club Residence I e II", taxa: 5.00 },
+        { nome: "Residencial Grand Reserva", taxa: 5.00 },
+        { nome: "Residencial Jardim Maceió", taxa: 5.00 }
+      ];
+
+                        // Carrega taxas personalizadas salvas no painel ou usa a lista padrão do Grand Jardim
+      let taxasSalvas = JSON.parse(localStorage.getItem("rm_taxas_bairros") || "null");
+      if (!taxasSalvas || !taxasSalvas.length) {
+        taxasSalvas = locaisEntrega.map(l => ({ name: l.nome, fee: l.taxa }));
+      }
+
+      const aplicarBairrosReais = () => {
+        if (window.rmCfg) window.rmCfg.deliveryFees = taxasSalvas;
+        const s = document.getElementById("neighborhood");
+        if (s) {
+          const valAtual = s.value;
+          s.innerHTML = '<option value="">Selecione seu bairro ou condomínio</option>' +
+            taxasSalvas.map(x => `<option value="${x.name}" data-fee="${x.fee}">${x.name} - R$ ${Number(x.fee).toFixed(2).replace('.', ',')}</option>`).join("");
+          if (valAtual) s.value = valAtual;
+        }
+      };
+
+      aplicarBairrosReais();
+      setTimeout(aplicarBairrosReais, 800);
+      setTimeout(aplicarBairrosReais, 2000);
+
+      // Cria a aba "7. Entregas" dentro do painel 👑 Gestão
+      const tabsBarEnt = document.getElementById("rmTabs");
+      const refSecEnt = document.getElementById("tab-financeiro") || document.getElementById("tab-senha");
+      if (tabsBarEnt && refSecEnt) {
+        const entBtn = document.createElement("button");
+        entBtn.type = "button";
+        entBtn.className = "rm-tab";
+        entBtn.dataset.t = "entregas";
+        entBtn.textContent = "7. Entregas";
+        tabsBarEnt.appendChild(entBtn);
+
+        const entSec = document.createElement("div");
+        entSec.id = "tab-entregas";
+        entSec.className = "rm-sec hidden";
+        entSec.innerHTML = `
+          <div class="rm-card">
+            <h4 style="margin:0 0 10px;color:#d4af37">Taxas de Entrega por Condomínio / Bairro</h4>
+            <div style="display:grid;grid-template-columns:1.8fr 1fr auto;gap:6px;margin-bottom:12px">
+              <input type="text" id="rmNovoBairroNome" placeholder="Novo bairro/condomínio" style="background:#111;color:#fff;border:1px solid #333;border-radius:8px;padding:8px;font-size:12px">
+              <input type="number" id="rmNovoBairroTaxa" step="0.50" placeholder="R$ 5.00" style="background:#111;color:#fff;border:1px solid #333;border-radius:8px;padding:8px;font-size:12px">
+              <button type="button" id="rmAddBairroBtn" class="btn btn-gold" style="padding:8px 12px;font-weight:800">+</button>
+            </div>
+            <div id="rmListaBairrosAdm"></div>
+          </div>
+        `;
+        refSecEnt.parentElement.appendChild(entSec);
+
+        function renderListaBairrosAdm() {
+          const box = document.getElementById("rmListaBairrosAdm");
+          if (!box) return;
+          box.innerHTML = taxasSalvas.map((b, i) => `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08)">
+              <span style="flex:1;font-size:12px;color:#fff">${b.name}</span>
+              <input type="number" step="0.50" value="${Number(b.fee).toFixed(2)}" onchange="window._mudarTaxaBairro(${i}, this.value)" style="width:74px;background:#111;color:#d4af37;border:1px solid #d4af37;border-radius:6px;padding:5px;font-size:12px;font-weight:700;text-align:right">
+              <button type="button" onclick="window._removerBairro(${i})" style="background:#5c1d1d;color:#fff;border:none;border-radius:6px;padding:5px 8px;font-size:11px">X</button>
+            </div>
+          `).join("");
+        }
+
+        window._mudarTaxaBairro = (idx, novoVal) => {
+          taxasSalvas.at(idx).fee = Math.max(0, parseFloat(novoVal) || 0);
+          localStorage.setItem("rm_taxas_bairros", JSON.stringify(taxasSalvas));
+          aplicarBairrosReais();
+        };
+
+        window._removerBairro = (idx) => {
+          taxasSalvas.splice(idx, 1);
+          localStorage.setItem("rm_taxas_bairros", JSON.stringify(taxasSalvas));
+          aplicarBairrosReais();
+          renderListaBairrosAdm();
+        };
+
+        document.getElementById("rmAddBairroBtn").addEventListener("click", () => {
+          const nomeEl = document.getElementById("rmNovoBairroNome");
+          const taxaEl = document.getElementById("rmNovoBairroTaxa");
+          const nome = nomeEl.value.trim();
+          if (!nome) return;
+          taxasSalvas.unshift({ name: nome, fee: Math.max(0, parseFloat(taxaEl.value) || 0) });
+          localStorage.setItem("rm_taxas_bairros", JSON.stringify(taxasSalvas));
+          nomeEl.value = "";
+          taxaEl.value = "";
+          aplicarBairrosReais();
+          renderListaBairrosAdm();
+        });
+
+        entBtn.addEventListener("click", renderListaBairrosAdm);
+      }
+    }
+
+    // =========================================================================
+    // MÓDULO 8: MOTOBOYS (CADASTRO, TELA DO ENTREGADOR E RASTREAMENTO GPS AO VIVO)
+    // =========================================================================
+    const tabsBarMoto = document.getElementById("rmTabs");
+    const refSecMoto = document.getElementById("tab-entregas") || document.getElementById("tab-financeiro") || document.getElementById("tab-senha");
+
+    if (tabsBarMoto && refSecMoto) {
+      // 1. Cria a aba "8. Motoboys" dentro do painel 👑 Gestão
+      const motoBtn = document.createElement("button");
+      motoBtn.type = "button";
+      motoBtn.className = "rm-tab";
+      motoBtn.dataset.t = "motoboys";
+      motoBtn.textContent = "8. Motoboys";
+      tabsBarMoto.appendChild(motoBtn);
+
+      const motoSec = document.createElement("div");
+      motoSec.id = "tab-motoboys";
+      motoSec.className = "rm-sec hidden";
+      motoSec.innerHTML = `
+        <div class="rm-card">
+          <h4 style="margin:0 0 8px;color:#d4af37">Cadastrar Novo Motoboy</h4>
+          <div style="display:grid;grid-template-columns:1.4fr 1.2fr .8fr auto;gap:6px;margin-bottom:12px">
+            <input type="text" id="rmMotoNome" placeholder="Nome" style="background:#111;color:#fff;border:1px solid #333;border-radius:8px;padding:8px;font-size:12px">
+            <input type="tel" id="rmMotoTel" placeholder="WhatsApp" style="background:#111;color:#fff;border:1px solid #333;border-radius:8px;padding:8px;font-size:12px">
+            <input type="text" id="rmMotoPin" maxlength="4" placeholder="PIN (4 díg)" style="background:#111;color:#fff;border:1px solid #333;border-radius:8px;padding:8px;font-size:12px">
+            <button type="button" id="rmAddMotoBtn" class="btn btn-gold" style="padding:8px 12px;font-weight:800">+</button>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <h4 style="margin:0;color:#d4af37;font-size:13px">Equipe & Rastreamento GPS Ao Vivo</h4>
+            <button type="button" id="rmRefreshMotoBtn" style="background:#1c1c1e;color:#d4af37;border:1px solid #d4af37;border-radius:6px;padding:4px 8px;font-size:11px">🔄 Atualizar GPS</button>
+          </div>
+          <div id="rmListaMotoboysAdm"></div>
+        </div>
+      `;
+      refSecMoto.parentElement.appendChild(motoSec);
+
+      async function carregarMotoboysAdm() {
+        const box = document.getElementById("rmListaMotoboysAdm");
+        if (!box || !window._rmSb) return;
+        box.innerHTML = '<small style="color:#aaa">Carregando equipe...</small>';
+        const { data } = await window._rmSb.from("realmassa_motoboys").select("*").order("id", { ascending: false });
+        const lista = data || [];
+        if (!lista.length) {
+          box.innerHTML = '<small style="color:#aaa">Nenhum motoboy cadastrado ainda.</small>';
+          return;
+        }
+        box.innerHTML = lista.map(m => {
+          const temGps = m.lat && m.lng;
+          const horaGps = m.updated_at ? new Date(m.updated_at).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : "--:--";
+          const linkMapa = temGps ? `https://google.com{m.lat},${m.lng}` : "#";
+          return `
+            <div style="background:#111;border:1px solid rgba(212,175,55,.25);border-radius:10px;padding:10px;margin-bottom:8px">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+                <div>
+                  <strong style="color:#fff;font-size:13px">🛵 ${m.nome}</strong>
+                  <div style="font-size:11px;color:#aaa">Tel: ${m.telefone} · PIN: <b style="color:#d4af37">${m.pin}</b></div>
+                </div>
+                <div style="display:flex;gap:6px;align-items:center">
+                  ${temGps
+                    ? `<a href="${linkMapa}" target="_blank" style="background:#22c55e;color:#111;font-weight:800;font-size:11px;padding:6px 10px;border-radius:8px;text-decoration:none">📍 Ver no Mapa (${horaGps})</a>`
+                    : `<span style="font-size:11px;color:#888">Sem GPS ativo</span>`
+                  }
+                  <button type="button" onclick="window._delMotoboy(${m.id})" style="background:#5c1d1d;color:#fff;border:none;border-radius:6px;padding:6px 8px;font-size:11px">X</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("rmAddMotoBtn").addEventListener("click", async () => {
+        const nome = document.getElementById("rmMotoNome").value.trim();
+        const telefone = document.getElementById("rmMotoTel").value.trim();
+        const pin = document.getElementById("rmMotoPin").value.trim();
+        if (!nome || !telefone || !pin || !window._rmSb) {
+          alert("Preencha Nome, WhatsApp e PIN de 4 dígitos!");
+          return;
+        }
+        await window._rmSb.from("realmassa_motoboys").insert([{ nome, telefone, pin }]);
+        document.getElementById("rmMotoNome").value = "";
+        document.getElementById("rmMotoTel").value = "";
+        document.getElementById("rmMotoPin").value = "";
+        carregarMotoboysAdm();
+      });
+
+      window._delMotoboy = async (id) => {
+        if (!confirm("Remover este motoboy?") || !window._rmSb) return;
+        await window._rmSb.from("realmassa_motoboys").delete().eq("id", id);
+        carregarMotoboysAdm();
+      };
+
+      document.getElementById("rmRefreshMotoBtn").addEventListener("click", carregarMotoboysAdm);
+      motoBtn.addEventListener("click", carregarMotoboysAdm);
+    }
+
+    // 2. Botão "🛵 Sou Entregador" no rodapé + Modal Exclusivo do Motoboy com Rota e GPS Ao Vivo
+    const footerEl = document.querySelector("footer") || document.body;
+    const btnAbrirEntregador = document.createElement("button");
+    btnAbrirEntregador.type = "button";
+    btnAbrirEntregador.textContent = "🛵 Área do Entregador (Motoboy)";
+    btnAbrirEntregador.style.cssText = "display:block;margin:14px auto 80px;background:#18181b;color:#d4af37;border:1px solid rgba(212,175,55,.4);border-radius:10px;padding:9px 16px;font-size:12px;font-weight:800;cursor:pointer";
+    footerEl.appendChild(btnAbrirEntregador);
+
+    const motoModal = document.createElement("div");
+    motoModal.id = "rmMotoboyModal";
+    motoModal.style.cssText = "display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99999;overflow-y:auto;padding:16px";
+    motoModal.innerHTML = `
+      <div style="max-width:460px;margin:0 auto;background:#141416;border:1px solid #d4af37;border-radius:16px;padding:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;border-bottom:1px solid #262626;padding-bottom:10px">
+          <strong style="color:#d4af37;font-size:15px">🛵 Painel do Entregador · Real Massa</strong>
+          <button type="button" id="rmCloseMotoModal" style="background:#262626;color:#fff;border:none;border-radius:8px;padding:6px 10px;font-weight:800">X</button>
+        </div>
+
+        <div id="rmMotoLoginBox">
+          <p style="font-size:12px;color:#ccc;margin:0 0 10px">Entre com seu WhatsApp e PIN cadastrado pela pizzaria para ver suas entregas e ativar a rota:</p>
+          <input type="tel" id="rmLoginMotoTel" placeholder="Seu WhatsApp cadastrado" style="width:100%;background:#0d0d0d;color:#fff;border:1px solid #333;border-radius:8px;padding:10px;margin-bottom:8px;font-size:13px">
+          <input type="password" id="rmLoginMotoPin" maxlength="4" placeholder="PIN (4 dígitos)" style="width:100%;background:#0d0d0d;color:#fff;border:1px solid #333;border-radius:8px;padding:10px;margin-bottom:10px;font-size:13px">
+          <button type="button" id="rmEntrarMotoBtn" class="btn btn-gold" style="width:100%;padding:11px;font-weight:900">Entrar e Ativar GPS</button>
+        </div>
+
+        <div id="rmMotoPainelBox" style="display:none">
+          <div style="display:flex;justify-content:space-between;align-items:center;background:#0d0d0d;border:1px solid #22c55e;border-radius:10px;padding:8px 10px;margin-bottom:12px">
+            <span id="rmMotoStatusGps" style="font-size:11px;color:#22c55e;font-weight:700">🟢 GPS Ao Vivo Ativo</span>
+            <div style="display:flex;gap:6px">
+              <button type="button" id="rmMotoReloadPedidos" style="background:#d4af37;color:#111;border:none;border-radius:6px;padding:5px 8px;font-size:11px;font-weight:800">🔄 Atualizar</button>
+              <button type="button" id="rmMotoSairBtn" style="background:#5c1d1d;color:#fff;border:none;border-radius:6px;padding:5px 8px;font-size:11px">Sair</button>
+            </div>
+          </div>
+          <div id="rmMotoPedidosLista"></div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(motoModal);
+
+    let motoboyLogado = JSON.parse(localStorage.getItem("rm_motoboy_sessao") || "null");
+    let watchGpsId = null;
+
+    function iniciarRastreamentoGps() {
+      if (!motoboyLogado || !navigator.geolocation || !window._rmSb) return;
+      if (watchGpsId !== null) navigator.geolocation.clearWatch(watchGpsId);
+      watchGpsId = navigator.geolocation.watchPosition(
+        async (pos) => {
+          const { latitude, longitude } = pos.coords;
+          await window._rmSb.from("realmassa_motoboys").update({
+            lat: latitude,
+            lng: longitude,
+            updated_at: new Date().toISOString()
+          }).eq("id", motoboyLogado.id);
+          const st = document.getElementById("rmMotoStatusGps");
+          if (st) st.textContent = "🟢 GPS Ao Vivo · " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        },
+        () => {
+          const st = document.getElementById("rmMotoStatusGps");
+          if (st) { st.style.color = "#f59e0b"; st.textContent = "⚠️ Ative a Localização (GPS) do celular!"; }
+        },
+        { enableHighAccuracy: true, maximumAge: 10000, timeout: 15000 }
+      );
+    }
+
+    async function carregarEntregasMotoboy() {
+      const box = document.getElementById("rmMotoPedidosLista");
+      if (!box || !window._rmSb) return;
+      box.innerHTML = '<small style="color:#aaa">Buscando entregas...</small>';
+      const { data } = await window._rmSb.from("realmassa_pedidos").select("*").order("id", { ascending: false }).limit(30);
+      const pendentes = (data || []).filter(p => String(p.tipo_entrega || "").toLowerCase().includes("entrega") && p.status !== "Concluído" && p.status !== "Entregue");
+
+      if (!pendentes.length) {
+        box.innerHTML = '<p style="text-align:center;color:#aaa;font-size:13px;padding:16px 0">Nenhuma entrega pendente no momento.</p>';
+        return;
+      }
+
+      box.innerHTML = pendentes.map(p => {
+        const endCompleto = `${p.endereco || ""}, ${p.bairro || ""} - Maceió, AL`;
+        const mapsUrl = `https://google.com{encodeURIComponent(endCompleto)}`;
+        const waNum = String(p.telefone || "").replace(/\D/g, "");
+        const waUrl = waNum ? `https://wa.me{waNum}?text=${encodeURIComponent("Olá! Sou o entregador da Pizzaria Real Massa e já estou chegando com seu pedido #" + p.id + "!")}` : "#";
+        const itensTxt = Array.isArray(p.itens) ? p.itens.join("<br>") : String(p.itens || "");
+
+        return `
+          <div style="background:#0d0d0d;border:1px solid rgba(212,175,55,.4);border-radius:12px;padding:12px;margin-bottom:10px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <strong style="color:#d4af37;font-size:14px">PEDIDO #${p.id}</strong>
+              <span style="background:#262626;color:#fff;font-size:11px;padding:3px 8px;border-radius:6px">${p.status || "Em rota"}</span>
+            </div>
+            <div style="font-size:13px;color:#fff;margin-bottom:4px"><b>Cliente:</b> ${p.cliente || "Cliente"}</div>
+            <div style="font-size:12px;color:#ccc;margin-bottom:6px"><b>Endereço:</b> ${p.endereco || "-"} · <b style="color:#d4af37">${p.bairro || ""}</b></div>
+            <div style="font-size:11px;color:#aaa;background:#141416;padding:6px 8px;border-radius:6px;margin-bottom:8px">${itensTxt}</div>
+            <div style="font-size:13px;color:#22c55e;font-weight:800;margin-bottom:10px">
+              Cobrar: R$ ${Number(p.total || 0).toFixed(2).replace(".", ",")} (${p.pagamento || ""})
+              ${p.troco ? `<span style="color:#f59e0b;display:block;font-size:12px">Troco para: R$ ${p.troco}</span>` : ""}
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px">
+              <a href="${mapsUrl}" target="_blank" style="background:#2563eb;color:#fff;text-align:center;padding:8px;border-radius:8px;font-size:12px;font-weight:800;text-decoration:none">🗺️ Abrir Rota GPS</a>
+              <a href="${waUrl}" target="_blank" style="background:#16a34a;color:#fff;text-align:center;padding:8px;border-radius:8px;font-size:12px;font-weight:800;text-decoration:none">💬 WhatsApp Cliente</a>
+            </div>
+            <button type="button" onclick="window._confirmarEntregaMoto(${p.id})" style="width:100%;background:#d4af37;color:#111;border:none;border-radius:8px;padding:9px;font-size:12px;font-weight:900;cursor:pointer">
+              ✅ Confirmar Pedido Entregue
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window._confirmarEntregaMoto = async (pedidoId) => {
+      if (!confirm("Confirmar que o Pedido #" + pedidoId + " foi entregue ao cliente?") || !window._rmSb) return;
+      await window._rmSb.from("realmassa_pedidos").update({ status: "Concluído" }).eq("id", pedidoId);
+      carregarEntregasMotoboy();
+    };
+
+    function abrirSessaoMotoboy() {
+      document.getElementById("rmMotoLoginBox").style.display = "none";
+      document.getElementById("rmMotoPainelBox").style.display = "block";
+      iniciarRastreamentoGps();
+      carregarEntregasMotoboy();
+    }
+
+    btnAbrirEntregador.addEventListener("click", () => {
+      motoModal.style.display = "block";
+      if (motoboyLogado) abrirSessaoMotoboy();
+    });
+
+    document.getElementById("rmCloseMotoModal").addEventListener("click", () => {
+      motoModal.style.display = "none";
+    });
+
+    document.getElementById("rmEntrarMotoBtn").addEventListener("click", async () => {
+      const tel = document.getElementById("rmLoginMotoTel").value.trim();
+      const pin = document.getElementById("rmLoginMotoPin").value.trim();
+      if (!tel || !pin || !window._rmSb) return;
+      const { data } = await window._rmSb.from("realmassa_motoboys").select("*").eq("telefone", tel).eq("pin", pin).limit(1);
+      if (!data || !data.length) {
+        alert("WhatsApp ou PIN incorreto! Peça para a pizzaria conferir na aba 8. Motoboys.");
+        return;
+      }
+      motoboyLogado = data.at(0);
+      localStorage.setItem("rm_motoboy_sessao", JSON.stringify(motoboyLogado));
+      abrirSessaoMotoboy();
+    });
+
+    document.getElementById("rmMotoReloadPedidos").addEventListener("click", carregarEntregasMotoboy);
+    document.getElementById("rmMotoSairBtn").addEventListener("click", () => {
+      localStorage.removeItem("rm_motoboy_sessao");
+      motoboyLogado = null;
+      if (watchGpsId !== null) navigator.geolocation.clearWatch(watchGpsId);
+      document.getElementById("rmMotoPainelBox").style.display = "none";
+      document.getElementById("rmMotoLoginBox").style.display = "block";
+    });
+
+
+
+  })();
+
+</script>
+</body>
+</html>
