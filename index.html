@@ -2659,7 +2659,129 @@ if(btnPainelAntigo) btnPainelAntigo.addEventListener("click", function() {
     setTimeout(() => { if (typeof renderVitrineDestaques === "function") renderVitrineDestaques(); }, 2500);
 
 
-      
+          // =========================================================================
+    // INSTALADOR UNIVERSAL DO APP REAL MASSA (ANDROID, IPHONE E COMPUTADOR)
+    // =========================================================================
+    (function configurarInstalacaoApp() {
+      // 1. Injeta as meta tags e o manifest dinâmico com o ícone oficial icone-app.png
+      const appleIcon = document.createElement("link");
+      appleIcon.rel = "apple-touch-icon";
+      appleIcon.href = "icone-app.png";
+      document.head.appendChild(appleIcon);
+
+      const favIcon = document.querySelector("link[rel*='icon']") || document.createElement("link");
+      favIcon.rel = "icon";
+      favIcon.href = "icone-app.png";
+      document.head.appendChild(favIcon);
+
+      const manifestObj = {
+        name: "Pizzaria Real Massa",
+        short_name: "Real Massa",
+        start_url: "./",
+        display: "standalone",
+        background_color: "#0a0a0c",
+        theme_color: "#0a0a0c",
+        icons: [
+          { src: "icone-app.png", sizes: "192x192", type: "image/png" },
+          { src: "icone-app.png", sizes: "512x512", type: "image/png" }
+        ]
+      };
+      const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+      const manifestLink = document.createElement("link");
+      manifestLink.rel = "manifest";
+      manifestLink.href = URL.createObjectURL(manifestBlob);
+      document.head.appendChild(manifestLink);
+
+      // 2. Não exibe o banner se o cliente já estiver usando o app instalado
+      const jaInstalado = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+      if (jaInstalado || sessionStorage.getItem("rm_fechou_install")) return;
+
+      let eventoInstallPrompt = null;
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        eventoInstallPrompt = e;
+      });
+
+      // 3. Cria o cartão elegante de instalação no topo/rodapé
+      const bannerInstall = document.createElement("div");
+      bannerInstall.id = "rmBannerInstallApp";
+      bannerInstall.style.cssText = "margin:10px 0 14px;background:linear-gradient(90deg,#141416,#1e1b12);border:1px solid rgba(212,175,55,.5);border-radius:14px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 6px 18px rgba(0,0,0,.45)";
+      bannerInstall.innerHTML = `
+        <div style="display:flex;align-items:center;gap:10px">
+          <img src="icone-app.png" onerror="this.src='logo.png'" style="width:44px;height:44px;border-radius:10px;border:1px solid #d4af37;object-fit:cover;background:#0a0a0c">
+          <div>
+            <div style="font-size:13px;font-weight:900;color:#d4af37">📲 App Pizzaria Real Massa</div>
+            <div style="font-size:11px;color:#ccc;line-height:1.2">Instale no seu celular ou PC para pedir em 1 toque!</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <button type="button" id="rmBtnInstalarAppAgora" style="background:#d4af37;color:#111;border:none;border-radius:8px;padding:8px 11px;font-size:11px;font-weight:900;cursor:pointer;white-space:nowrap">Instalar</button>
+          <button type="button" id="rmBtnFecharBannerInstall" style="background:transparent;color:#888;border:none;font-size:15px;padding:4px;cursor:pointer">✕</button>
+        </div>
+      `;
+
+      const alvo = document.querySelector("main") || document.body;
+      alvo.insertBefore(bannerInstall, alvo.firstChild);
+
+      document.getElementById("rmBtnFecharBannerInstall").addEventListener("click", () => {
+        sessionStorage.setItem("rm_fechou_install", "1");
+        bannerInstall.remove();
+      });
+
+      // Modal de instruções visuais caso seja iPhone (Safari) ou navegador sem prompt automático
+      const modalGuia = document.createElement("div");
+      modalGuia.id = "rmModalGuiaInstall";
+      modalGuia.style.cssText = "display:none;position:fixed;inset:0;background:rgba(0,0,0,.86);z-index:99999;padding:18px;overflow-y:auto";
+      modalGuia.innerHTML = `
+        <div style="max-width:400px;margin:40px auto;background:#141416;border:1px solid #d4af37;border-radius:16px;padding:18px;color:#fff;text-align:center">
+          <img src="icone-app.png" onerror="this.src='logo.png'" style="width:64px;height:64px;border-radius:14px;border:1px solid #d4af37;margin-bottom:10px">
+          <h3 style="margin:0 0 8px;color:#d4af37;font-size:17px">Instalar App Real Massa</h3>
+          <div id="rmTextoGuiaSistema" style="font-size:13px;color:#ddd;line-height:1.5;text-align:left;background:#0d0d0d;padding:12px;border-radius:10px;margin-bottom:14px"></div>
+          <button type="button" id="rmFecharModalGuiaBtn" style="width:100%;background:#d4af37;color:#111;border:none;border-radius:10px;padding:10px;font-weight:900;font-size:13px;cursor:pointer">Entendi!</button>
+        </div>
+      `;
+      document.body.appendChild(modalGuia);
+      document.getElementById("rmFecharModalGuiaBtn").addEventListener("click", () => { modalGuia.style.display = "none"; });
+
+      document.getElementById("rmBtnInstalarAppAgora").addEventListener("click", async () => {
+        if (eventoInstallPrompt) {
+          eventoInstallPrompt.prompt();
+          const { outcome } = await eventoInstallPrompt.userChoice;
+          if (outcome === "accepted") bannerInstall.remove();
+          eventoInstallPrompt = null;
+          return;
+        }
+
+        const ua = navigator.userAgent || "";
+        const ehIphone = /iPhone|iPad|iPod/i.test(ua);
+        const ehAndroid = /Android/i.test(ua);
+        const boxTxt = document.getElementById("rmTextoGuiaSistema");
+
+        if (ehIphone) {
+          boxTxt.innerHTML = `
+            <b style="color:#d4af37">📱 No iPhone / iPad (Safari):</b><br><br>
+            1. Toque no ícone de <b>Compartilhar</b> (quadrado com seta para cima ⬆️) na barra inferior do Safari.<br>
+            2. Role para baixo e toque em <b>"Adicionar à Tela de Início"</b>.<br>
+            3. Toque em <b>"Adicionar"</b> no canto superior direito — o ícone da Real Massa vai aparecer junto aos seus apps!
+          `;
+        } else if (ehAndroid) {
+          boxTxt.innerHTML = `
+            <b style="color:#d4af37">🤖 No Android (Chrome):</b><br><br>
+            1. Toque nos <b>3 pontinhos (⋮)</b> no canto superior ou inferior do navegador.<br>
+            2. Toque em <b>"Instalar aplicativo"</b> ou <b>"Adicionar à tela inicial"</b>.<br>
+            3. Confirme em <b>Instalar</b> — o app da Real Massa abre em tela cheia igual aplicativo de loja!
+          `;
+        } else {
+          boxTxt.innerHTML = `
+            <b style="color:#d4af37">💻 No Computador (Chrome / Edge):</b><br><br>
+            1. Olhe no canto direito da <b>barra de endereço</b> lá em cima e clique no ícone de <b>Instalar aplicativo (🖥️+)</b> (ou nos 3 pontinhos <b>⋮ > Salvar e compartilhar > Instalar página como app</b>).<br>
+            2. Clique em <b>Instalar</b> para criar o atalho direto na Área de Trabalho da pizzaria!
+          `;
+        }
+        modalGuia.style.display = "block";
+      });
+    })();
+
 
 
   })();
