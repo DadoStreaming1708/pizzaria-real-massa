@@ -1470,12 +1470,13 @@ if(btnPainelAntigo) btnPainelAntigo.addEventListener("click", function() {
       motoSec.innerHTML = `
         <div class="rm-card">
           <h4 style="margin:0 0 8px;color:#d4af37">Cadastrar Novo Motoboy</h4>
-          <div style="display:grid;grid-template-columns:1.4fr 1.2fr .8fr auto;gap:6px;margin-bottom:12px">
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px">
             <input type="text" id="rmMotoNome" placeholder="Nome" style="background:#111;color:#fff;border:1px solid #333;border-radius:8px;padding:8px;font-size:12px">
             <input type="tel" id="rmMotoTel" placeholder="WhatsApp" style="background:#111;color:#fff;border:1px solid #333;border-radius:8px;padding:8px;font-size:12px">
             <input type="text" id="rmMotoPin" maxlength="4" placeholder="PIN (4 díg)" style="background:#111;color:#fff;border:1px solid #333;border-radius:8px;padding:8px;font-size:12px">
-            <button type="button" id="rmAddMotoBtn" class="btn btn-gold" style="padding:8px 12px;font-weight:800">+</button>
+            <button type="button" id="rmAddMotoBtn" class="btn btn-gold" style="padding:8px 12px;font-weight:800">+ Cadastrar</button>
           </div>
+
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
             <h4 style="margin:0;color:#d4af37;font-size:13px">Equipe & Rastreamento GPS Ao Vivo</h4>
             <button type="button" id="rmRefreshMotoBtn" style="background:#1c1c1e;color:#d4af37;border:1px solid #d4af37;border-radius:6px;padding:4px 8px;font-size:11px">🔄 Atualizar GPS</button>
@@ -1507,10 +1508,11 @@ if(btnPainelAntigo) btnPainelAntigo.addEventListener("click", function() {
                   <div style="font-size:11px;color:#aaa">Tel: ${m.telefone} · PIN: <b style="color:#d4af37">${m.pin}</b></div>
                 </div>
                 <div style="display:flex;gap:6px;align-items:center">
-                  ${temGps
-                    ? `<a href="${linkMapa}" target="_blank" style="background:#22c55e;color:#111;font-weight:800;font-size:11px;padding:6px 10px;border-radius:8px;text-decoration:none">📍 Ver no Mapa (${horaGps})</a>`
+                                    ${temGps
+                    ? `<button type="button" onclick="window.location.href='https://google.com/?q=${Number(m.lat)},${Number(m.lng)}'" style="background:#22c55e;color:#111;font-weight:800;font-size:11px;padding:6px 10px;border-radius:8px;border:none;cursor:pointer">📍 Ver no Mapa (${horaGps})</button>`
                     : `<span style="font-size:11px;color:#888">Sem GPS ativo</span>`
                   }
+
                   <button type="button" onclick="window._delMotoboy(${m.id})" style="background:#5c1d1d;color:#fff;border:none;border-radius:6px;padding:6px 8px;font-size:11px">X</button>
                 </div>
               </div>
