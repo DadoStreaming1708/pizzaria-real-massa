@@ -3025,6 +3025,66 @@ if(btnPainelAntigo) btnPainelAntigo.addEventListener("click", function() {
         }
       });
     }, 600);
+    // =========================================================================
+    // AJUSTE VISUAL EXCLUSIVO PARA COMPUTADOR (CABECALHO + CARDS DE PIZZA MAIORES)
+    // =========================================================================
+    const styleDesktopPro = document.createElement("style");
+    styleDesktopPro.textContent = `
+      @media (min-width: 900px) {
+        /* 1. Cabeçalho superior maior e encostado nas bordas da tela */
+        header, .topbar, .navbar {
+          max-width: 100% !important;
+          width: 100% !important;
+          padding: 18px 32px !important;
+          min-height: 92px !important;
+        }
+        header img, .topbar img, .navbar img {
+          width: 82px !important;
+          height: 82px !important;
+          border-radius: 16px !important;
+        }
+        header h1, header h2, header strong, .topbar strong, .navbar strong {
+          font-size: 30px !important;
+          line-height: 1.1 !important;
+        }
+        header small, header span, .topbar small, .navbar small {
+          font-size: 13px !important;
+          letter-spacing: 1.5px !important;
+        }
+
+        /* 2. Cards das pizzas mais amplos, com títulos, preços e fotos maiores no PC */
+        #productsGrid, .products, .grid {
+          gap: 18px !important;
+        }
+        #productsGrid > div, .products > div, .card {
+          padding: 20px !important;
+          min-height: 155px !important;
+        }
+        #productsGrid h3, #productsGrid h4, .card h3, .card h4 {
+          font-size: 20px !important;
+          margin-bottom: 6px !important;
+        }
+        #productsGrid p, .card p {
+          font-size: 14px !important;
+          line-height: 1.4 !important;
+        }
+        #productsGrid img, .card img {
+          width: 118px !important;
+          height: 118px !important;
+          border-radius: 14px !important;
+        }
+      }
+    `;
+    document.head.appendChild(styleDesktopPro);
+
+    // Garante que qualquer elemento contendo "Toque aqui para aplicar" seja apagado
+    setInterval(() => {
+      document.querySelectorAll("*").forEach(el => {
+        if (el.children.length <= 1 && (el.textContent || "").trim().includes("Toque aqui para aplicar")) {
+          el.remove();
+        }
+      });
+    }, 500);
 
 
 
