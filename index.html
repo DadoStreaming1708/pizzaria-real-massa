@@ -1919,6 +1919,225 @@ if(btnPainelAntigo) btnPainelAntigo.addEventListener("click", function() {
 
     setTimeout(checarPromoMarketingNuvem, 1200);
 
+    // =========================================================================
+    // PROGRAMA DE FIDELIDADE AUTOMÁTICO (5 PEDIDOS = R$ 3,00 DE DESCONTO)
+    // =========================================================================
+    window._rmDescontoFidelidade = 0;
+
+    function garantirCardFidelidade() {
+      const waInput = document.getElementById("custPhone") || document.querySelector("#cartDrawer input[type='tel']");
+      if (!waInput || document.getElementById("rmFidelidadeBox")) return;
+
+      const box = document.createElement("div");
+      box.id = "rmFidelidadeBox";
+      box.style.cssText = "background:#141416;border:1px dashed rgba(212,175,55,.45);border-radius:10px;padding:9px 12px;margin:8px 0 12px;font-size:12px;color:#ddd";
+      box.innerHTML = "🎁 <b>Programa Fidelidade:</b> Digite seu WhatsApp acima — a cada <b>5 pedidos</b> você ganha <b>R$ 3,00 de desconto</b> automático no próximo!";
+      waInput.parentElement.appendChild(box);
+
+      let timerFid = null;
+      waInput.addEventListener("input", () => {
+        clearTimeout(timerFid);
+        timerFid = setTimeout(() => verificarFidelidadeCliente(waInput.value), 600);
+      });
+      if (waInput.value.replace(/\D/g, "").length >= 8) {
+        verificarFidelidadeCliente(waInput.value);
+      }
+    }
+
+    async function verificarFidelidadeCliente(telRaw) {
+      const box = document.getElementById("rmFidelidadeBox");
+      const tel = String(telRaw || "").replace(/\D/g, "");
+      if (!box || tel.length < 8 || !window._rmSb) {
+        window._rmDescontoFidelidade = 0;
+        return;
+      }
+
+      box.innerHTML = "⏳ Consultando seus selos de fidelidade...";
+      const { data } = await window._rmSb
+        .from("realmassa_pedidos")
+        .select("id, status, obs")
+        .ilike("telefone", `%${tel.slice(-8)}%`);
+
+      const pedidosValidos = (data || []).filter(p => p.status !== "Cancelado");
+      const resgatesAnteriores = pedidosValidos.filter(p => String(p.obs || "").includes("[FIDELIDADE -R$3]")).length;
+      const saldoSelos = Math.max(0, pedidosValidos.length - (resgatesAnteriores * 5));
+
+      if (saldoSelos >= 5) {
+        window._rmDescontoFidelidade = 3.00;
+        box.style.border = "1px solid #22c55e";
+        box.style.background = "rgba(34,197,94,.12)";
+        box.innerHTML = `🎉 <b style="color:#22c55e">BÔNUS FIDELIDADE ATIVADO!</b> Você completou <b>5 pedidos</b> e ganhou <b>R$ 3,00 de desconto</b> automático nesta compra!`;
+      } else {
+        window._rmDescontoFidelidade = 0;
+        box.style.border = "1px dashed rgba(212,175,55,.45)";
+        box.style.background = "#141416";
+        const faltam = 5 - saldoSelos;
+        const estrelas = "⭐".repeat(saldoSelos) + "☆".repeat(faltam);
+        box.innerHTML = `🎁 <b>Fidelidade (${saldoSelos}/5):</b> ${estrelas}<br><small style="color:#aaa">Falta${faltam === 1 ? "" : "m"} <b>${faltam} pedido${faltam === 1 ? "" : "s"}</b> para ganhar <b>R$ 3,00 de desconto</b>!</small>`;
+      }
+      aplicarDescontoVisualTotal();
+    }
+
+    function aplicarDescontoVisualTotal() {
+      const totalEl = document.getElementById("cartTotal") || document.getElementById("checkoutTotal");
+      if (!totalEl) return;
+      const baseStr = totalEl.dataset.baseTotal || totalEl.textContent;
+      if (!totalEl.dataset.baseTotal) totalEl.dataset.baseTotal = baseStr;
+      const num = parseFloat(baseStr.replace(/[^\d,]/g, "").replace(",", ".")) || 0;
+      if (window._rmDescontoFidelidade > 0 && num > 3) {
+        const finalComDesc = Math.max(0, num - window._rmDescontoFidelidade);
+        totalEl.innerHTML = `<span style="text-decoration:line-through;color:#888;font-size:12px;margin-right:6px">R$ ${num.toFixed(2).replace(".", ",")}</span> <b style="color:#22c55e">R$ ${finalComDesc.toFixed(2).replace(".", ",")}</b> <small style="display:block;color:#22c55e;font-size:10px">(Desconto Fidelidade -R$ 3,00 aplicado)</small>`;
+      }
+    }
+
+    // Registra o uso do cupom de fidelidade e abate R$ 3,00 ao finalizar o pedido
+    document.addEventListener("click", (e) => {
+      const btnFin = e.target.closest("#sendOrderBtn, #checkoutForm button[type='submit'], .btn-checkout");
+      if (btnFin && window._rmDescontoFidelidade > 0) {
+        const obsEl = document.getElementById("orderNotes") || document.querySelector("#cartDrawer textarea");
+        if (obsEl && !obsEl.value.includes("[FIDELIDADE -R$3]")) {
+          obsEl.value = (obsEl.value ? obsEl.value + " | " : "") + "[FIDELIDADE -R$3] Desconto Fidelidade 5 pedidos (-R$ 3,00)";
+        }
+      }
+    }, true);
+
+    setInterval(garantirCardFidelidade, 1200);
+    // =========================================================================
+    // VITRINE DE DESTAQUES: MAIS PEDIDAS (AUTOMÁTICO) + NOVIDADES (MANUAL ADM)
+    // =========================================================================
+    let destaquesManuais = JSON.parse(localStorage.getItem("rm_destaques_manuais") || "[]");
+
+    window._toggleDestaquePizza = async (idx) => {
+      const p = (window._rmProducts || []).at(idx);
+      if (!p) return;
+      const key = String(p.id);
+      if (destaquesManuais.includes(key)) {
+        destaquesManuais = destaquesManuais.filter(x => x !== key);
+      } else {
+        destaquesManuais.push(key);
+      }
+      localStorage.setItem("rm_destaques_manuais", JSON.stringify(destaquesManuais));
+      if (window._rmSb) {
+        const { data } = await window._rmSb.from("realmassa_config").select("cfg").eq("id", 1).maybeSingle();
+        const cfgAtual = (data && data.cfg) ? data.cfg : {};
+        cfgAtual.destaquesManuais = destaquesManuais;
+        await window._rmSb.from("realmassa_config").upsert({ id: 1, cfg: cfgAtual });
+      }
+      renderVitrineDestaques();
+      alert(destaquesManuais.includes(key) ? `✨ "${p.name}" marcada como NOVIDADE / DESTAQUE!` : `"${p.name}" removida dos destaques.`);
+    };
+
+    async function renderVitrineDestaques() {
+      const prods = window._rmProducts || [];
+      if (!prods.length) return;
+
+      // 1. Sincroniza novidades manuais do Supabase
+      if (window._rmSb) {
+        const { data: cfgData } = await window._rmSb.from("realmassa_config").select("cfg").eq("id", 1).maybeSingle();
+        if (cfgData && cfgData.cfg && Array.isArray(cfgData.cfg.destaquesManuais)) {
+          destaquesManuais = cfgData.cfg.destaquesManuais;
+          localStorage.setItem("rm_destaques_manuais", JSON.stringify(destaquesManuais));
+        }
+      }
+
+      // 2. Conta automaticamente quais sabores mais saíram nos pedidos do Supabase
+      const contagemVendas = {};
+      if (window._rmSb) {
+        const { data: peds } = await window._rmSb.from("realmassa_pedidos").select("itens").order("id", { ascending: false }).limit(200);
+        (peds || []).forEach(ped => {
+          const textoItens = Array.isArray(ped.itens) ? ped.itens.join(" ") : String(ped.itens || "");
+          prods.forEach(p => {
+            if (p.name && textoItens.toLowerCase().includes(p.name.toLowerCase())) {
+              contagemVendas[p.id] = (contagemVendas[p.id] || 0) + 1;
+            }
+          });
+        });
+      }
+
+      const topVendidasIds = Object.entries(contagemVendas)
+        .sort((a, b) => b.at(1) - a.at(1))
+        .slice(0, 3)
+        .map(x => String(x.at(0)));
+
+      // Monta a lista final de destaques (Novidades manuais + Top 3 mais pedidas)
+      const listaFinal = [];
+      prods.forEach(p => {
+        if (p.category === "__PAUSADO__") return;
+        const pid = String(p.id);
+        if (destaquesManuais.includes(pid)) {
+          listaFinal.push({ prod: p, selo: "✨ NOVIDADE", cor: "#d4af37" });
+        } else if (topVendidasIds.includes(pid)) {
+          listaFinal.push({ prod: p, selo: "🔥 MAIS PEDIDA", cor: "#ef4444" });
+        }
+      });
+
+      const antigo = document.getElementById("rmVitrineDestaques");
+      if (antigo) antigo.remove();
+      if (!listaFinal.length) return;
+
+      const gridAlvo = document.getElementById("productsGrid") || document.querySelector(".products, .grid");
+      if (!gridAlvo || !gridAlvo.parentElement) return;
+
+      const sec = document.createElement("div");
+      sec.id = "rmVitrineDestaques";
+      sec.style.cssText = "margin:12px 0 18px;padding:12px;background:linear-gradient(180deg,rgba(212,175,55,.12),rgba(20,20,22,.95));border:1px solid rgba(212,175,55,.4);border-radius:14px";
+      sec.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+          <strong style="color:#d4af37;font-size:14px;letter-spacing:.3px">🔥 MAIS PEDIDAS & NOVIDADES</strong>
+          <small style="color:#aaa;font-size:11px">Escolhas da casa</small>
+        </div>
+        <div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:4px">
+          ${listaFinal.map(item => `
+            <div style="min-width:165px;max-width:165px;background:#111;border:1px solid rgba(212,175,55,.3);border-radius:12px;padding:10px;display:flex;flex-direction:column;justify-content:space-between">
+              <div>
+                <span style="display:inline-block;background:${item.cor};color:#111;font-size:10px;font-weight:900;padding:2px 7px;border-radius:6px;margin-bottom:6px">${item.selo}</span>
+                <div style="font-size:13px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:4px">${item.prod.name}</div>
+                <div style="font-size:11px;color:#aaa;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:8px">${item.prod.desc || ""}</div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto">
+                <b style="color:#d4af37;font-size:13px">R$ ${Number(item.prod.price || 0).toFixed(2).replace(".", ",")}</b>
+                <button type="button" onclick="window._addDestaqueRapido('${String(item.prod.name).replace(/'/g, "\\'")}')" style="background:#d4af37;color:#111;border:none;border-radius:7px;padding:5px 9px;font-size:11px;font-weight:900;cursor:pointer">+ Pedir</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+      gridAlvo.parentElement.insertBefore(sec, gridAlvo);
+    }
+
+    window._addDestaqueRapido = (nomePizza) => {
+      const cards = document.querySelectorAll("#productsGrid > div, .card");
+      for (const c of cards) {
+        if ((c.textContent || "").includes(nomePizza)) {
+          const btn = c.querySelector("button");
+          if (btn) { btn.click(); return; }
+        }
+      }
+    };
+
+    // Adiciona o botão "⭐ Destaque" ao lado de Pausar/Editar na aba 4. Cardápio
+    setInterval(() => {
+      const prodList = document.getElementById("rmProdList");
+      if (!prodList) return;
+      prodList.querySelectorAll(".rm-row").forEach((row, idx) => {
+        if (row.querySelector(".rm-btn-destaque")) return;
+        const p = (window._rmProducts || []).at(idx);
+        if (!p) return;
+        const btnWrap = row.lastElementChild;
+        if (!btnWrap) return;
+        const ativo = destaquesManuais.includes(String(p.id));
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn-xs rm-btn-destaque";
+        b.style.cssText = `background:${ativo ? "#d4af37" : "#262626"};color:${ativo ? "#111" : "#d4af37"};border:1px solid #d4af37;font-weight:800;padding:6px 7px;border-radius:6px;font-size:11px`;
+        b.textContent = ativo ? "★" : "☆";
+        b.title = "Destacar como Novidade";
+        b.onclick = () => window._toggleDestaquePizza(idx);
+        btnWrap.insertBefore(b, btnWrap.firstChild);
+      });
+    }, 1000);
+
+    setTimeout(renderVitrineDestaques, 1500);
 
   })();
 
