@@ -2625,54 +2625,62 @@ if(btnPainelAntigo) btnPainelAntigo.addEventListener("click", function() {
     document.addEventListener("change", (e) => {
       if (e.target.closest("#cartDrawer")) salvarDadosClienteLocal();
     });
-                // 1. Ajusta a capa, desce o título "Real Massa" e coloca a coroa dourada oficial acima dele
-    function aplicarCapaCabecalhoFixa() {
-      const todosBlocos = document.querySelectorAll("section, div");
-      for (const el of todosBlocos) {
-        const txt = el.textContent || "";
-        if (txt.includes("TRADIÇÃO DIRETO DO FORNO A LENHA") && el.offsetHeight > 210 && el.offsetHeight < 520) {
-          if (!el.style.backgroundImage || !el.style.backgroundImage.includes("capa.jpg")) {
-            el.style.setProperty("background-image", "linear-gradient(180deg, rgba(10, 10, 12, 0.38) 0%, rgba(10, 10, 12, 0.90) 100%), url('capa.jpg')", "important");
-            el.style.setProperty("background-size", "cover", "important");
-            el.style.setProperty("background-position", "center top", "important");
-            el.style.borderRadius = "16px";
-            el.style.padding = "46px 16px 18px";
-            el.style.border = "1px solid rgba(212, 175, 55, 0.35)";
-          }
-          // Adiciona a coroa dourada logo acima do título principal "Real Massa"
-          const h1Title = el.querySelector("h1, h2");
-          if (h1Title && !document.getElementById("rmCoroaOficialHero")) {
-            const coroa = document.createElement("div");
-            coroa.id = "rmCoroaOficialHero";
-            coroa.innerHTML = `<svg width="34" height="24" viewBox="0 0 64 44" fill="none" xmlns="http://w3.org" style="display:block;margin-bottom:2px;filter:drop-shadow(0 2px 6px rgba(212,175,55,.45))"><path d="M6 34L2 10L19 22L32 5L45 22L62 10L58 34H6ZM8 38H56V42H8V38Z" fill="url(#goldGrad)"/><defs><linearGradient id="goldGrad" x1="2" y1="5" x2="62" y2="42" gradientUnits="userSpaceOnUse"><stop stop-color="#FDE68A"/><stop offset="0.5" stop-color="#D4AF37"/><stop offset="1" stop-color="#B45309"/></linearGradient></defs></svg>`;
-            h1Title.parentElement.insertBefore(coroa, h1Title);
-            h1Title.style.marginTop = "0";
-          }
-          break;
+                    // 1. Deixa o cabeçalho superior maior com a logomarca em destaque e integrado à capa
+    function ajustarTopoECapaOficial() {
+      const headerEl = document.querySelector("header, .topbar, .navbar");
+      if (headerEl) {
+        headerEl.style.padding = "14px 16px";
+        headerEl.style.minHeight = "74px";
+        headerEl.style.display = "flex";
+        headerEl.style.alignItems = "center";
+        headerEl.style.justifyContent = "space-between";
+        headerEl.style.background = "#0a0a0c";
+        headerEl.style.borderBottom = "1px solid rgba(212, 175, 55, 0.25)";
+        headerEl.style.marginBottom = "8px";
+
+        const logoTopo = headerEl.querySelector("img");
+        if (logoTopo) {
+          logoTopo.style.width = "54px";
+          logoTopo.style.height = "54px";
+          logoTopo.style.borderRadius = "12px";
         }
       }
-    }
-    aplicarCapaCabecalhoFixa();
-    setInterval(aplicarCapaCabecalhoFixa, 800);
 
-    // 2. Garante que a vitrine "Mais Pedidas & Novidades" carregue na Aba Anônima via Supabase
+      // Aplica capa.jpg apenas no cartão principal (onde está o título Real Massa)
+      const h1Title = document.querySelector("h1");
+      const cardCapa = h1Title ? h1Title.closest("section, div[class*='hero'], div[style*='border']") || h1Title.parentElement?.parentElement : null;
+
+      if (cardCapa && cardCapa.tagName !== "HEADER") {
+        cardCapa.style.setProperty("background-image", "linear-gradient(180deg, rgba(10, 10, 12, 0.38) 0%, rgba(10, 10, 12, 0.90) 100%), url('capa.jpg')", "important");
+        cardCapa.style.setProperty("background-size", "cover", "important");
+        cardCapa.style.setProperty("background-position", "center top", "important");
+        cardCapa.style.borderRadius = "16px";
+        cardCapa.style.padding = "38px 16px 18px";
+        cardCapa.style.marginTop = "4px";
+        cardCapa.style.border = "1px solid rgba(212, 175, 55, 0.35)";
+      }
+
+      // Adiciona a coroa dourada logo acima do título principal "Real Massa"
+      if (h1Title && !document.getElementById("rmCoroaOficialHero")) {
+        const coroa = document.createElement("div");
+        coroa.id = "rmCoroaOficialHero";
+        coroa.innerHTML = `<svg width="34" height="24" viewBox="0 0 64 44" fill="none" xmlns="http://w3.org" style="display:block;margin-bottom:2px;filter:drop-shadow(0 2px 6px rgba(212,175,55,.45))"><path d="M6 34L2 10L19 22L32 5L45 22L62 10L58 34H6ZM8 38H56V42H8V38Z" fill="url(#goldGrad)"/><defs><linearGradient id="goldGrad" x1="2" y1="5" x2="62" y2="42" gradientUnits="userSpaceOnUse"><stop stop-color="#FDE68A"/><stop offset="0.5" stop-color="#D4AF37"/><stop offset="1" stop-color="#B45309"/></linearGradient></defs></svg>`;
+        h1Title.parentElement.insertBefore(coroa, h1Title);
+        h1Title.style.marginTop = "0";
+      }
+    }
+    ajustarTopoECapaOficial();
+    setInterval(ajustarTopoECapaOficial, 800);
+
+    // 2. Garante que a vitrine "Mais Pedidas & Novidades" carregue na Aba Anônima
     setTimeout(() => { if (typeof renderVitrineDestaques === "function") renderVitrineDestaques(); }, 2500);
 
-
-          // =========================================================================
-    // INSTALADOR UNIVERSAL DO APP REAL MASSA (ANDROID, IPHONE E COMPUTADOR)
-    // =========================================================================
+    // 3. Instalador Universal do App Real Massa (Android, iPhone e PC) visível logo abaixo de "Informações"
     (function configurarInstalacaoApp() {
-      // 1. Injeta as meta tags e o manifest dinâmico com o ícone oficial icone-app.png
       const appleIcon = document.createElement("link");
       appleIcon.rel = "apple-touch-icon";
       appleIcon.href = "icone-app.png";
       document.head.appendChild(appleIcon);
-
-      const favIcon = document.querySelector("link[rel*='icon']") || document.createElement("link");
-      favIcon.rel = "icon";
-      favIcon.href = "icone-app.png";
-      document.head.appendChild(favIcon);
 
       const manifestObj = {
         name: "Pizzaria Real Massa",
@@ -2692,9 +2700,8 @@ if(btnPainelAntigo) btnPainelAntigo.addEventListener("click", function() {
       manifestLink.href = URL.createObjectURL(manifestBlob);
       document.head.appendChild(manifestLink);
 
-      // 2. Não exibe o banner se o cliente já estiver usando o app instalado
       const jaInstalado = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-      if (jaInstalado || sessionStorage.getItem("rm_fechou_install")) return;
+      if (jaInstalado) return;
 
       let eventoInstallPrompt = null;
       window.addEventListener("beforeinstallprompt", (e) => {
@@ -2702,39 +2709,12 @@ if(btnPainelAntigo) btnPainelAntigo.addEventListener("click", function() {
         eventoInstallPrompt = e;
       });
 
-      // 3. Cria o cartão elegante de instalação no topo/rodapé
-      const bannerInstall = document.createElement("div");
-      bannerInstall.id = "rmBannerInstallApp";
-      bannerInstall.style.cssText = "margin:10px 0 14px;background:linear-gradient(90deg,#141416,#1e1b12);border:1px solid rgba(212,175,55,.5);border-radius:14px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 6px 18px rgba(0,0,0,.45)";
-      bannerInstall.innerHTML = `
-        <div style="display:flex;align-items:center;gap:10px">
-          <img src="icone-app.png" onerror="this.src='logo.png'" style="width:44px;height:44px;border-radius:10px;border:1px solid #d4af37;object-fit:cover;background:#0a0a0c">
-          <div>
-            <div style="font-size:13px;font-weight:900;color:#d4af37">📲 App Pizzaria Real Massa</div>
-            <div style="font-size:11px;color:#ccc;line-height:1.2">Instale no seu celular ou PC para pedir em 1 toque!</div>
-          </div>
-        </div>
-        <div style="display:flex;align-items:center;gap:6px">
-          <button type="button" id="rmBtnInstalarAppAgora" style="background:#d4af37;color:#111;border:none;border-radius:8px;padding:8px 11px;font-size:11px;font-weight:900;cursor:pointer;white-space:nowrap">Instalar</button>
-          <button type="button" id="rmBtnFecharBannerInstall" style="background:transparent;color:#888;border:none;font-size:15px;padding:4px;cursor:pointer">✕</button>
-        </div>
-      `;
-
-      const alvo = document.querySelector("main") || document.body;
-      alvo.insertBefore(bannerInstall, alvo.firstChild);
-
-      document.getElementById("rmBtnFecharBannerInstall").addEventListener("click", () => {
-        sessionStorage.setItem("rm_fechou_install", "1");
-        bannerInstall.remove();
-      });
-
-      // Modal de instruções visuais caso seja iPhone (Safari) ou navegador sem prompt automático
       const modalGuia = document.createElement("div");
       modalGuia.id = "rmModalGuiaInstall";
       modalGuia.style.cssText = "display:none;position:fixed;inset:0;background:rgba(0,0,0,.86);z-index:99999;padding:18px;overflow-y:auto";
       modalGuia.innerHTML = `
         <div style="max-width:400px;margin:40px auto;background:#141416;border:1px solid #d4af37;border-radius:16px;padding:18px;color:#fff;text-align:center">
-          <img src="icone-app.png" onerror="this.src='logo.png'" style="width:64px;height:64px;border-radius:14px;border:1px solid #d4af37;margin-bottom:10px">
+          <img src="icone-app.png" onerror="this.src='logo.png'" style="width:68px;height:68px;border-radius:14px;border:1px solid #d4af37;margin-bottom:10px">
           <h3 style="margin:0 0 8px;color:#d4af37;font-size:17px">Instalar App Real Massa</h3>
           <div id="rmTextoGuiaSistema" style="font-size:13px;color:#ddd;line-height:1.5;text-align:left;background:#0d0d0d;padding:12px;border-radius:10px;margin-bottom:14px"></div>
           <button type="button" id="rmFecharModalGuiaBtn" style="width:100%;background:#d4af37;color:#111;border:none;border-radius:10px;padding:10px;font-weight:900;font-size:13px;cursor:pointer">Entendi!</button>
@@ -2743,44 +2723,43 @@ if(btnPainelAntigo) btnPainelAntigo.addEventListener("click", function() {
       document.body.appendChild(modalGuia);
       document.getElementById("rmFecharModalGuiaBtn").addEventListener("click", () => { modalGuia.style.display = "none"; });
 
-      document.getElementById("rmBtnInstalarAppAgora").addEventListener("click", async () => {
+      async function acionarInstalacao() {
         if (eventoInstallPrompt) {
           eventoInstallPrompt.prompt();
-          const { outcome } = await eventoInstallPrompt.userChoice;
-          if (outcome === "accepted") bannerInstall.remove();
+          await eventoInstallPrompt.userChoice;
           eventoInstallPrompt = null;
           return;
         }
-
         const ua = navigator.userAgent || "";
-        const ehIphone = /iPhone|iPad|iPod/i.test(ua);
-        const ehAndroid = /Android/i.test(ua);
         const boxTxt = document.getElementById("rmTextoGuiaSistema");
-
-        if (ehIphone) {
-          boxTxt.innerHTML = `
-            <b style="color:#d4af37">📱 No iPhone / iPad (Safari):</b><br><br>
-            1. Toque no ícone de <b>Compartilhar</b> (quadrado com seta para cima ⬆️) na barra inferior do Safari.<br>
-            2. Role para baixo e toque em <b>"Adicionar à Tela de Início"</b>.<br>
-            3. Toque em <b>"Adicionar"</b> no canto superior direito — o ícone da Real Massa vai aparecer junto aos seus apps!
-          `;
-        } else if (ehAndroid) {
-          boxTxt.innerHTML = `
-            <b style="color:#d4af37">🤖 No Android (Chrome):</b><br><br>
-            1. Toque nos <b>3 pontinhos (⋮)</b> no canto superior ou inferior do navegador.<br>
-            2. Toque em <b>"Instalar aplicativo"</b> ou <b>"Adicionar à tela inicial"</b>.<br>
-            3. Confirme em <b>Instalar</b> — o app da Real Massa abre em tela cheia igual aplicativo de loja!
-          `;
+        if (/iPhone|iPad|iPod/i.test(ua)) {
+          boxTxt.innerHTML = `<b style="color:#d4af37">📱 No iPhone / iPad (Safari):</b><br><br>1. Toque em <b>Compartilhar</b> (quadrado com seta ⬆️ na barra de baixo).<br>2. Toque em <b>"Adicionar à Tela de Início"</b>.<br>3. Toque em <b>"Adicionar"</b> no canto superior direito!`;
+        } else if (/Android/i.test(ua)) {
+          boxTxt.innerHTML = `<b style="color:#d4af37">🤖 No Android (Chrome):</b><br><br>1. Toque nos <b>3 pontinhos (⋮)</b> no canto do navegador.<br>2. Toque em <b>"Instalar aplicativo"</b> ou <b>"Adicionar à tela inicial"</b>.<br>3. Confirme em <b>Instalar</b>!`;
         } else {
-          boxTxt.innerHTML = `
-            <b style="color:#d4af37">💻 No Computador (Chrome / Edge):</b><br><br>
-            1. Olhe no canto direito da <b>barra de endereço</b> lá em cima e clique no ícone de <b>Instalar aplicativo (🖥️+)</b> (ou nos 3 pontinhos <b>⋮ > Salvar e compartilhar > Instalar página como app</b>).<br>
-            2. Clique em <b>Instalar</b> para criar o atalho direto na Área de Trabalho da pizzaria!
-          `;
+          boxTxt.innerHTML = `<b style="color:#d4af37">💻 No Computador (Chrome / Edge):</b><br><br>1. Clique no ícone de <b>Instalar (🖥️+)</b> no canto direito da barra de endereço lá em cima (ou em <b>⋮ > Salvar e compartilhar > Instalar página como app</b>).<br>2. Confirme em <b>Instalar</b>!`;
         }
         modalGuia.style.display = "block";
-      });
+      }
+
+      setInterval(() => {
+        if (document.getElementById("rmBtnInstalarAoLadoInfo")) return;
+        const btns = document.querySelectorAll("button");
+        for (const b of btns) {
+          if ((b.textContent || "").includes("Informações")) {
+            const btnInst = document.createElement("button");
+            btnInst.type = "button";
+            btnInst.id = "rmBtnInstalarAoLadoInfo";
+            btnInst.style.cssText = "background:#d4af37;color:#111;border:none;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:900;margin-left:8px;cursor:pointer;box-shadow:0 2px 10px rgba(212,175,55,.4)";
+            btnInst.textContent = "📲 Instalar App";
+            btnInst.onclick = acionarInstalacao;
+            b.parentElement.insertBefore(btnInst, b.nextSibling);
+            break;
+          }
+        }
+      }, 700);
     })();
+
 
 
 
