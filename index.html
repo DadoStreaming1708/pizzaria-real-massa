@@ -2625,19 +2625,23 @@ if(btnPainelAntigo) btnPainelAntigo.addEventListener("click", function() {
     document.addEventListener("change", (e) => {
       if (e.target.closest("#cartDrawer")) salvarDadosClienteLocal();
     });
-    // =========================================================================
-    // IMAGEM DE CAPA ESCURECIDA E COMPACTA NO CABEÇALHO (capa.jpg)
-    // =========================================================================
-    const topoHeroEl = document.querySelector(".hero, header, main > section:first-of-type, main > div:first-of-type");
-    if (topoHeroEl) {
-      topoHeroEl.style.backgroundImage = "linear-gradient(180deg, rgba(10, 10, 12, 0.72) 0%, rgba(10, 10, 12, 0.94) 100%), url('capa.jpg')";
-      topoHeroEl.style.backgroundSize = "cover";
-      topoHeroEl.style.backgroundPosition = "center";
-      topoHeroEl.style.borderRadius = "16px";
-      topoHeroEl.style.padding = "18px 16px";
-      topoHeroEl.style.marginBottom = "12px";
-      topoHeroEl.style.border = "1px solid rgba(212, 175, 55, 0.25)";
-    }
+        // Aplica capa.jpg exatamente no bloco principal do cabeçalho (onde está "Real Massa")
+    setTimeout(() => {
+      const todosBlocos = document.querySelectorAll("section, div");
+      for (const el of todosBlocos) {
+        const txt = el.textContent || "";
+        if (txt.includes("TRADIÇÃO DIRETO DO FORNO A LENHA") && el.offsetHeight > 140 && el.offsetHeight < 420) {
+          el.style.backgroundImage = "linear-gradient(180deg, rgba(10, 10, 12, 0.52) 0%, rgba(10, 10, 12, 0.88) 100%), url('capa.jpg')";
+          el.style.backgroundSize = "cover";
+          el.style.backgroundPosition = "center";
+          el.style.borderRadius = "16px";
+          el.style.padding = "18px 16px";
+          el.style.border = "1px solid rgba(212, 175, 55, 0.35)";
+          break;
+        }
+      }
+    }, 300);
+
 
   })();
 
