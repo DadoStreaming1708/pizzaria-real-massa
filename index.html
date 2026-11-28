@@ -2508,6 +2508,123 @@ if(btnPainelAntigo) btnPainelAntigo.addEventListener("click", function() {
         btnEnviar.style.opacity = "1";
       }
     }, 600);
+    // =========================================================================
+    // AUTOPREENCHIMENTO DE DADOS E ENDEREÇO DO CLIENTE NO 2º PEDIDO
+    // =========================================================================
+    let dadosClienteJaPreenchidos = false;
+
+    function coletarCamposCheckout() {
+      const cart = document.getElementById("cartDrawer");
+      if (!cart) return null;
+      return {
+        cart,
+        nome: cart.querySelector("#custName, input[placeholder*='nome' i]"),
+        tel: cart.querySelector("#custPhone, input[type='tel']"),
+        bairro: cart.querySelector("#neighborhood"),
+        end: cart.querySelector("#custAddress, input[placeholder*='endereço' i], input[placeholder*='rua' i]"),
+        ref: cart.querySelector("#custRef, input[placeholder*='referência' i], input[placeholder*='complemento' i]"),
+        pag: cart.querySelector("#paymentMethod, select[id*='pay' i]")
+      };
+    }
+
+    function salvarDadosClienteLocal() {
+      const c = coletarCamposCheckout();
+      if (!c) return;
+      const obj = {
+        nome: c.nome ? c.nome.value.trim() : "",
+        tel: c.tel ? c.tel.value.trim() : "",
+        bairro: c.bairro ? c.bairro.value : "",
+        end: c.end ? c.end.value.trim() : "",
+        ref: c.ref ? c.ref.value.trim() : "",
+        pag: c.pag ? c.pag.value : ""
+      };
+      if (obj.nome || obj.tel || obj.end) {
+        localStorage.setItem("rm_cliente_salvo_v1", JSON.stringify(obj));
+      }
+    }
+
+    function restaurarDadosClienteLocal() {
+      const c = coletarCamposCheckout();
+      if (!c || dadosClienteJaPreenchidos) return;
+      const salvo = JSON.parse(localStorage.getItem("rm_cliente_salvo_v1") || "null");
+      if (!salvo) return;
+
+      if (c.nome && !c.nome.value && salvo.nome) c.nome.value = salvo.nome;
+      if (c.tel && !c.tel.value && salvo.tel) {
+        c.tel.value = salvo.tel;
+        c.tel.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      if (c.bairro && salvo.bairro && c.bairro.options.length > 2) {
+        c.bairro.value = salvo.bairro;
+        c.bairro.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      if (c.end && !c.end.value && salvo.end) c.end.value = salvo.end;
+      if (c.ref && !c.ref.value && salvo.ref) c.ref.value = salvo.ref;
+      if (c.pag && salvo.pag) {
+        c.pag.value = salvo.pag;
+        c.pag.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+
+      if (c.bairro && c.bairro.options.length > 2) {
+        dadosClienteJaPreenchidos = true;
+      }
+
+      // Adiciona aviso discreto "Dados preenchidos automaticamente" + botão Limpar
+      if (c.nome && !document.getElementById("rmAvisoDadosSalvos")) {
+        const aviso = document.createElement("div");
+        aviso.id = "rmAvisoDadosSalvos";
+        aviso.style.cssText = "display:flex;justify-content:space-between;align-items:center;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.35);border-radius:8px;padding:6px 10px;margin-bottom:8px;font-size:11px;color:#d4af37";
+        aviso.innerHTML = `
+          <span>⚡ Seus dados do último pedido foram preenchidos!</span>
+          <button type="button" id="rmLimparDadosClienteBtn" style="background:transparent;color:#aaa;border:1px solid #444;border-radius:5px;padding:2px 6px;font-size:10px;cursor:pointer">Limpar</button>
+        `;
+        c.nome.parentElement.insertBefore(aviso, c.nome);
+        document.getElementById("rmLimparDadosClienteBtn").addEventListener("click", () => {
+          localStorage.removeItem("rm_cliente_salvo_v1");
+          if (c.nome) c.nome.value = "";
+          if (c.tel) c.tel.value = "";
+          if (c.bairro) { c.bairro.value = ""; c.bairro.dispatchEvent(new Event("change", { bubbles: true })); }
+          if (c.end) c.end.value = "";
+          if (c.ref) c.ref.value = "";
+          aviso.remove();
+        });
+      }
+    }
+
+    // Também busca o endereço pelo WhatsApp no Supabase caso o cliente peça de outro aparelho
+    let ultimoTelBuscado = "";
+    setInterval(async () => {
+      restaurarDadosClienteLocal();
+      const c = coletarCamposCheckout();
+      if (!c || !c.tel || !window._rmSb) return;
+      const telLimpo = c.tel.value.replace(/\D/g, "");
+      if (telLimpo.length >= 10 && telLimpo !== ultimoTelBuscado && (!c.end || !c.end.value.trim())) {
+        ultimoTelBuscado = telLimpo;
+        const { data } = await window._rmSb
+          .from("realmassa_pedidos")
+          .select("cliente, bairro, endereco")
+          .ilike("telefone", `%${telLimpo.slice(-8)}%`)
+          .order("id", { ascending: false })
+          .limit(1);
+        if (data && data.length) {
+          const ant = data.at(0);
+          if (c.nome && !c.nome.value && ant.cliente) c.nome.value = ant.cliente;
+          if (c.bairro && !c.bairro.value && ant.bairro) {
+            c.bairro.value = ant.bairro;
+            c.bairro.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+          if (c.end && !c.end.value && ant.endereco) c.end.value = ant.endereco;
+        }
+      }
+    }, 1000);
+
+    // Salva os dados sempre que o cliente digita ou clica em Finalizar Pedido
+    document.addEventListener("input", (e) => {
+      if (e.target.closest("#cartDrawer")) salvarDadosClienteLocal();
+    });
+    document.addEventListener("change", (e) => {
+      if (e.target.closest("#cartDrawer")) salvarDadosClienteLocal();
+    });
 
   })();
 
