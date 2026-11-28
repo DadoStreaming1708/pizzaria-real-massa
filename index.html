@@ -2283,6 +2283,105 @@ if(btnPainelAntigo) btnPainelAntigo.addEventListener("click", function() {
         }, 95);
       });
     }
+    // =========================================================================
+    // TROCA MANUAL DA FOTO DA PIZZARIA / FORNO PELO PAINEL GESTÃO (ABA 3)
+    // =========================================================================
+    function aplicarFotoFornoVitrine(urlOuBase64) {
+      const imgForno = document.querySelector('img[alt*="Pizza artesanal"]');
+      if (!imgForno) return;
+      if (urlOuBase64) {
+        imgForno.src = urlOuBase64;
+        imgForno.style.objectFit = "cover";
+        imgForno.style.padding = "0";
+      } else {
+        imgForno.src = "logo.png";
+        imgForno.style.objectFit = "contain";
+        imgForno.style.padding = "24px";
+        imgForno.style.background = "#0d0d0d";
+      }
+    }
+
+    // Carrega a foto salva (local ou Supabase) assim que o site abre
+    aplicarFotoFornoVitrine(localStorage.getItem("rm_foto_forno") || "");
+    setTimeout(async () => {
+      if (!window._rmSb) return;
+      const { data } = await window._rmSb.from("realmassa_config").select("cfg").eq("id", 1).maybeSingle();
+      if (data && data.cfg && data.cfg.fotoForno) {
+        localStorage.setItem("rm_foto_forno", data.cfg.fotoForno);
+        aplicarFotoFornoVitrine(data.cfg.fotoForno);
+      }
+    }, 1000);
+
+    // Injeta o seletor de foto na aba "3. Editar Todo o Site"
+    setInterval(() => {
+      const tabSite = document.getElementById("tab-site") || document.getElementById("tab-config") || document.querySelector("[id*='tab-edit']");
+      if (!tabSite || document.getElementById("rmBoxFotoFornoAdm")) return;
+
+      const box = document.createElement("div");
+      box.id = "rmBoxFotoFornoAdm";
+      box.style.cssText = "background:#111;border:1px solid rgba(212,175,55,.4);border-radius:10px;padding:12px;margin-bottom:12px";
+      const atual = localStorage.getItem("rm_foto_forno") || "logo.png";
+      box.innerHTML = `
+        <h4 style="margin:0 0 8px;color:#d4af37;font-size:13px">📸 Foto da Pizzaria / Forno (Vitrine)</h4>
+        <div style="display:flex;align-items:center;gap:10px">
+          <img id="rmPreviewFornoAdm" src="${atual}" style="width:72px;height:72px;border-radius:10px;object-fit:cover;border:1px solid #d4af37;background:#000">
+          <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+            <label style="background:#d4af37;color:#111;font-weight:800;font-size:12px;padding:8px 10px;border-radius:8px;text-align:center;cursor:pointer">
+              📁 Escolher Foto da Galeria
+              <input type="file" id="rmInputFotoForno" accept="image/*" style="display:none">
+            </label>
+            <button type="button" id="rmResetFotoForno" style="background:#262626;color:#ccc;border:none;border-radius:8px;padding:6px;font-size:11px">Usar Logo Padrão</button>
+          </div>
+        </div>
+      `;
+      tabSite.insertBefore(box, tabSite.firstChild);
+
+      document.getElementById("rmInputFotoForno").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files.at(0);
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = async () => {
+            // Redimensiona para no máximo 800px de largura para carregar rápido no celular
+            const canvas = document.createElement("canvas");
+            const maxW = 800;
+            const scale = img.width > maxW ? (maxW / img.width) : 1;
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+
+            localStorage.setItem("rm_foto_forno", dataUrl);
+            document.getElementById("rmPreviewFornoAdm").src = dataUrl;
+            aplicarFotoFornoVitrine(dataUrl);
+
+            if (window._rmSb) {
+              const { data } = await window._rmSb.from("realmassa_config").select("cfg").eq("id", 1).maybeSingle();
+              const cfgAtual = (data && data.cfg) ? data.cfg : {};
+              cfgAtual.fotoForno = dataUrl;
+              await window._rmSb.from("realmassa_config").upsert({ id: 1, cfg: cfgAtual });
+            }
+            alert("✅ Foto da pizzaria atualizada na vitrine!");
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById("rmResetFotoForno").addEventListener("click", async () => {
+        localStorage.removeItem("rm_foto_forno");
+        document.getElementById("rmPreviewFornoAdm").src = "logo.png";
+        aplicarFotoFornoVitrine("");
+        if (window._rmSb) {
+          const { data } = await window._rmSb.from("realmassa_config").select("cfg").eq("id", 1).maybeSingle();
+          const cfgAtual = (data && data.cfg) ? data.cfg : {};
+          delete cfgAtual.fotoForno;
+          await window._rmSb.from("realmassa_config").upsert({ id: 1, cfg: cfgAtual });
+        }
+        alert("Foto restaurada para a logo padrão!");
+      });
+    }, 1000);
 
   })();
 
