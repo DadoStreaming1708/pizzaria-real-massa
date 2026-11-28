@@ -2925,6 +2925,106 @@ if(btnPainelAntigo) btnPainelAntigo.addEventListener("click", function() {
             </select>
           </div>
           <input type="text" id="rmPdvEnd" placeholder="Condomínio / Rua / Bloco e Apto" style="width:100%;background:#0d0d0d;color:#fff;border:1px solid #333;border-radius:8px;padding:8px;margin-bottom:6px;font-size:12px">
+          <select id="rmPdvSabor" style="width:100%;background:#0d0d0d;color:#d4af37;border:1px solid #d4af37;border-radius:8px;padding:8px;margin-bottom:6px;font-size:12px;font-weight:700">
+            ${prods.map(p => `<option value="${p.name} - R$ ${Number(p.price || 0).toFixed(2)}" data-price="${p.price || 0}">${p.name} (R$ ${Number(p.price || 0).toFixed(2).replace(".", ",")})</option>`).join("")}
+          </select>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px">
+            <input type="number" id="rmPdvTotal" step="0.50" placeholder="Valor Total R$" style="background:#0d0d0d;color:#22c55e;border:1px solid #333;border-radius:8px;padding:8px;font-size:13px;font-weight:800">
+            <input type="text" id="rmPdvObs" placeholder="Obs / Borda / Troco" style="background:#0d0d0d;color:#fff;border:1px solid #333;border-radius:8px;padding:8px;font-size:12px">
+          </div>
+          <button type="button" id="rmPdvSalvarBtn" class="btn btn-gold" style="width:100%;padding:11px;font-weight:900;font-size:13px">✅ Lançar Pedido na Fila</button>
+        </div>
+      `;
+
+      const selSabor = document.getElementById("rmPdvSabor");
+      const inpTotal = document.getElementById("rmPdvTotal");
+      const atualizarPrecoPdv = () => {
+        const opt = selSabor.options[selSabor.selectedIndex];
+        if (opt) inpTotal.value = opt.dataset.price || "35.00";
+      };
+      atualizarPrecoPdv();
+      selSabor.addEventListener("change", atualizarPrecoPdv);
+
+      document.getElementById("rmPdvSalvarBtn").addEventListener("click", async () => {
+        if (!window._rmSb) return;
+        const nome = document.getElementById("rmPdvCliente").value.trim() || "Cliente Balcão";
+        const tel = document.getElementById("rmPdvTel").value.trim() || "82900000000";
+        const tipo = document.getElementById("rmPdvTipo").value;
+        const pag = document.getElementById("rmPdvPag").value;
+        const end = document.getElementById("rmPdvEnd").value.trim() || "Balcão";
+        const item = selSabor.value;
+        const total = parseFloat(inpTotal.value) || 0;
+        const obs = "[ORIGEM: PDV BALCÃO] " + document.getElementById("rmPdvObs").value.trim();
+
+        await window._rmSb.from("realmassa_pedidos").insert([{
+          cliente: nome,
+          telefone: tel,
+          tipo_entrega: tipo,
+          bairro: end,
+          endereco: end,
+          pagamento: pag,
+          itens: [item],
+          total: total,
+          obs: obs,
+          status: "Recebido"
+        }]);
+        modal.style.display = "none";
+        alert("✅ Pedido PDV lançado na fila!");
+      });
+    }
+
+    async function criarPedidoTesteInstantaneo() {
+      if (!window._rmSb) return;
+      await window._rmSb.from("realmassa_pedidos").insert([{
+        cliente: "🧪 CLIENTE TESTE IMPRESSORA",
+        telefone: "82999999999",
+        tipo_entrega: "Entrega",
+        bairro: "Grand Jardim dos Lírios",
+        endereco: "Quadra A, Bloco 02, Apto 101 - Teste Elgin i8",
+        pagamento: "Pix",
+        itens: ["1x Pizza Grande Meio Calabresa / Meio Mussarela (Borda Catupiry)"],
+        total: 45.00,
+        obs: "[PEDIDO DE TESTE] Conferência de impressão",
+        status: "Recebido"
+      }]);
+      alert("🧪 Pedido de Teste criado! Ele já aparece na aba 1. Pedidos & Comandas.");
+    }
+
+    // Remove o botão "Toque aqui para aplicar a Logo" em todos os aparelhos e alinha o cabeçalho no PC
+    const styleDesktopRm = document.createElement("style");
+    styleDesktopRm.textContent = `
+      #btnLogoUpload, .logo-upload-btn, [id*="toque" i][id*="logo" i], button[onclick*="logo" i] {
+        display: none !important;
+        visibility: hidden !important;
+      }
+      @media (min-width: 900px) {
+        header, .topbar, .navbar {
+          max-width: 100% !important;
+          width: 100% !important;
+          padding: 16px 28px !important;
+          justify-content: space-between !important;
+        }
+        header > div:first-child, .topbar > div:first-child, .navbar > div:first-child {
+          margin-left: 0 !important;
+          padding-left: 0 !important;
+          gap: 16px !important;
+        }
+        header img, .topbar img, .navbar img {
+          width: 72px !important;
+          height: 72px !important;
+          border-radius: 14px !important;
+        }
+      }
+    `;
+    document.head.appendChild(styleDesktopRm);
+
+    setInterval(() => {
+      document.querySelectorAll("button, a, label, div").forEach(el => {
+        if (el.children.length === 0 && (el.textContent || "").toLowerCase().includes("toque aqui para aplicar")) {
+          el.remove();
+        }
+      });
+    }, 600);
 
 
 
