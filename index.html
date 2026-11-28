@@ -1699,6 +1699,58 @@ if(btnPainelAntigo) btnPainelAntigo.addEventListener("click", function() {
       document.getElementById("rmMotoLoginBox").style.display = "block";
     });
 
+    // =========================================================================
+    // VÍNCULO DE MOTOBOY POR PEDIDO (PARA SABER QUEM SAIU COM CADA ENTREGA)
+    // =========================================================================
+    window._atribuirMotoboyPedido = async (pedidoId, nomeMotoboy) => {
+      if (!window._rmSb) return;
+      await window._rmSb.from("realmassa_pedidos").update({
+        motoboy: nomeMotoboy || null,
+        status: nomeMotoboy ? "Saiu para Entrega" : "Recebido"
+      }).eq("id", pedidoId);
+    };
+
+    async function injetarSeletorMotoboyNosPedidos() {
+      const pedTab = document.getElementById("tab-pedidos");
+      if (!pedTab || !window._rmSb) return;
+
+      const [{ data: motos }, { data: peds }] = await Promise.all([
+        window._rmSb.from("realmassa_motoboys").select("nome").order("nome"),
+        window._rmSb.from("realmassa_pedidos").select("id, motoboy, tipo_entrega").order("id", { ascending: false }).limit(50)
+      ]);
+
+      const listaMotos = motos || [];
+      const mapaPedidos = {};
+      (peds || []).forEach(p => { mapaPedidos[String(p.id)] = p; });
+
+      pedTab.querySelectorAll(".rm-card, .rm-order, [data-order-id], div").forEach(card => {
+        if (card.querySelector(".rm-select-moto-pedido")) return;
+        const txt = card.textContent || "";
+        const match = txt.match(/PEDIDO\s*#(\d+)/i);
+        if (!match) return;
+        const pid = match.at(1);
+        const info = mapaPedidos[pid];
+        if (!info) return;
+
+        const bar = document.createElement("div");
+        bar.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;background:#111;border:1px solid rgba(212,175,55,.35);border-radius:8px;padding:6px 10px;margin-top:8px";
+        bar.innerHTML = `
+          <span style="font-size:11px;font-weight:700;color:#d4af37">🛵 Entregador:</span>
+          <select class="rm-select-moto-pedido" onchange="window._atribuirMotoboyPedido(${pid}, this.value)" style="flex:1;background:#1c1c1e;color:#fff;border:1px solid #444;border-radius:6px;padding:5px 8px;font-size:12px;font-weight:700">
+            <option value="">-- Escolher Motoboy --</option>
+            ${listaMotos.map(m => `<option value="${m.nome}" ${info.motoboy === m.nome ? "selected" : ""}>${m.nome}</option>`).join("")}
+          </select>
+        `;
+        card.appendChild(bar);
+      });
+    }
+
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("[data-t='pedidos']") || e.target.closest("#btnRmAdm") || e.target.closest("#tab-pedidos button")) {
+        setTimeout(injetarSeletorMotoboyNosPedidos, 500);
+        setTimeout(injetarSeletorMotoboyNosPedidos, 1400);
+      }
+    });
 
 
   })();
