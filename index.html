@@ -2625,19 +2625,28 @@ if(btnPainelAntigo) btnPainelAntigo.addEventListener("click", function() {
     document.addEventListener("change", (e) => {
       if (e.target.closest("#cartDrawer")) salvarDadosClienteLocal();
     });
-            // Mantém capa.jpg fixa no bloco principal do cabeçalho sem sumir após carregar
+                // 1. Ajusta a capa, desce o título "Real Massa" e coloca a coroa dourada oficial acima dele
     function aplicarCapaCabecalhoFixa() {
       const todosBlocos = document.querySelectorAll("section, div");
       for (const el of todosBlocos) {
         const txt = el.textContent || "";
-        if (txt.includes("TRADIÇÃO DIRETO DO FORNO A LENHA") && el.offsetHeight > 140 && el.offsetHeight < 450) {
+        if (txt.includes("TRADIÇÃO DIRETO DO FORNO A LENHA") && el.offsetHeight > 140 && el.offsetHeight < 520) {
           if (!el.style.backgroundImage || !el.style.backgroundImage.includes("capa.jpg")) {
-            el.style.setProperty("background-image", "linear-gradient(180deg, rgba(10, 10, 12, 0.50) 0%, rgba(10, 10, 12, 0.88) 100%), url('capa.jpg')", "important");
+            el.style.setProperty("background-image", "linear-gradient(180deg, rgba(10, 10, 12, 0.38) 0%, rgba(10, 10, 12, 0.90) 100%), url('capa.jpg')", "important");
             el.style.setProperty("background-size", "cover", "important");
-            el.style.setProperty("background-position", "center", "important");
+            el.style.setProperty("background-position", "center top", "important");
             el.style.borderRadius = "16px";
-            el.style.padding = "18px 16px";
+            el.style.padding = "46px 16px 18px";
             el.style.border = "1px solid rgba(212, 175, 55, 0.35)";
+          }
+          // Adiciona a coroa dourada logo acima do título principal "Real Massa"
+          const h1Title = el.querySelector("h1, h2");
+          if (h1Title && !document.getElementById("rmCoroaOficialHero")) {
+            const coroa = document.createElement("div");
+            coroa.id = "rmCoroaOficialHero";
+            coroa.innerHTML = `<svg width="34" height="24" viewBox="0 0 64 44" fill="none" xmlns="http://w3.org" style="display:block;margin-bottom:2px;filter:drop-shadow(0 2px 6px rgba(212,175,55,.45))"><path d="M6 34L2 10L19 22L32 5L45 22L62 10L58 34H6ZM8 38H56V42H8V38Z" fill="url(#goldGrad)"/><defs><linearGradient id="goldGrad" x1="2" y1="5" x2="62" y2="42" gradientUnits="userSpaceOnUse"><stop stop-color="#FDE68A"/><stop offset="0.5" stop-color="#D4AF37"/><stop offset="1" stop-color="#B45309"/></linearGradient></defs></svg>`;
+            h1Title.parentElement.insertBefore(coroa, h1Title);
+            h1Title.style.marginTop = "0";
           }
           break;
         }
@@ -2645,6 +2654,10 @@ if(btnPainelAntigo) btnPainelAntigo.addEventListener("click", function() {
     }
     aplicarCapaCabecalhoFixa();
     setInterval(aplicarCapaCabecalhoFixa, 800);
+
+    // 2. Garante que a vitrine "Mais Pedidas & Novidades" carregue na Aba Anônima via Supabase
+    setTimeout(() => { if (typeof renderVitrineDestaques === "function") renderVitrineDestaques(); }, 2500);
+
 
       
 
