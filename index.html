@@ -2138,6 +2138,151 @@ if(btnPainelAntigo) btnPainelAntigo.addEventListener("click", function() {
     }, 1000);
 
     setTimeout(renderVitrineDestaques, 1500);
+    // =========================================================================
+    // MÓDULO 10: SORTEIO DE CLIENTES PELO NÚMERO DE WHATSAPP NO PAINEL GESTÃO
+    // =========================================================================
+    const tabsBarSort = document.getElementById("rmTabs");
+    const refSecSort = document.getElementById("tab-marketing") || document.getElementById("tab-motoboys") || document.getElementById("tab-entregas") || document.getElementById("tab-senha");
+
+    if (tabsBarSort && refSecSort) {
+      const sortBtn = document.createElement("button");
+      sortBtn.type = "button";
+      sortBtn.className = "rm-tab";
+      sortBtn.dataset.t = "sorteio";
+      sortBtn.textContent = "10. Sorteio";
+      tabsBarSort.appendChild(sortBtn);
+
+      const sortSec = document.createElement("div");
+      sortSec.id = "tab-sorteio";
+      sortSec.className = "rm-sec hidden";
+      sortSec.innerHTML = `
+        <div class="rm-card">
+          <h4 style="margin:0 0 6px;color:#d4af37">🎲 Sorteio de Clientes por WhatsApp</h4>
+          <p style="font-size:11px;color:#aaa;margin:0 0 10px">Puxa automaticamente todos os clientes únicos que já pediram pelo site.</p>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px">
+            <select id="rmSortFiltro" style="background:#111;color:#fff;border:1px solid #333;border-radius:8px;padding:8px;font-size:12px">
+              <option value="todos">Todos os clientes</option>
+              <option value="30d">Pediram nos últimos 30 dias</option>
+              <option value="7d">Pediram nos últimos 7 dias</option>
+            </select>
+            <input type="text" id="rmSortPremio" placeholder="Prêmio (ex: 1 Pizza Grande)" style="background:#111;color:#fff;border:1px solid #333;border-radius:8px;padding:8px;font-size:12px">
+          </div>
+
+          <div id="rmSortResumoBox" style="background:#111;border:1px solid rgba(212,175,55,.3);border-radius:10px;padding:10px;text-align:center;margin-bottom:10px">
+            <span style="font-size:12px;color:#ccc">Carregando participantes...</span>
+          </div>
+
+          <button type="button" id="rmBtnSortearAgora" class="btn btn-gold" style="width:100%;padding:12px;font-size:14px;font-weight:900;margin-bottom:10px">🎲 SORTEAR GANHADOR AGORA</button>
+
+          <div id="rmSortResultadoBox" style="display:none;background:rgba(34,197,94,.12);border:2px solid #22c55e;border-radius:12px;padding:14px;text-align:center;margin-bottom:10px"></div>
+
+          <div id="rmSortParticipantesLista" style="max-height:170px;overflow-y:auto;border-top:1px solid #262626;padding-top:8px"></div>
+        </div>
+      `;
+      refSecSort.parentElement.appendChild(sortSec);
+
+      let participantesSorteio = [];
+
+      async function carregarParticipantesSorteio() {
+        const resBox = document.getElementById("rmSortResumoBox");
+        const listBox = document.getElementById("rmSortParticipantesLista");
+        const filtro = document.getElementById("rmSortFiltro").value;
+        if (!resBox || !window._rmSb) return;
+
+        resBox.innerHTML = '<small style="color:#aaa">Buscando clientes no banco de dados...</small>';
+        const { data } = await window._rmSb
+          .from("realmassa_pedidos")
+          .select("cliente, telefone, bairro, created_at, status")
+          .order("id", { ascending: false })
+          .limit(500);
+
+        const agora = Date.now();
+        const limiteMs = filtro === "7d" ? 7 * 86400000 : (filtro === "30d" ? 30 * 86400000 : 0);
+
+        const mapaUnicos = new Map();
+        (data || []).forEach(p => {
+          if (p.status === "Cancelado") return;
+          if (limiteMs > 0 && p.created_at) {
+            const dt = new Date(p.created_at).getTime();
+            if (agora - dt > limiteMs) return;
+          }
+          const telLimpo = String(p.telefone || "").replace(/\D/g, "");
+          if (telLimpo.length >= 8 && !mapaUnicos.has(telLimpo)) {
+            mapaUnicos.set(telLimpo, {
+              nome: p.cliente || "Cliente Real Massa",
+              tel: telLimpo,
+              bairro: p.bairro || "Maceió"
+            });
+          }
+        });
+
+        participantesSorteio = Array.from(mapaUnicos.values());
+        resBox.innerHTML = `<strong style="color:#d4af37;font-size:15px">${participantesSorteio.length}</strong> <span style="color:#fff;font-size:12px">clientes únicos concorrendo</span>`;
+
+        if (!participantesSorteio.length) {
+          listBox.innerHTML = '<small style="color:#888">Nenhum cliente encontrado nesse período.</small>';
+          return;
+        }
+
+        listBox.innerHTML = participantesSorteio.map((c, idx) => {
+          const telMask = c.tel.length >= 4 ? c.tel.slice(0, -4) + "****" : c.tel;
+          return `
+            <div style="display:flex;justify-content:space-between;font-size:11px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.06);color:#ccc">
+              <span><b>#${idx + 1}</b> ${c.nome}</span>
+              <span style="color:#888">${telMask} · ${c.bairro}</span>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("rmSortFiltro").addEventListener("change", carregarParticipantesSorteio);
+      sortBtn.addEventListener("click", carregarParticipantesSorteio);
+
+      document.getElementById("rmBtnSortearAgora").addEventListener("click", () => {
+        if (!participantesSorteio.length) {
+          alert("Não há clientes cadastrados nesse filtro para sortear!");
+          return;
+        }
+        const btn = document.getElementById("rmBtnSortearAgora");
+        const outBox = document.getElementById("rmSortResultadoBox");
+        const premio = document.getElementById("rmSortPremio").value.trim() || "1 Pizza Especial da Pizzaria Real Massa";
+
+        btn.disabled = true;
+        outBox.style.display = "block";
+        outBox.style.borderColor = "#d4af37";
+        outBox.style.background = "#111";
+
+        let giros = 0;
+        const totalGiros = 22;
+        const roleta = setInterval(() => {
+          const temp = participantesSorteio.at(Math.floor(Math.random() * participantesSorteio.length));
+          outBox.innerHTML = `
+            <div style="font-size:11px;color:#d4af37;font-weight:800">🎰 SORTEANDO...</div>
+            <div style="font-size:16px;font-weight:900;color:#fff;margin-top:4px">${temp.nome}</div>
+            <div style="font-size:12px;color:#aaa">${temp.tel}</div>
+          `;
+          giros++;
+          if (giros >= totalGiros) {
+            clearInterval(roleta);
+            btn.disabled = false;
+            const ganhador = participantesSorteio.at(Math.floor(Math.random() * participantesSorteio.length));
+            const msgZap = `🎉🍕 *PARABÉNS, ${ganhador.nome.toUpperCase()}!* 🍕🎉\n\nVocê acaba de ganhar o sorteio da *Pizzaria Real Massa*!\n🏆 *Prêmio:* ${premio}\n\nResponda esta mensagem para resgatar seu prêmio!`;
+            const linkZap = `https://wa.me{ganhador.tel}?text=${encodeURIComponent(msgZap)}`;
+
+            outBox.style.borderColor = "#22c55e";
+            outBox.style.background = "rgba(34,197,94,.14)";
+            outBox.innerHTML = `
+              <div style="font-size:12px;color:#22c55e;font-weight:900;letter-spacing:.5px">🏆 GANHADOR(A) DO SORTEIO! 🏆</div>
+              <div style="font-size:19px;font-weight:900;color:#fff;margin:6px 0 2px">${ganhador.nome}</div>
+              <div style="font-size:13px;color:#d4af37;font-weight:800">📱 ${ganhador.tel}</div>
+              <div style="font-size:11px;color:#ccc;margin-bottom:10px">📍 ${ganhador.bairro}</div>
+              <a href="${linkZap}" target="_blank" style="display:inline-block;background:#16a34a;color:#fff;font-weight:900;font-size:12px;padding:9px 14px;border-radius:8px;text-decoration:none">📲 Avisar Ganhador no WhatsApp</a>
+            `;
+          }
+        }, 95);
+      });
+    }
 
   })();
 
