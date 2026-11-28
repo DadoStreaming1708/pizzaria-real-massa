@@ -2630,7 +2630,7 @@ if(btnPainelAntigo) btnPainelAntigo.addEventListener("click", function() {
       const todosBlocos = document.querySelectorAll("section, div");
       for (const el of todosBlocos) {
         const txt = el.textContent || "";
-        if (txt.includes("TRADIÇÃO DIRETO DO FORNO A LENHA") && el.offsetHeight > 140 && el.offsetHeight < 520) {
+        if (txt.includes("TRADIÇÃO DIRETO DO FORNO A LENHA") && el.offsetHeight > 210 && el.offsetHeight < 520) {
           if (!el.style.backgroundImage || !el.style.backgroundImage.includes("capa.jpg")) {
             el.style.setProperty("background-image", "linear-gradient(180deg, rgba(10, 10, 12, 0.38) 0%, rgba(10, 10, 12, 0.90) 100%), url('capa.jpg')", "important");
             el.style.setProperty("background-size", "cover", "important");
