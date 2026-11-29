@@ -3285,6 +3285,21 @@ if(btnPainelAntigo) btnPainelAntigo.addEventListener("click", function() {
       grupo.appendChild(btnInst);
       grupo.appendChild(btnGestao);
     }, 800);
+    // =========================================================================
+    // CORRIGE LINK DO GPS DO MOTOBOY PARA ABRIR DIRETO NO GOOGLE MAPS
+    // =========================================================================
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest("a[href*='google.com']");
+      if (!link) return;
+      const href = link.getAttribute("href") || "";
+      const matchCoords = href.match(/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/);
+      if (matchCoords && !href.includes("/maps")) {
+        e.preventDefault();
+        const lat = matchCoords.at(1);
+        const lng = matchCoords.at(2);
+        window.open(`https://google.com{lat},${lng}`, "_blank");
+      }
+    }, true);
 
 
 
