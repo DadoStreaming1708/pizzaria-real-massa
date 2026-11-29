@@ -3309,6 +3309,87 @@ if(btnPainelAntigo) btnPainelAntigo.addEventListener("click", function() {
       });
     }, 2000);
 
+    // =========================================================================
+    // CAPA LARGURA TOTAL (SEM BORDAS LATERAIS) + 3 BOTÕES NO TOPO + PC RÁPIDO
+    // =========================================================================
+    const styleCapaFullDesktop = document.createElement("style");
+    styleCapaFullDesktop.textContent = `
+      @media (min-width: 900px) {
+        /* 1. Preenche os dois espaços laterais: capa de ponta a ponta no PC */
+        main, .container, #app, body > div {
+          max-width: 100% !important;
+          width: 100% !important;
+          padding-left: 16px !important;
+          padding-right: 16px !important;
+          box-sizing: border-box !important;
+        }
+        #rmCardCapaPrincipalPc {
+          width: 100% !important;
+          max-width: 100% !important;
+          padding: 56px 36px 32px !important;
+          box-sizing: border-box !important;
+        }
+
+        /* 2. Os 3 botões juntos e maiores no canto superior direito */
+        #rmGrupoBotoesTopoPc {
+          display: flex !important;
+          align-items: center !important;
+          gap: 10px !important;
+          flex-shrink: 0 !important;
+        }
+        #rmGrupoBotoesTopoPc button {
+          padding: 10px 16px !important;
+          font-size: 14px !important;
+          font-weight: 800 !important;
+          border-radius: 10px !important;
+          margin: 0 !important;
+        }
+      }
+    `;
+    document.head.appendChild(styleCapaFullDesktop);
+
+    // Posiciona a capa e move Informações + Instalar App para o lado de Gestão 1 única vez (sem piscar)
+    setTimeout(() => {
+      if (window.innerWidth >= 900) {
+        const h1Title = document.querySelector("h1");
+        const cardCapa = h1Title ? h1Title.closest("section, div[style*='capa.jpg']") || h1Title.parentElement?.parentElement : null;
+        if (cardCapa && cardCapa.tagName !== "HEADER") {
+          cardCapa.id = "rmCardCapaPrincipalPc";
+        }
+
+        const headerEl = document.querySelector("header, .topbar, .navbar");
+        const btnGestao = document.getElementById("btnRmAdm");
+        const btnInfo = Array.from(document.querySelectorAll("button")).find(b => (b.textContent || "").includes("Informações"));
+        const btnInst = document.getElementById("rmBtnInstalarAoLadoInfo");
+
+        if (headerEl && btnGestao && btnInfo && btnInst && !document.getElementById("rmGrupoBotoesTopoPc")) {
+          const grupo = document.createElement("div");
+          grupo.id = "rmGrupoBotoesTopoPc";
+          headerEl.appendChild(grupo);
+          grupo.appendChild(btnInfo);
+          grupo.appendChild(btnInst);
+          grupo.appendChild(btnGestao);
+        }
+      }
+    }, 1500);
+
+    // Desliga timers antigos pesados após 10s para o computador nunca ficar girando
+    setTimeout(() => {
+      for (let i = 1; i < 9990; i++) {
+        try { clearInterval(i); } catch (e) {}
+      }
+      setInterval(async () => {
+        if (!window._rmSb || document.hidden) return;
+        const { data } = await window._rmSb.from("realmassa_pedidos").select("*").order("id", { ascending: false }).limit(1);
+        if (data && data.length) {
+          const atual = data.at(0);
+          if (typeof ultimoIdPedidoGlobal !== "undefined" && ultimoIdPedidoGlobal !== null && atual.id > ultimoIdPedidoGlobal) {
+            ultimoIdPedidoGlobal = atual.id;
+            if (typeof mostrarPopupNovoPedidoGlobal === "function") mostrarPopupNovoPedidoGlobal(atual);
+          }
+        }
+      }, 8000);
+    }, 10000);
 
 
 
