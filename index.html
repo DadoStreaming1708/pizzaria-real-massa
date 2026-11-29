@@ -3300,6 +3300,84 @@ if(btnPainelAntigo) btnPainelAntigo.addEventListener("click", function() {
         window.open(`https://google.com{lat},${lng}`, "_blank");
       }
     }, true);
+    // =========================================================================
+    // MAPA AO VIVO INTEGRADO NA ABA 8. MOTOBOYS (MOTO ANDANDO EM TEMPO REAL)
+    // =========================================================================
+    (function iniciarMapaAoVivoMotoboys() {
+      const lfCss = document.createElement("link");
+      lfCss.rel = "stylesheet";
+      lfCss.href = "https://unpkg.com";
+      document.head.appendChild(lfCss);
+
+      const lfJs = document.createElement("script");
+      lfJs.src = "https://unpkg.com";
+      document.head.appendChild(lfJs);
+
+      let mapaVivo = null;
+      let marcadoresMotos = {};
+      let centralizouPrimeiraVez = false;
+
+      setInterval(async () => {
+        const tabMoto = document.getElementById("tab-motoboys");
+        if (!tabMoto || tabMoto.classList.contains("hidden") || !window.L || !window._rmSb) return;
+
+        if (!document.getElementById("rmMapaVivoContainer")) {
+          const box = document.createElement("div");
+          box.id = "rmMapaVivoContainer";
+          box.style.cssText = "background:#111;border:1px solid #d4af37;border-radius:12px;padding:10px;margin-bottom:12px";
+          box.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <span style="font-size:13px;font-weight:900;color:#d4af37">🛰️ Rastreamento Ao Vivo (Atualiza a cada 5s)</span>
+              <span id="rmStatusMapaVivo" style="font-size:11px;color:#22c55e;font-weight:700">● Online</span>
+            </div>
+            <div id="rmMapaVivoCanvas" style="width:100%;height:340px;border-radius:10px;z-index:1"></div>
+          `;
+          tabMoto.insertBefore(box, tabMoto.firstChild);
+
+          mapaVivo = window.L.map("rmMapaVivoCanvas").setView([-9.5665, -35.7580], 14);
+          window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            attribution: "© OpenStreetMap"
+          }).addTo(mapaVivo);
+        }
+
+        if (!mapaVivo) return;
+        setTimeout(() => { mapaVivo.invalidateSize(); }, 100);
+
+        const { data: motos } = await window._rmSb.from("realmassa_motoboys").select("*");
+        if (!motos || !motos.length) return;
+
+        const iconeMoto = window.L.divIcon({
+          html: `<div style="background:#d4af37;color:#111;border:2px solid #000;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 3px 10px rgba(0,0,0,.7)">🛵</div>`,
+          className: "",
+          iconSize:,
+          iconAnchor: [17, 17]
+        });
+
+        motos.forEach(m => {
+          const lat = parseFloat(m.lat);
+          const lng = parseFloat(m.lng);
+          if (isNaN(lat) || isNaN(lng)) return;
+
+          const key = String(m.id || m.nome);
+          const horaTxt = m.updated_at ? new Date(m.updated_at).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "Agora";
+
+          if (marcadoresMotos[key]) {
+            marcadoresMotos[key].setLatLng([lat, lng]);
+            marcadoresMotos[key].setPopupContent(`<b>🛵 ${m.nome}</b><br>Atualizado: ${horaTxt}`);
+          } else {
+            marcadoresMotos[key] = window.L.marker([lat, lng], { icon: iconeMoto })
+              .addTo(mapaVivo)
+              .bindPopup(`<b>🛵 ${m.nome}</b><br>Atualizado: ${horaTxt}`)
+              .openPopup();
+          }
+
+          if (!centralizouPrimeiraVez) {
+            mapaVivo.setView([lat, lng], 16);
+            centralizouPrimeiraVez = true;
+          }
+        });
+      }, 5000);
+    })();
 
 
 
