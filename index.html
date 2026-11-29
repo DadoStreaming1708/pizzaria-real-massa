@@ -3391,6 +3391,178 @@ if(btnPainelAntigo) btnPainelAntigo.addEventListener("click", function() {
       }, 8000);
     }, 10000);
 
+    // =========================================================================
+    // GESTÃO EM NOVA PÁGINA TELA CHEIA (?painel=adm) + TOPO E COROAS ALINHADOS
+    // =========================================================================
+    const ehModoPaginaAdm = new URLSearchParams(window.location.search).get("painel") === "adm";
+
+    const styleFinalUnificado = document.createElement("style");
+    styleFinalUnificado.textContent = `
+      header, .topbar, .navbar {
+        transition: transform 0.28s ease, opacity 0.28s ease !important;
+      }
+      header.rm-topo-oculto, .topbar.rm-topo-oculto, .navbar.rm-topo-oculto {
+        transform: translateY(-110%) !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+      }
+      #rmGrupoBotoesTopoPc {
+        display: flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+        position: static !important;
+      }
+      #rmGrupoBotoesTopoPc button {
+        position: static !important;
+        inset: auto !important;
+        transform: none !important;
+        height: 40px !important;
+        padding: 0 16px !important;
+        font-size: 13px !important;
+        font-weight: 800 !important;
+        border-radius: 10px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 6px !important;
+        white-space: nowrap !important;
+        margin: 0 !important;
+      }
+
+      /* Modo Página Cheia exclusiva do ADM (?painel=adm) */
+      body.rm-pagina-adm-cheia {
+        background: #0a0a0c !important;
+        overflow-x: hidden !important;
+      }
+      body.rm-pagina-adm-cheia > *:not(#rmAdmModal):not(#rmModalCaixaFechamento):not(#rmModalPdvBalcao):not(#rmPopupNovoPedidoGlobal) {
+        display: none !important;
+      }
+      body.rm-pagina-adm-cheia #rmAdmModal {
+        display: block !important;
+        position: static !important;
+        inset: auto !important;
+        background: #0a0a0c !important;
+        padding: 16px !important;
+        min-height: 100vh !important;
+      }
+      body.rm-pagina-adm-cheia #rmAdmModal > div,
+      body.rm-pagina-adm-cheia #rmAdmBox,
+      body.rm-pagina-adm-cheia .rm-modal-box {
+        max-width: 1360px !important;
+        width: 100% !important;
+        margin: 0 auto !important;
+        padding: 24px 28px !important;
+        border-radius: 16px !important;
+        box-shadow: none !important;
+      }
+      @media (min-width: 900px) {
+        body.rm-pagina-adm-cheia #rmAdmModal h2,
+        body.rm-pagina-adm-cheia #rmAdmModal h3 { font-size: 26px !important; }
+        body.rm-pagina-adm-cheia #rmAdmModal h4 { font-size: 19px !important; }
+        body.rm-pagina-adm-cheia #rmAdmModal label,
+        body.rm-pagina-adm-cheia #rmAdmModal p,
+        body.rm-pagina-adm-cheia #rmAdmModal span,
+        body.rm-pagina-adm-cheia #rmAdmModal div { font-size: 15px !important; }
+        body.rm-pagina-adm-cheia #rmAdmModal input,
+        body.rm-pagina-adm-cheia #rmAdmModal select,
+        body.rm-pagina-adm-cheia #rmAdmModal textarea {
+          font-size: 15px !important;
+          padding: 12px 14px !important;
+        }
+        body.rm-pagina-adm-cheia #rmBarraOperacionalCaixa button,
+        body.rm-pagina-adm-cheia #rmTabs .rm-tab,
+        body.rm-pagina-adm-cheia #rmAdmModal .btn {
+          padding: 11px 18px !important;
+          font-size: 14px !important;
+        }
+      }
+    `;
+    document.head.appendChild(styleFinalUnificado);
+
+    const svgCoroaOficial = `<svg width="28" height="19" viewBox="0 0 64 44" fill="none" xmlns="http://w3.org" style="display:block;margin-bottom:2px;filter:drop-shadow(0 2px 5px rgba(212,175,55,.45))"><path d="M6 34L2 10L19 22L32 5L45 22L62 10L58 34H6ZM8 38H56V42H8V38Z" fill="url(#goldGradUnif)"/><defs><linearGradient id="goldGradUnif" x1="2" y1="5" x2="62" y2="42" gradientUnits="userSpaceOnUse"><stop stop-color="#FDE68A"/><stop offset="0.5" stop-color="#D4AF37"/><stop offset="1" stop-color="#B45309"/></linearGradient></defs></svg>`;
+
+    if (ehModoPaginaAdm) {
+      document.body.classList.add("rm-pagina-adm-cheia");
+    }
+
+    // Intercepta o clique em "👑 Gestão" na vitrine para abrir em nova aba (?painel=adm)
+    document.addEventListener("click", (e) => {
+      if (ehModoPaginaAdm) return;
+      const btn = e.target.closest("#btnRmAdm");
+      if (!btn) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const urlAdm = new URL(window.location.href);
+      urlAdm.searchParams.set("painel", "adm");
+      window.open(urlAdm.toString(), "_blank");
+    }, true);
+
+    setTimeout(() => {
+      // Se estiver na nova aba (?painel=adm), abre automaticamente a tela de login/painel ADM
+      if (ehModoPaginaAdm) {
+        const btnAdm = document.getElementById("btnRmAdm");
+        if (btnAdm) btnAdm.click();
+      }
+
+      // 1. Coroa dourada acima de "Real Massa" na barra superior da vitrine
+      const headerEl = document.querySelector("header, .topbar, .navbar");
+      if (headerEl && !document.getElementById("rmCoroaHeaderTopo")) {
+        const tituloHeader = Array.from(headerEl.querySelectorAll("h1, h2, strong, span, div"))
+          .find(el => el.children.length === 0 && (el.textContent || "").trim() === "Real Massa");
+        if (tituloHeader) {
+          const coroaTop = document.createElement("div");
+          coroaTop.id = "rmCoroaHeaderTopo";
+          coroaTop.innerHTML = svgCoroaOficial;
+          tituloHeader.parentElement.insertBefore(coroaTop, tituloHeader);
+        }
+      }
+
+      // 2. Garante os 3 botões lado a lado sem sobrepor
+      const grupo = document.getElementById("rmGrupoBotoesTopoPc");
+      const btnGestao = document.getElementById("btnRmAdm");
+      if (grupo && btnGestao && !grupo.contains(btnGestao)) {
+        grupo.appendChild(btnGestao);
+      }
+
+      // 3. Adiciona Logomarca + Coroa + "Real Massa" + Botão Voltar no topo do Painel ADM
+      const admModal = document.getElementById("rmAdmModal");
+      if (admModal && !document.getElementById("rmMarcaTopoPainelAdm")) {
+        const tituloAdm = Array.from(admModal.querySelectorAll("h2, h3, div"))
+          .find(el => (el.textContent || "").includes("Gerenciamento Real Massa"));
+        if (tituloAdm) {
+          const marcaAdm = document.createElement("div");
+          marcaAdm.id = "rmMarcaTopoPainelAdm";
+          marcaAdm.style.cssText = "display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid rgba(212,175,55,.3)";
+          marcaAdm.innerHTML = `
+            <div style="display:flex;align-items:center;gap:12px">
+              <img src="logo.png" style="width:56px;height:56px;border-radius:12px;border:1px solid #d4af37;object-fit:cover">
+              <div>
+                ${svgCoroaOficial}
+                <div style="font-size:24px;font-weight:900;color:#fff;line-height:1.05">Real Massa</div>
+                <div style="font-size:11px;letter-spacing:1.4px;color:#d4af37;font-weight:700">PAINEL ADMINISTRATIVO</div>
+              </div>
+            </div>
+            <a href="./" style="background:#1f2937;color:#d4af37;border:1px solid #d4af37;border-radius:10px;padding:9px 14px;font-size:12px;font-weight:800;text-decoration:none">← Ir para a Vitrine</a>
+          `;
+          tituloAdm.parentElement.insertBefore(marcaAdm, tituloAdm);
+        }
+      }
+    }, 1500);
+
+    // 4. Esconde a barra do topo da vitrine ao rolar para baixo e mostra ao subir
+    let ultimoScrollTopo = 0;
+    window.addEventListener("scroll", () => {
+      if (ehModoPaginaAdm) return;
+      const atualScroll = window.scrollY || document.documentElement.scrollTop;
+      const headerEl = document.querySelector("header, .topbar, .navbar");
+      if (!headerEl) return;
+      if (atualScroll > 90 && atualScroll > ultimoScrollTopo) {
+        headerEl.classList.add("rm-topo-oculto");
+      } else if (atualScroll < ultimoScrollTopo || atualScroll <= 50) {
+        headerEl.classList.remove("rm-topo-oculto");
+      }
+      ultimoScrollTopo = Math.max(0, atualScroll);
+    }, { passive: true });
 
 
   })();
