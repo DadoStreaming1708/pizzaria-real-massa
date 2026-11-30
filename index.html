@@ -4454,6 +4454,67 @@ window._imprimirComanda = (ped, via) => {
   w.document.close();
 };
 </script>
+<script>
+(function(){
+  const KEY = "rm_cliente_dados_v1";
+  const g = id => document.getElementById(id);
+
+  function restaurarDados() {
+    try {
+      const salvo = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (!salvo) return;
+      if (salvo.nome && g("customerName") && !g("customerName").value) g("customerName").value = salvo.nome;
+      if (salvo.wa && g("customerWa") && !g("customerWa").value) g("customerWa").value = salvo.wa;
+      if (salvo.tipo && g("orderType")) {
+        g("orderType").value = salvo.tipo;
+        g("orderType").dispatchEvent(new Event("change"));
+      }
+      if (salvo.end && g("address") && !g("address").value) g("address").value = salvo.end;
+      if (salvo.bairro && g("neighborhood")) {
+        g("neighborhood").value = salvo.bairro;
+        g("neighborhood").dispatchEvent(new Event("change"));
+      }
+      if (salvo.pag && g("payment")) {
+        g("payment").value = salvo.pag;
+        g("payment").dispatchEvent(new Event("change"));
+      }
+    } catch (e) {}
+  }
+
+  function salvarDados() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({
+        nome: g("customerName")?.value.trim() || "",
+        wa: g("customerWa")?.value.trim() || "",
+        tipo: g("orderType")?.value || "Entrega",
+        end: g("address")?.value.trim() || "",
+        bairro: g("neighborhood")?.value || "",
+        pag: g("payment")?.value || "Pix"
+      }));
+    } catch (e) {}
+  }
+
+  setTimeout(restaurarDados, 600);
+
+  ["customerName", "customerWa", "orderType", "address", "neighborhood", "payment"].forEach(id => {
+    g(id)?.addEventListener("change", salvarDados);
+    g(id)?.addEventListener("blur", salvarDados);
+  });
+
+  g("customerWa")?.addEventListener("blur", async () => {
+    const wa = (g("customerWa")?.value || "").replace(/\D/g, "");
+    if (wa.length < 10 || !window._rmSb) return;
+    try {
+      const { data } = await window._rmSb.from("realmassa_clientes").select("nome, rua").eq("whatsapp", wa).maybeSingle();
+      if (data) {
+        if (data.nome && g("customerName") && !g("customerName").value) g("customerName").value = data.nome;
+        if (data.rua && g("address") && !g("address").value) g("address").value = data.rua;
+        salvarDados();
+      }
+    } catch (e) {}
+  });
+})();
+</script>
 
 </body>
 </html>
