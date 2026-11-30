@@ -4635,6 +4635,70 @@ document.addEventListener("click", function(e) {
   setTimeout(renderResumoMotoboys, 1000);
 })();
 </script>
+<script>
+(function(){
+  const obs = new MutationObserver(() => {
+    const modal = document.getElementById("rmModalPdvBalcao");
+    if (!modal || modal.style.display === "none") return;
+    const selProd = modal.querySelector("select:not(#rmPdvTipo):not(#rmPdvPag):not(#rmPdvBorda)");
+    if (!selProd || selProd.dataset.tamanhosOk === "1") return;
+    selProd.dataset.tamanhosOk = "1";
+
+    const prods = (window._rmProducts || []).filter(p => p.category !== "__PAUSADO__");
+    const opcoes = [];
+    prods.forEach(p => {
+      if (Array.isArray(p.sizes) && p.sizes.length) {
+        p.sizes.forEach(sz => {
+          const preco = Number(sz.price || p.price || 0);
+          const nomeSz = sz.label || sz.name || "";
+          opcoes.push({ texto: `${p.name} — ${nomeSz}`, preco });
+        });
+      } else {
+        opcoes.push({ texto: p.name, preco: Number(p.price || 0) });
+      }
+    });
+
+    if (opcoes.length) {
+      selProd.innerHTML = opcoes.map(o => `<option value="${o.texto} (R$ ${o.preco.toFixed(2).replace(".", ",")})" data-preco="${o.preco}">${o.texto} (R$ ${o.preco.toFixed(2).replace(".", ",")})</option>`).join("");
+    }
+
+    let selBorda = document.getElementById("rmPdvBorda");
+    if (!selBorda) {
+      selBorda = document.createElement("select");
+      selBorda.id = "rmPdvBorda";
+      selBorda.style.cssText = "width:100%;background:#0d0d0d;color:#fff;border:1px solid #333;border-radius:8px;padding:8px;margin-bottom:6px;font-size:12px";
+      selBorda.innerHTML = `
+        <option value="Sem borda" data-extra="0">Borda tradicional (Sem borda)</option>
+        <option value="Borda Catupiry" data-extra="8">Borda Catupiry (+ R$ 8,00)</option>
+        <option value="Borda Cheddar" data-extra="8">Borda Cheddar (+ R$ 8,00)</option>
+        <option value="Borda Chocolate" data-extra="10">Borda Chocolate (+ R$ 10,00)</option>
+      `;
+      selProd.parentNode.insertBefore(selBorda, selProd.nextSibling);
+    }
+
+    const inputValor = modal.querySelector("input[type='number'], input[value]");
+    const atualizarPreco = () => {
+      const optP = selProd.options[selProd.selectedIndex];
+      const optB = selBorda.options[selBorda.selectedIndex];
+      const base = Number(optP?.dataset.preco || 0);
+      const extra = Number(optB?.dataset.extra || 0);
+      const total = base + extra;
+      const camposNum = Array.from(modal.querySelectorAll("input")).filter(i => i.id !== "rmPdvCliente" && i.id !== "rmPdvTel" && i.id !== "rmPdvEnd");
+      if (camposNum) camposNum.value = total.toFixed(2).replace(/\.00$/, "");
+      if (extra > 0 && optP) {
+        const limpo = optP.value.replace(/\s*\+\s*Borda.*$/, "");
+        optP.value = `${limpo} + ${optB.value}`;
+      }
+    };
+
+    selProd.addEventListener("change", atualizarPreco);
+    selBorda.addEventListener("change", atualizarPreco);
+    atualizarPreco();
+  });
+
+  obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["style"] });
+})();
+</script>
 
 
 </body>
