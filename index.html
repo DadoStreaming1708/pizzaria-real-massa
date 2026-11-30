@@ -1844,7 +1844,8 @@ if(btnPainelAntigo) btnPainelAntigo.addEventListener("click", function() {
       const mapaPedidos = {};
       (peds || []).forEach(p => { mapaPedidos[String(p.id)] = p; });
 
-      pedTab.querySelectorAll(".rm-card, .rm-order, [data-order-id], div").forEach(card => {
+      pedTab.querySelectorAll(".ped-card").forEach(card => {
+
         if (card.querySelector(".rm-select-moto-pedido")) return;
         const txt = card.textContent || "";
         const match = txt.match(/PEDIDO\s*#(\d+)/i);
@@ -4301,10 +4302,12 @@ if(btnPainelAntigo) btnPainelAntigo.addEventListener("click", function() {
       const total = subtotal + taxa;
 
 
-            if (typeof window.rmSaveOrder === "function") {
-
+                  if (window._rmSb) {
         const itensFmt = listaItens.map(i => `${i.qty}x ${i.name} | ${i.detail || ""} | R$ ${(Number(i.price)*Number(i.qty)).toFixed(2)}`);
-        const ok = await window.rmSaveOrder({
+        if (wa && nome) {
+          await window._rmSb.from("realmassa_clientes").upsert({ nome, whatsapp: wa, rua: end }, { onConflict: "whatsapp" });
+        }
+        const { error } = await window._rmSb.from("realmassa_pedidos").insert({
           cliente_nome: nome,
           cliente_whatsapp: wa || "Não informado",
           tipo_entrega: tipo,
@@ -4316,14 +4319,15 @@ if(btnPainelAntigo) btnPainelAntigo.addEventListener("click", function() {
           subtotal,
           taxa_entrega: taxa,
           total,
-          status: "novo"
+          status_pedido: "Recebido"
         });
-        if (!ok) {
-          alert("Erro ao salvar pedido no painel. Tente novamente.");
+        if (error) {
+          alert("Erro ao salvar pedido: " + error.message);
           if (btn) { btn.disabled = false; btn.textContent = "Finalizar pedido pelo WhatsApp ↗"; }
           return;
         }
       }
+
 
 
       const numeroLoja = (window.rmCfg?.whatsapp || (typeof WHATSAPP !== "undefined" ? WHATSAPP : "5582996496603")).replace(/\D/g, "");
