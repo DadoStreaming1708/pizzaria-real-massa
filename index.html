@@ -4526,14 +4526,13 @@ document.addEventListener("click", function(e) {
   if (!nome) return;
   e.preventDefault();
   e.stopImmediatePropagation();
-  const itensCardapio = Array.from(document.querySelectorAll("#productGrid .card, #productGrid .product-card, #productGrid [data-id], .menu-section .card, .menu-section .product-card"));
-  const alvo = itensCardapio.find(el => (el.querySelector("h3, h4, .title, strong")?.textContent || "").trim().toLowerCase() === nome);
+  const alvo = Array.from(document.querySelectorAll("#productGrid article.product")).find(el => (el.querySelector("h3")?.textContent || "").trim().toLowerCase() === nome);
   if (alvo) {
-    const btnAbrir = alvo.querySelector("button, .btn, .add-btn") || alvo;
-    btnAbrir.click();
+    (alvo.querySelector(".add-btn") || alvo).click();
   }
 }, true);
 </script>
+
 
 </body>
 </html>
