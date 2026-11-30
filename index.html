@@ -4305,7 +4305,7 @@ if(btnPainelAntigo) btnPainelAntigo.addEventListener("click", function() {
       if (pag === "Dinheiro" && troco) msg += `*Troco para:* R$ ${troco}\n`;
       if (obs) msg += `*Observações:* ${obs}\n`;
 
-      window.location.href = "https://wa.me" + numeroLoja + "?text=" + encodeURIComponent(msg);
+      window.location.href = "https://wa.me/" + numeroLoja + "?text=" + encodeURIComponent(msg);
 
     } catch (err) {
       alert("Erro ao finalizar pedido: " + (err?.message || err));
