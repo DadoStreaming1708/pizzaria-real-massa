@@ -203,7 +203,8 @@ body.lock .app-bottom-nav{display:none}
   <div class="drawer-foot"><div class="total-row"><span>Subtotal</span><strong id="cartSubtotal">R$ 0,00</strong></div>
     <div class="total-row" id="deliveryFeeRow"><span>Taxa de entrega</span><strong id="deliveryFeeValue">R$ 0,00</strong></div>
     <div class="total-row"><span>Total do pedido</span><strong id="cartTotal">R$ 0,00</strong></div>
-    <form class="checkout-form" id="checkoutForm">
+    <form class="checkout-form" id="checkoutForm" novalidate>
+
       <div class="field"><label for="customerName">SEU NOME *</label><input id="customerName" required placeholder="Como podemos chamar você?"></div>
       <div class="form-row"><div class="field"><label for="orderType">ENTREGA OU RETIRADA *</label><select id="orderType" required><option value="Entrega">Entrega</option><option value="Retirada no local">Retirada no local</option></select></div><div class="field"><label for="payment">PAGAMENTO *</label><select id="payment" required><option value="Pix">Pix</option><option value="Cartão de crédito">Cartão de crédito</option><option value="Cartão de débito">Cartão de débito</option><option value="Dinheiro">Dinheiro</option></select></div></div>
       <div class="field" id="addressField"><label for="address">ENDEREÇO DE ENTREGA *</label><input id="address" placeholder="Rua, número e complemento"></div>
@@ -380,7 +381,8 @@ body.lock .app-bottom-nav{display:none}
     if(notes)message+=`*Observações:* ${notes}\\n`;
     message+=`\\n_Sabor que reina, momentos que ficam._`;
     if(window.rmSaveOrder){const saved=await window.rmSaveOrder({name,wa:$("customerWa")?.value.replace(/\D/g,"")||"",type,address,neighborhood,payment,change,notes,cart,total,fee});if(!saved){showToast("Não foi possível registrar o pedido. Tente novamente.");return;}}
-    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`,"_blank","noopener");
+    window.location.href = `https://wa.me{WHATSAPP}?text=${encodeURIComponent(message)}`;
+
   });
   $("menuToggle").addEventListener("click",()=>$("navLinks").classList.toggle("show"));
   $("navLinks").addEventListener("click",e=>{if(e.target.closest("a"))$("navLinks").classList.remove("show");});
