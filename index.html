@@ -643,12 +643,41 @@ window._excluirPedido = async (id) => {
     if(!data?.length){$("trackResult").textContent="Nenhum pedido encontrado para esse WhatsApp.";return;}
     $("trackResult").innerHTML=`Pedido #${data[0].id} — <b>${data[0].status_pedido||"Recebido"}</b>`;
   };
-  try{sb.channel("realmassa-pedidos-status").on("postgres_changes",{event:"*",schema:"public",table:"realmassa_pedidos"},(payload)=>{
-  if($("rmPanelModal").classList.contains("show")) loadPedidos();
-  if(payload.eventType === "INSERT" && payload.new && localStorage.getItem("rm_auto_print") !== "0") {
-    window._imprimirComanda(payload.new, "ambas");
+  try {
+  if ("Notification" in window && Notification.permission === "default") {
+    document.addEventListener("click", () => Notification.requestPermission(), { once: true });
   }
-}).subscribe();}catch(e){console.warn("Realtime indisponível",e);}
+  const tocarCampainha = () => {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      [0, 0.25, 0.5].forEach((d, idx) => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "triangle"; o.frequency.value = idx === 2 ? 1046 : 880;
+        g.gain.setValueAtTime(0.4, ctx.currentTime + d);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + d + 0.22);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(ctx.currentTime + d); o.stop(ctx.currentTime + d + 0.23);
+      });
+    } catch (e) {}
+  };
+  sb.channel("realmassa-pedidos-status").on("postgres_changes", { event: "*", schema: "public", table: "realmassa_pedidos" }, (payload) => {
+    if ($("rmPanelModal").classList.contains("show")) loadPedidos();
+    if (payload.eventType === "INSERT" && payload.new) {
+      const p = payload.new;
+      tocarCampainha();
+      const titulo = `🍕 Novo Pedido #${p.id || ""} - ${p.cliente_nome || "Cliente"}`;
+      const corpo = `${p.tipo_entrega || "Pedido"} • Total: R$ ${Number(p.total || 0).toFixed(2).replace(".", ",")}`;
+      if ("Notification" in window && Notification.permission === "granted") {
+        const n = new Notification(titulo, { body: corpo, icon: "icone-app.png", requireInteraction: true });
+        n.onclick = () => { window.focus(); n.close(); };
+      }
+      if (localStorage.getItem("rm_auto_print") !== "0") {
+        window._imprimirComanda(p, "ambas");
+      }
+    }
+  }).subscribe();
+} catch (e) { console.warn("Realtime indisponível", e); }
+
 
 
   async function loadClientes(){
@@ -4272,13 +4301,10 @@ if(btnPainelAntigo) btnPainelAntigo.addEventListener("click", function() {
       const total = subtotal + taxa;
 
 
-      const sbClient = window._rmSb || (typeof sb !== "undefined" ? sb : null);
-      if (sbClient) {
+            if (typeof window.rmSaveOrder === "function") {
+
         const itensFmt = listaItens.map(i => `${i.qty}x ${i.name} | ${i.detail || ""} | R$ ${(Number(i.price)*Number(i.qty)).toFixed(2)}`);
-        if (wa && nome) {
-          await sbClient.from("realmassa_clientes").upsert({ nome, whatsapp: wa, rua: end }, { onConflict: "whatsapp" });
-        }
-        await sbClient.from("realmassa_pedidos").insert({
+        const ok = await window.rmSaveOrder({
           cliente_nome: nome,
           cliente_whatsapp: wa || "Não informado",
           tipo_entrega: tipo,
@@ -4292,7 +4318,13 @@ if(btnPainelAntigo) btnPainelAntigo.addEventListener("click", function() {
           total,
           status: "novo"
         });
+        if (!ok) {
+          alert("Erro ao salvar pedido no painel. Tente novamente.");
+          if (btn) { btn.disabled = false; btn.textContent = "Finalizar pedido pelo WhatsApp ↗"; }
+          return;
+        }
       }
+
 
       const numeroLoja = (window.rmCfg?.whatsapp || (typeof WHATSAPP !== "undefined" ? WHATSAPP : "5582996496603")).replace(/\D/g, "");
       let msg = `🍕 *PEDIDO - PIZZARIA REAL MASSA*\n--------------------------------\n*Cliente:* ${nome}\n*Tipo:* ${tipo}\n`;
