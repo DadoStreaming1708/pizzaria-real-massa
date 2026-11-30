@@ -4628,45 +4628,98 @@ document.addEventListener("click", function(e) {
 <script>
 (function(){
   const KEY_MOTO = "rm_acerto_motoboys_v1";
+  const KEY_ZERADOS = "rm_acerto_zerados_v1";
   const getRegistros = () => { try { return JSON.parse(localStorage.getItem(KEY_MOTO) || "{}"); } catch(e) { return {}; } };
   const setRegistros = (obj) => { try { localStorage.setItem(KEY_MOTO, JSON.stringify(obj)); } catch(e) {} };
+  const getZerados = () => { try { return JSON.parse(localStorage.getItem(KEY_ZERADOS) || "[]"); } catch(e) { return []; } };
+  const setZerados = (arr) => { try { localStorage.setItem(KEY_ZERADOS, JSON.stringify(arr)); } catch(e) {} };
 
-  const origAtribuir = window._atribuirMotoboyPedido;
-  window._atribuirMotoboyPedido = function(pid, motoboyNome) {
-    if (typeof origAtribuir === "function") origAtribuir(pid, motoboyNome);
+  document.addEventListener("change", function(e) {
+    const sel = e.target.closest(".rm-select-moto-pedido");
+    if (!sel) return;
+    const card = sel.closest(".ped-card");
+    const mPid = card?.textContent.match(/Pedido\s*#(\d+)/i);
+    const pid = mPid ? Number(mPid) : 0;
+    const motoboyNome = sel.value;
+    if (!pid) return;
+
     const regs = getRegistros();
+    const zerados = getZerados().filter(id => id !== pid);
+    setZerados(zerados);
+
     if (!motoboyNome) {
       delete regs[pid];
     } else {
       let taxa = 0;
-      const cards = Array.from(document.querySelectorAll(".ped-card"));
-      const card = cards.find(c => c.textContent.includes(`Pedido #${pid}`));
-      if (card) {
-        const m = card.textContent.match(/R\$\s*([\d,]+)/g);
-        const endMatch = card.textContent.match(/Entrega:.*?R\$\s*([\d,]+)/);
-        if (endMatch) taxa = Number(endMatch.replace(",", "."));
-      }
-      regs[pid] = {
-        pid,
-        motoboy: motoboyNome,
-        taxa,
-        data: new Date().toLocaleDateString("pt-BR")
-      };
+      const endMatch = card?.textContent.match(/Entrega:.*?R\$\s*([\d,]+)/);
+      if (endMatch) taxa = Number(endMatch.replace(",", "."));
+      regs[pid] = { pid, motoboy: motoboyNome, taxa };
     }
     setRegistros(regs);
-    renderResumoMotoboys();
-  };
+    setTimeout(renderResumoMotoboys, 100);
+  }, true);
 
   window._zerarAcertoMotoboy = function(nome) {
     if (!confirm(`Confirmar pagamento e zerar as entregas de ${nome}?`)) return;
     const regs = getRegistros();
-    Object.keys(regs).forEach(k => { if (regs[k].motoboy === nome) delete regs[k]; });
+    const zerados = new Set(getZerados());
+    Object.keys(regs).forEach(k => {
+      if (regs[k].motoboy === nome) {
+        zerados.add(Number(k));
+        delete regs[k];
+      }
+    });
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (!key || !key.toLowerCase().includes("moto")) continue;
+      try {
+        const val = JSON.parse(localStorage.getItem(key) || "null");
+        if (val && typeof val === "object") {
+          Object.keys(val).forEach(pid => {
+            if (val[pid]?.motoboy === nome) zerados.add(Number(pid));
+          });
+        }
+      } catch(e) {}
+    }
+    setZerados(Array.from(zerados));
     setRegistros(regs);
     renderResumoMotoboys();
   };
 
+  function coletarTodasEntregas() {
+    const zerados = new Set(getZerados());
+    const mapa = {};
+
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (!key || key === KEY_ZERADOS) continue;
+      try {
+        const val = JSON.parse(localStorage.getItem(key) || "null");
+        if (val && typeof val === "object" && !Array.isArray(val)) {
+          Object.keys(val).forEach(k => {
+            const item = val[k];
+            const pid = Number(item?.pid || k);
+            if (pid && item?.motoboy && !zerados.has(pid)) {
+              mapa[pid] = { pid, motoboy: item.motoboy, taxa: Number(item.taxa || 0) };
+            }
+          });
+        }
+      } catch(e) {}
+    }
+
+    const regs = getRegistros();
+    Object.keys(regs).forEach(k => {
+      const pid = Number(k);
+      if (!zerados.has(pid) && regs[k]?.motoboy) {
+        mapa[pid] = regs[k];
+      }
+    });
+
+    return Object.values(mapa);
+  }
+
   function montarHtmlResumo() {
-    const regs = Object.values(getRegistros());
+    const regs = coletarTodasEntregas();
     const porMoto = {};
     regs.forEach(r => {
       if (!r.motoboy) return;
@@ -4725,6 +4778,7 @@ document.addEventListener("click", function(e) {
   setTimeout(renderResumoMotoboys, 1000);
 })();
 </script>
+
 <script>
 (function(){
   const obs = new MutationObserver(() => {
