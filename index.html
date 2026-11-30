@@ -616,10 +616,17 @@ body.lock .app-bottom-nav{display:none}
   };
 
   async function loadPedidos(){
-    $("listaPedidos").innerHTML = "Buscando pedidos...";
-    const { data } = await sb.from("realmassa_pedidos").select("*").order("id", { ascending: false }).limit(25);
-    $("listaPedidos").innerHTML = (data && data.length) ? data.map(p => `<div class="ped-card"><div class="ped-top"><strong>Pedido #${p.id} — ${p.cliente_nome}</strong><span style="color:var(--gold)">R$ ${Number(p.total).toFixed(2)}</span></div><div><b>${p.tipo_entrega}:</b> ${p.endereco_completo || "Balcão"} | <b>Pag:</b> ${p.pagamento}</div><div style="color:#ccc;margin-top:5px">${(p.itens||[]).join("<br>")}</div><div class="ped-btns"><button type="button" class="btn-xs" style="background:#e67700;color:#fff" onclick='window._imprimirComanda(${JSON.stringify(p)},"pizzaiolo")'>🖨️ Comanda Pizzaiolo</button><button type="button" class="btn-xs" style="background:#2b8a3e;color:#fff" onclick='window._imprimirComanda(${JSON.stringify(p)},"entregador")'>🛵 Comanda Entregador</button></div></div>`).join("") : "Nenhum pedido recebido ainda.";
-  }
+  $("listaPedidos").innerHTML = "Buscando pedidos...";
+  const { data } = await sb.from("realmassa_pedidos").select("*").order("id", { ascending: false }).limit(25);
+  $("listaPedidos").innerHTML = (data && data.length) ? data.map(p => `<div class="ped-card"><div class="ped-top"><strong>Pedido #${p.id} - ${p.cliente_nome}</strong><span style="color:var(--gold)">R$ ${Number(p.total).toFixed(2)}</span></div><div><b>${p.tipo_entrega}:</b> ${p.endereco_completo || "Balcão"} | <b>Pag:</b> ${p.pagamento}</div><div style="color:#ccc;margin-top:5px">${(p.itens||[]).join("<br>")}</div><div class="ped-btns"><button type="button" class="btn-xs" style="background:#e67700;color:#fff" onclick='window._imprimirComanda(${JSON.stringify(p)},"pizzaiolo")'>🖨️ Comanda Pizzaiolo</button><button type="button" class="btn-xs" style="background:#2b8a3e;color:#fff" onclick='window._imprimirComanda(${JSON.stringify(p)},"entregador")'>🛵 Comanda Entregador</button><button type="button" class="btn-xs" style="background:#991b1b;color:#fff" onclick="window._excluirPedido(${p.id})">🗑️ Excluir</button></div></div>`).join("") : "Nenhum pedido recebido ainda.";
+}
+window._excluirPedido = async (id) => {
+  if (!confirm("Excluir o Pedido #" + id + "?")) return;
+  const { error } = await sb.from("realmassa_pedidos").delete().eq("id", id);
+  if (error) return alert("Erro ao excluir: " + error.message);
+  loadPedidos();
+};
+
 
   window._setPedidoStatus=async(id,status)=>{
     const {error}=await sb.from("realmassa_pedidos").update({status_pedido:status}).eq("id",id);
