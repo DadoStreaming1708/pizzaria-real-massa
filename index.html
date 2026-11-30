@@ -4781,36 +4781,58 @@ document.addEventListener("click", function(e) {
 
 <script>
 (function(){
-  const obs = new MutationObserver(() => {
+  function montarPdvTamanhos() {
     const modal = document.getElementById("rmModalPdvBalcao");
     if (!modal || modal.style.display === "none") return;
-    const selProd = modal.querySelector("select:not(#rmPdvTipo):not(#rmPdvPag):not(#rmPdvBorda)");
-    if (!selProd || selProd.dataset.tamanhosOk === "1") return;
+    const sels = Array.from(modal.querySelectorAll("select")).filter(s => s.id !== "rmPdvTipo" && s.id !== "rmPdvPag" && s.id !== "rmPdvBorda");
+    const selProd = sels[0];
+    if (!selProd || selProd.options.length === 0) return;
+    if (selProd.dataset.tamanhosOk === "1") return;
+
+    const origOpts = Array.from(selProd.options).map(o => o.textContent.trim()).filter(Boolean);
+    if (!origOpts.length) return;
     selProd.dataset.tamanhosOk = "1";
 
-    const prods = (window._rmProducts || []).filter(p => p.category !== "__PAUSADO__");
-    const opcoes = [];
-    prods.forEach(p => {
-      if (Array.isArray(p.sizes) && p.sizes.length) {
-        p.sizes.forEach(sz => {
-          const preco = Number(sz.price || p.price || 0);
-          const nomeSz = sz.label || sz.name || "";
-          opcoes.push({ texto: `${p.name} — ${nomeSz}`, preco });
-        });
+    const cfgSizes = (window.rmCfg?.sizes || [
+      { label: "Pequena (P) - 4 fatias", diff: -6 },
+      { label: "Média (M) - 6 fatias", diff: 0 },
+      { label: "Grande (G) - 8 fatias", diff: 6 }
+    ]).filter(s => !/\bGG\b|fam[ií]lia|gigante/i.test(String(s.label || s.name || "")));
+
+    const novas = [];
+    origOpts.forEach(txt => {
+      const m = txt.match(/^(.*?)\s*\(R\$\s*([\d.,]+)\)\s*$/);
+      if (!m) {
+        novas.push({ texto: txt, preco: 0 });
+        return;
+      }
+      const nome = m[1].trim();
+      const precoBase = Number(m[2].replace(/\./g, "").replace(",", "."));
+      const ehBebidaOuFixo = /(coca|guaran[aá]|fanta|sprite|soda|refri|suco|[aá]gua|cerveja|h2o|schweppes|1,5|2l|1l|600ml|lata|meio a meio|combo|calzone|esfiha|borda)/i.test(nome);
+
+      if (ehBebidaOuFixo || !cfgSizes.length) {
+        novas.push({ texto: nome, preco: precoBase });
       } else {
-        opcoes.push({ texto: p.name, preco: Number(p.price || 0) });
+        cfgSizes.forEach(sz => {
+          const lb = sz.label || sz.name || "";
+          const dif = Number(sz.diff || 0);
+          const pr = sz.price ? Number(sz.price) : Math.max(0, precoBase + dif);
+          novas.push({ texto: `${nome} — ${lb}`, preco: pr });
+        });
       }
     });
 
-    if (opcoes.length) {
-      selProd.innerHTML = opcoes.map(o => `<option value="${o.texto} (R$ ${o.preco.toFixed(2).replace(".", ",")})" data-preco="${o.preco}">${o.texto} (R$ ${o.preco.toFixed(2).replace(".", ",")})</option>`).join("");
-    }
+    selProd.innerHTML = novas.map(o => {
+      const pFmt = o.preco.toFixed(2).replace(".", ",");
+      const full = o.preco > 0 ? `${o.texto} (R$ ${pFmt})` : o.texto;
+      return `<option value="${full}" data-base="${full}" data-preco="${o.preco}">${full}</option>`;
+    }).join("");
 
     let selBorda = document.getElementById("rmPdvBorda");
     if (!selBorda) {
       selBorda = document.createElement("select");
       selBorda.id = "rmPdvBorda";
-      selBorda.style.cssText = "width:100%;background:#0d0d0d;color:#fff;border:1px solid #333;border-radius:8px;padding:8px;margin-bottom:6px;font-size:12px";
+      selBorda.style.cssText = "width:100%;background:#0d0d0d;color:#fff;border:1px solid #333;border-radius:8px;padding:8px;margin-top:6px;margin-bottom:6px;font-size:13px";
       selBorda.innerHTML = `
         <option value="Sem borda" data-extra="0">Borda tradicional (Sem borda)</option>
         <option value="Borda Catupiry" data-extra="8">Borda Catupiry (+ R$ 8,00)</option>
@@ -4820,29 +4842,27 @@ document.addEventListener("click", function(e) {
       selProd.parentNode.insertBefore(selBorda, selProd.nextSibling);
     }
 
-    const inputValor = modal.querySelector("input[type='number'], input[value]");
     const atualizarPreco = () => {
       const optP = selProd.options[selProd.selectedIndex];
       const optB = selBorda.options[selBorda.selectedIndex];
-      const base = Number(optP?.dataset.preco || 0);
+      if (!optP) return;
+      const base = Number(optP.dataset.preco || 0);
       const extra = Number(optB?.dataset.extra || 0);
       const total = base + extra;
-      const camposNum = Array.from(modal.querySelectorAll("input")).filter(i => i.id !== "rmPdvCliente" && i.id !== "rmPdvTel" && i.id !== "rmPdvEnd");
-      if (camposNum) camposNum.value = total.toFixed(2).replace(/\.00$/, "");
-      if (extra > 0 && optP) {
-        const limpo = optP.value.replace(/\s*\+\s*Borda.*$/, "");
-        optP.value = `${limpo} + ${optB.value}`;
-      }
+      const camposNum = Array.from(modal.querySelectorAll("input")).filter(i => !["rmPdvCliente","rmPdvTel","rmPdvEnd"].includes(i.id) && !/obs|borda|troco/i.test(i.placeholder || ""));
+      if (camposNum[0]) camposNum[0].value = total.toFixed(2).replace(/\.00$/, "");
+      optP.value = extra > 0 ? `${optP.dataset.base} + ${optB.value}` : optP.dataset.base;
     };
 
     selProd.addEventListener("change", atualizarPreco);
     selBorda.addEventListener("change", atualizarPreco);
     atualizarPreco();
-  });
+  }
 
-  obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["style"] });
+  setInterval(montarPdvTamanhos, 400);
 })();
 </script>
+
 
 
 </body>
