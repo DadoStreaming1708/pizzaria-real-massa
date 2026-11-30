@@ -3904,6 +3904,9 @@ if(btnPainelAntigo) btnPainelAntigo.addEventListener("click", function() {
       `;
       }).join("");
     }
+window.renderAllAdmProducts = garantirListaCardapioAdm;
+document.addEventListener("click", (e) => { if (e.target.closest("[data-t='cardapio']")) setTimeout(garantirListaCardapioAdm, 50); });
+setTimeout(garantirListaCardapioAdm, 800);
 
         // CARREGA OS DESTAQUES DA COLUNA OFICIAL "dados" (id: "principal") AO ABRIR NO PC OU ABA ANÔNIMA
     (async function sincronizarDestaquesNuvem() {
