@@ -4253,15 +4253,24 @@ if(btnPainelAntigo) btnPainelAntigo.addEventListener("click", function() {
     if (tipo === "Entrega" && !end) { alert("Por favor, digite o endereço de entrega."); g("address")?.focus(); return; }
     if (tipo === "Entrega" && !bairro) { alert("Por favor, selecione o bairro."); g("neighborhood")?.focus(); return; }
 
-    const listaItens = Array.isArray(window.cart) ? window.cart : (typeof cart !== "undefined" ? cart : []);
+        const listaItens = Array.from(document.querySelectorAll("#cartItems .cart-line")).map(el => {
+      const name = el.querySelector("strong")?.childNodes[0]?.textContent?.trim() || "Item";
+      const detail = el.querySelector("small")?.textContent?.trim() || "";
+      const qty = Number(el.querySelector(".qty span")?.textContent?.trim() || 1);
+      const valTxt = el.querySelector(".line-price")?.textContent?.replace(/[^\d,]/g, "").replace(",", ".") || "0";
+      const totalLinha = Number(valTxt) || 0;
+      return { name, detail, qty, price: qty ? totalLinha / qty : totalLinha };
+    });
     if (!listaItens.length) { alert("Seu carrinho está vazio."); return; }
 
     if (btn) { btn.disabled = true; btn.textContent = "Enviando pedido..."; }
 
     try {
       const subtotal = listaItens.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 1), 0);
-      const taxa = (tipo === "Entrega" && typeof selectedDeliveryFee === "function") ? Number(selectedDeliveryFee() || 0) : 0;
+      const taxaMatch = bairro.match(/R\$\s*([\d,]+)/);
+      const taxa = (tipo === "Entrega" && taxaMatch) ? Number(taxaMatch[1].replace(",", ".")) : 0;
       const total = subtotal + taxa;
+
 
       const sbClient = window._rmSb || (typeof sb !== "undefined" ? sb : null);
       if (sbClient) {
