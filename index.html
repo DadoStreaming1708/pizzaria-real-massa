@@ -4294,7 +4294,7 @@ if(btnPainelAntigo) btnPainelAntigo.addEventListener("click", function() {
         });
       }
 
-      const numeroLoja = (window.rmCfg?.whatsapp || (typeof WHATSAPP !== "undefined" ? WHATSAPP : "55829996496603")).replace(/\D/g, "");
+      const numeroLoja = (window.rmCfg?.whatsapp || (typeof WHATSAPP !== "undefined" ? WHATSAPP : "5582996496603")).replace(/\D/g, "");
       let msg = `🍕 *PEDIDO - PIZZARIA REAL MASSA*\n--------------------------------\n*Cliente:* ${nome}\n*Tipo:* ${tipo}\n`;
       if (tipo === "Entrega") msg += `*Endereço:* ${end}\n*Bairro:* ${bairro}\n*Taxa:* R$ ${taxa.toFixed(2).replace(".", ",")}\n`;
       msg += `\n*ITENS DO PEDIDO*\n`;
