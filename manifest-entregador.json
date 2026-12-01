@@ -1,8 +1,9 @@
 {
+  "id": "/entregador.html",
   "name": "Real Massa Entregador",
   "short_name": "RM Entregador",
   "start_url": "/entregador.html",
-  "scope": "/",
+  "scope": "/entregador.html",
   "display": "standalone",
   "background_color": "#0b0b0c",
   "theme_color": "#D4AF37",
@@ -15,3 +16,4 @@
     }
   ]
 }
+
