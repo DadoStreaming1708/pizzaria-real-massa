@@ -3309,32 +3309,9 @@ if(btnPainelAntigo) btnPainelAntigo.addEventListener("click", function() {
       `;
 
       document.getElementById("rmGlobalImprimirBtn").onclick = () => {
-        const w = window.open("", "_blank", "width=340,height=600");
-        if (!w) return;
-        w.document.write(`
-          <html><head><title>Pedido #${ped.id}</title>
-          <style>body{font-family:monospace;width:72mm;margin:0;padding:6px;font-size:12px;color:#000}h2{margin:0 0 4px;font-size:15px;text-align:center}.ln{border-top:1px dashed #000;margin:6px 0}</style>
-          </head><body>
-          <h2>PIZZARIA REAL MASSA</h2>
-          <div style="text-align:center"><b>PEDIDO #${ped.id}</b></div>
-          <div class="ln"></div>
-          <div><b>Cliente:</b> ${ped.cliente || ""}</div>
-          <div><b>WhatsApp:</b> ${ped.telefone || ""}</div>
-          <div><b>Tipo:</b> ${ped.tipo_entrega || "Entrega"}</div>
-          <div><b>Bairro:</b> ${ped.bairro || ""}</div>
-          <div><b>End.:</b> ${ped.endereco || ""}</div>
-          <div class="ln"></div>
-          <div><b>ITENS:</b><br>${itensTxt}</div>
-          ${ped.obs ? `<div class="ln"></div><div><b>OBS:</b> ${ped.obs}</div>` : ""}
-          <div class="ln"></div>
-          <div><b>Pagamento:</b> ${ped.pagamento || ""}</div>
-          <div style="font-size:15px;margin-top:4px"><b>TOTAL: R$ ${Number(ped.total || 0).toFixed(2).replace(".", ",")}</b></div>
-          <div class="ln"></div>
-          <script>window.onload=()=>{window.print();setTimeout(()=>window.close(),800);};<\/script>
-          </body></html>
-        `);
-        w.document.close();
-      };
+  if (typeof window._imprimirComanda === "function") window._imprimirComanda(ped, "ambas");
+};
+
 
       document.getElementById("rmGlobalAbrirAdmBtn").onclick = () => {
         pop.remove();
@@ -4313,7 +4290,9 @@ setTimeout(garantirListaCardapioAdm, 800);
     const tipo = g("orderType")?.value || "Entrega";
     const pag = g("payment")?.value || "Pix";
     const end = g("address")?.value.trim() || "";
-    const bairro = g("neighborhood")?.value || "";
+    const selB = g("neighborhood");
+const bairro = selB?.options[selB.selectedIndex]?.text || selB?.value || "";
+
     const troco = g("changeFor")?.value.trim() || "";
     const obs = g("notes")?.value.trim() || "";
 
@@ -4675,12 +4654,13 @@ document.addEventListener("click", function(e) {
       (pedidos || []).forEach(p => {
         const pid = Number(p.id);
         if (!pid || zerados.has(pid)) return;
-        let moto = atribMapa[pid]?.motoboy || atribMapa[String(pid)]?.motoboy || atribMapa[pid] || "";
+                let moto = String(p.motoboy || p.motoboy_nome || p.entregador || atribMapa[pid]?.motoboy || atribMapa[String(pid)]?.motoboy || atribMapa[pid] || "").trim();
         if (!moto && p.observacoes) {
           const m = String(p.observacoes).match(/\[MOTOBOY:\s*([^\]]+)\]/i);
           if (m) moto = m[1].trim();
         }
-        if (!moto || typeof moto !== "string") return;
+        if (!moto) return;
+
 
         let taxa = 0;
         const mTaxa = String(p.endereco_completo || "").match(/R\$\s*([\d.,]+)/);
