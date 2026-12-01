@@ -162,8 +162,7 @@
     for(const key of ["taxa_entrega","entrega_taxa","valor_entrega","taxa"])
       if(order[key]!==undefined&&order[key]!==null&&order[key]!=="")return Number(order[key])||0;
         const m=String(order.endereco_completo||"").match(/R\$\s*([\d.,]+)/);
-    return m?Number(m.replace(/\./g,"").replace(",","."))||0:0;
-
+    return m ? Number(m[1].replace(/\./g,"").replace(",",".")) || 0 : 0
   }
   function isToday(order){
     const raw=order.updated_at||order.concluido_em||order.created_at||order.data_pedido;
